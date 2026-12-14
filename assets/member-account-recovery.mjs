@@ -74,11 +74,40 @@ export async function mountAccountRecovery({host, client, state, isCurrent}) {
       group.append(make('p', 'Kod on dakika geçerli. En son istediğin kodu kullan.'));
       proof = field(group, '64 karakterli kurtarma kodu', 'proof', {type:'password', minLength:64, maxLength:64, pattern:'[a-f0-9]{64}', autocomplete:'one-time-code'});
       password = field(group, 'Yeni parola', 'newPassword', {type:'password', maxLength:72, autocomplete:'new-password'});
-      group.append(make('small', '14–72 bayt kullan. Türkçe karakterler ve emojiler birden fazla bayt tutabilir.'));
+      const hint = make('small', '14–72 bayt kullan. Türkçe karakterler ve emojiler birden fazla bayt tutabilir.');
+      hint.id = 'recovery-password-help';
+      password.setAttribute('aria-describedby', hint.id);
+      password.addEventListener('input', () => {
+        if (password.hasAttribute('aria-invalid')) notice.textContent = '';
+        password.removeAttribute('aria-invalid');
+      });
+      group.append(hint);
     } else {
       group.append(make('p', 'Bu bilgisayardaki denemede daha önce doğruladığın .test adresini ve Archify kullanıcı adını gir.'));
       username = field(group, 'Archify kullanıcı adı', 'username', {type:'text', minLength:3, maxLength:64, autocomplete:'username'});
       email = field(group, 'Doğrulanmış deneme e-postası', 'email', {type:'email', maxLength:254, autocomplete:'email'});
+    }
+    const localErrors = new Map();
+    function showError(input, message) {
+      const note = localErrors.get(input);
+      if (!note) return;
+      note.textContent = message;
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+    }
+    if (!confirm) {
+      for (const input of [username, email]) {
+        const note = make('small');
+        note.id = 'recovery-error-' + input.name;
+        input.setAttribute('aria-describedby', note.id);
+        input.closest('label').after(note);
+        localErrors.set(input, note);
+        input.addEventListener('invalid', () => showError(input, input.validationMessage));
+        input.addEventListener('input', () => {
+          note.textContent = '';
+          input.removeAttribute('aria-invalid');
+        });
+      }
     }
     const submit = make('button', confirm ? 'Yeni parolayı kaydet' : 'Kurtarma kodu iste', 'ev-button');
     submit.type = 'submit';
@@ -101,14 +130,18 @@ export async function mountAccountRecovery({host, client, state, isCurrent}) {
         const size = new TextEncoder().encode(password.value).length;
         if (size < 14 || size > 72) {
           notice.textContent = 'Parola 14 ile 72 bayt arasında olmalı.';
+          password.setAttribute('aria-invalid', 'true');
           password.focus(); return;
         }
         payload = {proof:proof.value, newPassword:password.value};
         proof.value = ''; password.value = '';
       } else {
         const name = username.value.trim().toLowerCase(), address = email.value.trim();
-        if (!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(name) || !/\.test$/i.test(address)) {
-          notice.textContent = 'Kullanıcı adını ve .test ile biten e-posta adresini kontrol et.'; return;
+        if (!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(name)) {
+          showError(username, 'Kullanıcı adını 3–64 karakterle yaz. Harf veya rakamla başla. Nokta, alt çizgi ve kısa çizgi de kullanabilirsin.'); return;
+        }
+        if (!/\.test$/i.test(address)) {
+          showError(email, 'Bu yerel deneme için .test ile biten doğrulanmış adresini gir.'); return;
         }
         payload = {username:name,email:address};
       }

@@ -20,7 +20,7 @@ export function parseEventHistory(value,accountId){
     if(!feedback||!['pending','approved','rejected'].every(status=>count(feedback[status])))throw invalid();
     seen.add(item.eventSlug);
     return {slug:item.eventSlug,title:item.title,city:item.city,startAt:item.startAt,checkedInAt:item.checkedInAt,eventHref:item.eventHref,
-      albumHref:item.albumHref,ticketId:item.ticketId,feedbackEligible:item.feedbackEligible,feedback:{pending:feedback.pending,approved:feedback.approved,rejected:feedback.rejected}};
+      albumHref:item.albumHref,ticketId:item.ticketId,feedbackEligible:item.feedbackEligible,feedback:{pending:feedback.pending,approved:feedback.approved,rejected:feedback.rejected,withdrawn:count(feedback.withdrawn)?feedback.withdrawn:0}};
   });
   return {items,truncated:value.truncated};
 }
@@ -60,9 +60,10 @@ export async function mountEventHistory({host,memberId,api,isCurrent,go=href=>lo
     title.append(link(item.title,item.eventHref));content.append(title);
     const dateText=item.startAt?memberDate(item.startAt):'Etkinlik tarihi belirtilmemiş';
     content.append(element('p',[dateText,item.city].filter(Boolean).join(' · '),'mh-place'));
-    const fb=[['pending','incelemede'],['approved','yayımlanmış'],['rejected','yayıma alınmamış']].filter(([key])=>item.feedback[key]>0).map(([key,label])=>item.feedback[key]+' '+label);
+    const fb=[['pending','incelemede'],['approved','yayımlanmış'],['rejected','yayıma alınmamış'],['withdrawn','yayın izni geri çekilmiş']].filter(([key])=>item.feedback[key]>0).map(([key,label])=>item.feedback[key]+' '+label);
     if(fb.length)content.append(element('p','Değerlendirmelerin · '+fb.join(', '),'mh-feedback'));
     const nav=element('div',null,'mh-actions');nav.append(link('Etkinlik dosyası',item.eventHref));
+    if(item.feedback.approved||item.feedback.pending)nav.append(link('Yorum yayın iznimi yönet','hesabim.html#member-preferences'));
     if(item.albumHref)nav.append(link('Fotoğraf albümü',item.albumHref));
     const status=element('p',null,'mh-status');status.setAttribute('role','status');
     if(item.ticketId){

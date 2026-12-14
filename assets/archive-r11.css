@@ -103,3 +103,9 @@ body[data-page="detail"] .lightbox-bottom p { overflow-wrap: anywhere; line-heig
 .archive-poster-item figcaption { font-size: 12px; line-height: 1.7; color: var(--muted); }
 @media (max-width: 900px) { .archive-poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .archive-poster-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; } .archive-poster-item img { max-height: 440px; } }
+
+
+/* [codex] The original image box still sets the height; the gallery button and caption stay in place. */
+.archive-lead-open[data-image-missing] { background: var(--paper); color: var(--ink); }
+.archive-lead-open[data-image-missing] img { visibility: hidden; }
+.archive-image-message:not([hidden]) { position: absolute; inset: 0 12px 64px; display: grid; align-content: center; text-align: center; }

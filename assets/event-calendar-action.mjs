@@ -1,11 +1,11 @@
 // [codex] 01a20fd9-f999-7b90-8b1b-b8cd977d4517 · Download an up-to-date public event on explicit action.
 import {eventCalendarEligibility, createEventCalendarFile} from './event-calendar-file.mjs';
 
-export function mountEventCalendar({host, initial, slug, read}) {
+export function mountEventCalendar({host, initial, slug, read, sessionId, caption='Takvimime ekle'}) {
   const doc=host.ownerDocument, win=doc.defaultView;
   const button=doc.createElement('button'), message=doc.createElement('p');
   button.type='button';button.className='button button-secondary';
-  button.textContent='Takvimime ekle';button.dataset.eventCalendar='';
+  button.textContent=caption;button.dataset.eventCalendar='';
   message.className='field-help';message.setAttribute('role','status');
   host.append(button,message);
   let version=0, busy=false, timer=null;
@@ -31,7 +31,7 @@ export function mountEventCalendar({host, initial, slug, read}) {
       if(!current(serial))return;
       if(!usable(data)){paint(null,download?'Etkinliğin güncel takvim dosyası kullanılamıyor.':'');return;}
       if(download){
-        const file=createEventCalendarFile(data.event,{serverNow:data.serverNow,expectedSlug:slug});
+        const file=createEventCalendarFile(data.event,{serverNow:data.serverNow,expectedSlug:slug,sessionId});
         const url=win.URL.createObjectURL(new win.Blob([file.text],{type:file.mimeType}));
         const link=doc.createElement('a');
         try{link.href=url;link.download=file.filename;doc.body.append(link);link.click();}
@@ -45,7 +45,7 @@ export function mountEventCalendar({host, initial, slug, read}) {
       if(!withdrawn){button.textContent='Takvim bilgisini yeniden kontrol et';button.hidden=false;button.disabled=false;}
     }
   }
-  button.addEventListener('click',()=>{button.textContent='Takvimime ekle';void refresh(true);});
+  button.addEventListener('click',()=>{button.textContent=caption;void refresh(true);});
   function suspend(){++version;clearTimer();busy=false;button.hidden=true;button.disabled=true;message.textContent='';}
   function visibility(){if(doc.hidden)suspend();else void refresh(false);}
   function show(event){if(event.persisted)void refresh(false);}

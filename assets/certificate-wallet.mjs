@@ -13,7 +13,7 @@ export function parseCertificateWallet(value,memberId){
  const seen=new Set();
  for(const c of value.certificates){const key=c?.kind+':'+c?.id;
   if(!['current','legacy'].includes(c?.kind)||!id(c.id)||seen.has(key)||typeof c.serial!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{5,79}$/.test(c.serial)||typeof c.eventSlug!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.eventSlug)||c.eventSlug.length>160||typeof c.eventTitle!=='string'||!c.eventTitle.trim()||c.eventTitle.length>500||!time(c.issuedAt))throw Error('invalid_certificate_record');
-  if(Object.keys(c).some(k=>!['kind','id','serial','eventSlug','eventTitle','issuedAt'].includes(k)))throw Error('invalid_certificate_record');seen.add(key);
+  if((c.withdrawn!==undefined&&c.withdrawn!==true)||Object.keys(c).some(k=>!['kind','id','serial','eventSlug','eventTitle','issuedAt','withdrawn'].includes(k)))throw Error('invalid_certificate_record');seen.add(key);
  }
  return value;
 }
@@ -70,7 +70,8 @@ export function mountCertificateWallet({host,memberId,api,isCurrent,onOpen}){
    const card=el('article',null,'member-empty');card.dataset.certificateId=c.id;card.dataset.certificateKind=c.kind;
    card.append(el('p',c.kind==='legacy'?'Kaynaklı geçmiş belge':'Katılım belgesi','member-kicker'),el('h3',c.eventTitle),el('p',c.serial,'member-serial'));
    const t=el('time',date.format(Date.parse(c.issuedAt))+' (İstanbul)');t.dateTime=c.issuedAt;card.append(t);
-   if(typeof onOpen==='function')card.append(button('PDF belgesini aç','open-certificate',async()=>{const stamp=sequence;if(!active(stamp)||writePending||intent)return;try{await onOpen({kind:c.kind,id:c.id});if(active(stamp))status('Belge isteğin tamamlandı.');}catch(error){if(!active(stamp))return;if(authError(error))closeAuthority();else status('Belge açılamadı. Güncel durumu yeniden kontrol et.');}}));
+   if(c.withdrawn)card.append(el('p','Belge geri çekildi. Etkinlik ekibiyle iletişime geçebilirsin.'));
+   else if(typeof onOpen==='function')card.append(button('PDF belgesini aç','open-certificate',async()=>{const stamp=sequence;if(!active(stamp)||writePending||intent)return;try{await onOpen({kind:c.kind,id:c.id});if(active(stamp))status('Belge isteğin tamamlandı.');}catch(error){if(!active(stamp))return;if(authError(error))closeAuthority();else status('Belge açılamadı. Güncel durumu yeniden kontrol et.');}}));
    list.append(card);
   }
   if(row.certificates.length>20){const nav=el('nav');nav.setAttribute('aria-label','Sertifika sayfaları');const prev=button('Önceki','previous',()=>{page--;render(data);listFocus();}),next=button('Sonraki','next',()=>{page++;render(data);listFocus();});prev.disabled=page===1;next.disabled=page*20>=row.certificates.length;nav.append(prev,el('span',`${page} / ${Math.ceil(row.certificates.length/20)}`),next);list.append(nav);}

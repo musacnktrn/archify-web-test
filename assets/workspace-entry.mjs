@@ -12,7 +12,7 @@ const screens={
  'campus-directory':{catalogOnly:true,title:'Kampüs rehberi',module:'./campus-directory.mjs',mount:'mountCampusDirectory'},
  'vacancy-apply':{private:true,param:'ilan',mode:'apply',title:'İlan başvurularım',module:'./vacancy-applications.mjs',mount:'mountVacancyApplications'},
  'vacancy-intake':{private:true,param:'ilan',mode:'intake',title:'İlanlarıma gelen başvurular',module:'./vacancy-applications.mjs',mount:'mountVacancyApplications'},
- 'company-workspace':{private:true,title:'Firma paneli',module:'./company-workspace.mjs',mount:'mountCompanyWorkspace'},
+ 'company-workspace':{private:true,memberView:'firma-paneli',title:'Firma paneli',module:'./company-workspace.mjs',mount:'mountCompanyWorkspace'},
  'vacancy-directory':{param:'ilan',title:'İş ve staj ilanları',module:'./company-workspace.mjs',mount:'mountVacancyDirectory',route:'career/vacancies'},
  'network-workspace':{private:true,title:'Mesleki kartım',module:'./network-profiles.mjs',mount:'mountNetworkWorkspace'},
  'network-directory':{param:'profil',title:'Mesleki ağ',module:'./network-profiles.mjs',mount:'mountNetworkDirectory',route:'network-profiles'}
@@ -63,6 +63,7 @@ export function startWorkspace(host,screen){
  function locked(code){
   let login='hesabim.html';
   if(screen.memberView&&!preview&&code!=='member_unavailable')login+='?devam='+screen.memberView;
+  if(screen.memberView==='eposta-dogrulama'&&!preview&&code!=='member_unavailable'&&/^#talep=[a-f0-9]{64}$/.test(location.hash))login+=location.hash;
   if(screen.mode&&!preview&&code!=='member_unavailable'){
    const params=new URLSearchParams({devam:screen.mode==='intake'?'firma-adaylari':'ilan-basvurusu'});
    const jobs=new URLSearchParams(location.search).getAll('ilan');

@@ -77,3 +77,9 @@ body[data-page="vacancy-directory"] .cw-card {
   body[data-page="vacancy-directory"] .cw-filters { display: grid; gap: 12px; }
   body[data-page="vacancy-directory"] .cw-filters select { min-width: 0; width: 100%; }
 }
+
+/* [codex] ureten: codex · F15: dar ekranda büyütülen metin akışı. */
+@media (max-width: 360px) {
+  .publication-rail { flex-wrap: wrap; column-gap: 12px; row-gap: 4px; }
+  .publication-rail a { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+}

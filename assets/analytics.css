@@ -27,7 +27,8 @@
 #community-profile-form small, #community-profile-status { font-size: 12px; line-height: 1.7; color: var(--muted); }
 #community-profile-status { padding-block: 16px; min-height: 40px; }
 #community-profile-status.error { color: #8a321f; }
-#community-profile-fields:disabled { opacity: .6; }
+/* [codex] Dim only controls. Their labels remain readable while the catalogue loads. */
+#community-profile-fields:disabled :is(input, select, button) { opacity: .6; cursor: not-allowed; }
 #profile-submit { margin-top: 26px; }
 #community-recommendations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-block: 25px; }
 .community-choice { display: flex; flex-direction: column; align-items: start; padding: 24px; border: 1px solid var(--line); background: transparent; min-width: 0; }
@@ -55,3 +56,8 @@
  .community-choice { padding: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .consent-banner, .consent-dialog { scroll-behavior: auto; } }
+
+/* [codex] Leave the form usable before an optional privacy choice, including with enlarged text. */
+@media (max-width: 480px) {
+ .consent-banner { max-height: max(5rem, calc(48svh - 80px)); }
+}

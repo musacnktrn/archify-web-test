@@ -35,7 +35,10 @@ export function createCareerAccountChoice({form,preview=false,base,fetch:fetcher
   try{
    const response=await fetcher(url,{method:'GET',credentials:'same-origin',cache:'no-store',redirect:'error',...options,signal:controller.signal});
    const value=await response.json().catch(()=>{throw fail('network');});
-   if(!response.ok)throw fail(typeof value?.error==='string'?value.error:'network',response.status);
+   if(!response.ok){
+    const error=fail(typeof value?.error==='string'?value.error:'network',response.status);
+    error.field=response.headers?.get?.('X-Archify-Invalid-Field');throw error;
+   }
    return value;
   }catch(error){if(error.code)throw error;throw fail('network');}
   finally{clearTimeout(timer);controllers.delete(controller);}

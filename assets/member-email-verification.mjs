@@ -66,9 +66,22 @@ export async function mountEmailVerification({host,memberId,api,isCurrent}){
   }
  }
  function clear(){stopTimers();for(const input of body.querySelectorAll('input'))input.value='';body.replaceChildren();delete root.dataset.state;}
+ async function matchesLink(row,fragment){
+  if(!fragment.startsWith('#talep='))return true;
+  if(row.status!=='pending'||!/^#talep=[a-f0-9]{64}$/.test(fragment))return false;
+  const digest=await win.crypto.subtle.digest('SHA-256',new TextEncoder().encode('archify:email:'+memberId+':'+row.revision));
+  return fragment==='#talep='+Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+ }
  async function read(note=''){
   const token=++sequence;clear();setBusy(true);setStatus('Hesabın ve doğrulama durumu kontrol ediliyor…');
-  try{const row=await api(path);if(current(token)){render(row);setStatus(note);}}
+  try{
+   const fragment=win.location.hash,row=await api(path),matches=await matchesLink(row,fragment);
+   if(!current(token)||fragment!==win.location.hash)return;
+   if(!matches){
+    root.dataset.state='inactive-link';setStatus('Bu doğrulama bağlantısı artık etkin değil veya bu hesaba ait değil.');
+    const link=element('a','Hesabımdaki güncel doğrulama adımını aç','text-link');link.href='eposta-dogrulama.html';body.append(link);
+   }else{render(row);setStatus(note);}
+  }
   catch{if(current(token)){clear();setStatus('Hesap durumu okunamadı.');body.append(button('Yeniden dene',()=>void read()));}}
   finally{if(current(token))setBusy(false);}
  }
@@ -77,11 +90,14 @@ export async function mountEmailVerification({host,memberId,api,isCurrent}){
   stopTimers();setBusy(true);setStatus('İşlemin kontrol ediliyor…');
   try{
    const result=await api(path+'/'+action,{...values,expectedRevision:row.revision,requestId:win.crypto.randomUUID()});
-   if(current(token)){render(result);setStatus(result.status==='delivery_failed'?statuses.delivery_failed:action==='confirm'?'Adres hesabında doğrulandı.':action==='cancel'?'Talep iptal edildi.':'Talebin güncellendi.');}
+   if(current(token)){if(win.location.hash.startsWith('#talep=')&&action==='confirm'&&result.status==='verified')win.history.replaceState(win.history.state,'',win.location.pathname+win.location.search);
+    if(win.location.hash.startsWith('#talep=')&&action!=='confirm'){await read();return;}
+    render(result);setStatus(result.status==='delivery_failed'?statuses.delivery_failed:action==='confirm'?'Adres hesabında doğrulandı.':action==='cancel'?'Talep iptal edildi.':'Talebin güncellendi.');}
   }catch(e){if(current(token)){
    const message=e?.code==='invalid_current_password'?'Mevcut parola doğrulanamadı.':e?.status===429?'Deneme sınırına ulaştın. Daha sonra tekrar deneyebilirsin.':action==='confirm'&&[409,422].includes(e?.status)?'Kod doğrulanamadı. Güncel talebi ve süreyi kontrol et.':'İşlem doğrulanamadı. Güncel hesap durumu yeniden okunuyor.';
    await read(message);
   }}finally{if(current(token))setBusy(false);}
  }
- await read();return ()=>{live=false;sequence++;clear();root.remove();};
+ const onLinkChange=()=>void read();win.addEventListener('hashchange',onLinkChange);
+ await read();return ()=>{win.removeEventListener('hashchange',onLinkChange);live=false;sequence++;clear();root.remove();};
 }

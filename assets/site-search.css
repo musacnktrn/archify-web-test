@@ -122,3 +122,8 @@
 [data-theme=dark] .site-search,.site-search[data-theme=dark] { --ss-paper:#242a25;--ss-ink:#efeee4;--ss-muted:#b9bfb1;--ss-line:#56614f;--ss-wash:#30382f;--ss-board:#d7e0ba;--ss-board-text:#20291f;--ss-accent:#2f431d;--ss-warning:#e3d69a;--ss-warning-paper:#383828; }
 [data-theme=dark] .site-search .ss-submit:hover { background:#e6edce; }
 @media (prefers-reduced-motion:reduce) { .site-search * { transition:none!important; scroll-behavior:auto!important; } }
+
+/* [codex] ureten: codex · F15: dar ekranda büyütülen metin akışı. */
+@media (max-width: 640px) {
+  .ss-form-foot { flex-wrap: wrap; row-gap: 4px; }
+}

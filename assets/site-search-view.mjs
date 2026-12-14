@@ -68,7 +68,7 @@ export function mountSiteSearch({host, readSources, buildIndex, search}) {
   const layout = el('div', 'ss-layout'), directory = el('aside', 'ss-directory'), filters = el('div', 'ss-kinds');
   directory.append(el('h2', '', 'İçerik türü')); filters.setAttribute('role', 'group'); filters.setAttribute('aria-label', 'İçerik türünü seç'); directory.append(filters);
   const content = el('div', 'ss-content'), headingRow = el('div', 'ss-heading-row'), heading = el('h2', 'ss-results-title', 'Hızlı erişim'); heading.tabIndex = -1;
-  const status = el('p', 'ss-status'); status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); status.setAttribute('aria-atomic', 'true');
+  const status = el('p', 'ss-status'); status.id = 'site-search-status'; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite'); status.setAttribute('aria-atomic', 'true');
   headingRow.append(heading, status);
   const warning = el('p', 'ss-warning'); warning.hidden = true; warning.dataset.searchPartial = '';
   const resultHost = el('div'); resultHost.dataset.searchResults = '';
@@ -78,6 +78,8 @@ export function mountSiteSearch({host, readSources, buildIndex, search}) {
   const refresh = el('button', 'ss-text-button', 'İçeriği yenile'); refresh.type = 'button'; refresh.dataset.searchAction = 'refresh';
   sourceFoot.append(sourceDetails, refresh); content.append(headingRow, warning, resultHost, pages, sourceFoot); layout.append(directory, content); root.append(header, form, layout); host.replaceChildren(root);
   let alive = true, suspended = doc.hidden, generation = 0, loading = false, index = null, query = '', kind = 'all', page = 1, browsing = false, composing = false;
+  // [codex] Restore the focused public result after a background refresh, within this page only.
+  let returnResultId = null;
   const current = () => alive && root.parentNode === host;
   const visible = () => current() && !suspended && !doc.hidden;
   const buttons = new Map();
@@ -114,8 +116,10 @@ export function mountSiteSearch({host, readSources, buildIndex, search}) {
     if (!visible() || index === null || loading) { controls(); return; }
     const queryValid = [...query].length <= 120 && !/[\u0000-\u001f\u007f]/.test(query);
     input.setCustomValidity(queryValid ? '' : 'En fazla 120 karakterlik bir arama ifadesi yaz.');
+    if (queryValid) { input.removeAttribute('aria-invalid'); input.setAttribute('aria-describedby', privacy.id); }
+    else { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', privacy.id + ' ' + status.id); }
     if (!queryValid) {
-      resetResults(); root.dataset.searchState = 'invalid'; status.textContent = 'Arama ifadesini kontrol et.';
+      resetResults(); root.dataset.searchState = 'invalid'; status.textContent = 'En fazla 120 karakter kullan. Satır sonunu veya kontrol karakterini kaldır.';
       notice('En fazla 120 karakter', 'Daha kısa bir ifade yaz; satır sonu veya kontrol karakteri kullanma.'); controls(); return;
     }
     const initial = !query.trim() && kind === 'all' && !browsing;
@@ -183,13 +187,20 @@ export function mountSiteSearch({host, readSources, buildIndex, search}) {
       const sources = await readSources();
       if (!visible() || turn !== generation) return;
       index = buildIndex(sources); loading = false; render(focus);
+      if (returnResultId !== null && doc.activeElement === doc.body && !focus) {
+        const previous = [...resultHost.querySelectorAll('[data-search-id]')].find(row => row.dataset.searchId === returnResultId);
+        (previous?.querySelector('a') || heading).focus({preventScroll: true});
+      }
+      returnResultId = null;
     } catch {
       if (!visible() || turn !== generation) return;
       index = null; loading = false; resetResults(); root.dataset.searchState = 'error'; status.textContent = 'İçerik yüklenemedi.';
       notice('Şu anda arama yapılamıyor', 'İçeriği yenileyerek tekrar deneyebilirsin.'); controls();
     }
   }
-  function hide() { if (!current()) return; suspended = true; generation++; index = null; loading = false; resetResults(); root.dataset.searchState = 'hidden'; status.textContent = 'Döndüğünde içerik yeniden kontrol edilecek.'; controls(); }
+  function hide() { if (!current()) return;
+    if (!suspended) returnResultId = resultHost.contains(doc.activeElement) ? doc.activeElement.closest('[data-search-id]')?.dataset.searchId ?? null : null;
+    suspended = true; generation++; index = null; loading = false; resetResults(); root.dataset.searchState = 'hidden'; status.textContent = 'Döndüğünde içerik yeniden kontrol edilecek.'; controls(); }
   function show() { if (!current() || doc.hidden) return; suspended = false; void load(); }
   const visibility = () => doc.hidden ? hide() : suspended && show();
   const pageShow = event => { if (event.persisted || suspended) show(); };

@@ -32,10 +32,18 @@ export function renderSeatPlan({host,seats,plan=null,selectedId='',onSelect=()=>
   host.innerHTML=`<div class="seat-plan-heading"><div><p class="seat-plan-kicker">KOLTUK SEÇİMİ</p><h4>Uygun bir yer seç</h4></div></div>${legend}<p class="seat-plan-footnote">Bu görünüm koltuk listesidir; salondaki fiziksel konumları göstermez.</p><div class="seat-plan-grid">${safeSeats.slice(0,200).map(s=>`<button type="button" class="r14-seat" data-seat-id="${esc(s.id)}" aria-pressed="${s.id===selected}" aria-label="${esc(label(s,selected))}"${s.available===true?'':' disabled'}>${esc(s.label)}</button>`).join('')}</div>${selectionNote}${safeSeats.length>200?'<p class="seat-plan-footnote">İlk 200 koltuk gösteriliyor. Tüm koltuklar seçim listesinde bulunur.</p>':''}${safeSeats.length?'':'<p class="seat-plan-footnote">Bu bilet sınıfında gösterilebilen koltuk bulunmuyor.</p>'}`;
  }
  const controls=[...host.querySelectorAll('[data-seat-id]')],findControl=id=>controls.find(el=>el.dataset.seatId===id);
- function mark(id){selected=byId.get(id)?.available===true?id:'';for(const el of controls){const s=byId.get(el.dataset.seatId);el.setAttribute('aria-pressed',String(s.id===selected));el.setAttribute('aria-label',label(s,selected));}const note=host.querySelector('#r14-seat-map-status');note.textContent=selected?`Seçili koltuk: ${byId.get(selected).label} · 1 koltuk`:'Seçili koltuk yok · 0 koltuk';}
+ function mark(id){
+  selected=byId.get(id)?.available===true?id:'';
+  if(physical&&selected&&findControl(selected))activeId=selected;
+  for(const el of controls){
+   const s=byId.get(el.dataset.seatId),name=label(s,selected);
+   el.setAttribute('aria-pressed',String(s.id===selected));el.setAttribute('aria-label',name);
+   if(physical){el.setAttribute('tabindex',s.id===activeId?'0':'-1');el.querySelector('title').textContent=name;}
+  }
+  const note=host.querySelector('#r14-seat-map-status');note.textContent=selected?`Seçili koltuk: ${byId.get(selected).label} · 1 koltuk`:'Seçili koltuk yok · 0 koltuk';}
  function focusSeat(id){if(!byId.get(id)?.available)return false;const target=findControl(id);if(!target)return false;activeId=id;for(const el of controls)if(physical)el.setAttribute('tabindex',el.dataset.seatId===id?'0':'-1');target.focus({preventScroll:true});if(zoom>1)target.scrollIntoView?.({block:'nearest',inline:'nearest',behavior:'instant'});return true;}
  function locked(){for(let node=host;node;node=node.parentElement)if(node.tagName==='FIELDSET'&&node.disabled)return true;return false;}
- function activate(id){if(locked()||byId.get(id)?.available!==true)return;if(physical){activeId=id;for(const el of controls)el.setAttribute('tabindex',el.dataset.seatId===id?'0':'-1');}mark(id);onSelect(id);}
+ function activate(id){if(locked()||byId.get(id)?.available!==true)return;mark(id);onSelect(id);}
  for(const el of controls){el.addEventListener('click',()=>activate(el.dataset.seatId));if(physical)el.addEventListener('keydown',event=>{if(locked()||byId.get(el.dataset.seatId)?.available!==true)return;if(event.key==='Enter'||event.key===' '){event.preventDefault();activate(el.dataset.seatId);}else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();focusSeat(directionalSeat(availablePositions,el.dataset.seatId,event.key));}});}
  if(physical){const viewport=host.querySelector('.seat-plan-viewport'),out=host.querySelector('[data-seat-map-action="zoom-out"]'),inside=host.querySelector('[data-seat-map-action="zoom-in"]');const zoomTo=value=>{zoom=Math.max(1,Math.min(3,value));viewport.setAttribute('data-zoom',String(zoom));host.querySelector('[data-seat-map-zoom]').textContent='%'+zoom*100;out.disabled=zoom===1;inside.disabled=zoom===3;if(zoom===1){viewport.scrollTop=0;viewport.scrollLeft=0;}};out.addEventListener('click',()=>zoomTo(zoom-1));inside.addEventListener('click',()=>zoomTo(zoom+1));host.querySelector('[data-seat-map-action="reset"]').addEventListener('click',()=>zoomTo(1));}
  mark(selected);return {mode:physical?'physical':'grid',mark,focusSeat};

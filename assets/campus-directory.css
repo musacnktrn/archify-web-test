@@ -16,3 +16,9 @@
 .campus-directory .cd-events-list a { font-weight:600; overflow-wrap:anywhere; text-underline-offset:.2em; }
 .campus-directory .cd-events-list span { color:var(--cd-muted); font-size:.86rem; }
 @media(max-width:600px){.campus-directory .cd-events-list li{grid-template-columns:1fr}}
+
+/* [codex] ureten: codex · F15: dar ekranda büyütülen metin akışı. */
+@media (max-width: 360px) {
+  .campus-directory .cd-school-copy { min-inline-size: 0; }
+  .campus-directory .cd-school-title { max-inline-size: 100%; overflow-wrap: anywhere; }
+}

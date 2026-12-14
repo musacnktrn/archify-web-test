@@ -72,13 +72,16 @@ function basicUTC(value) { return value.replace(/[-:]/g, ''); }
 export function createEventCalendarFile(event, options = {}) {
   const state = eventCalendarEligibility(event, options);
   if (!state.available) throw Object.assign(new Error('calendar_' + state.reason), { code: 'calendar_' + state.reason });
+  const session=options.sessionId;
+  if(session!==undefined&&(typeof session!=='string'||!/^[a-z0-9][a-z0-9-]{0,63}$/.test(session)))throw new Error('calendar_session');
+  const scope=session===undefined?event.slug:session+'.'+event.slug;
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//Archify//Public Event Calendar//TR',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    'UID:' + event.slug + '@events.archify.com.tr',
+    'UID:' + scope + '@events.archify.com.tr',
     'DTSTAMP:' + basicUTC(options.serverNow),
     'DTSTART:' + basicUTC(event.startAt),
     'DTEND:' + basicUTC(event.endAt),
@@ -88,5 +91,5 @@ export function createEventCalendarFile(event, options = {}) {
   const location = [...new Set([event.venue, event.city].filter(value => typeof value === 'string' && value.trim()).map(value => value.trim()))].join(' · ');
   if (location) lines.push('LOCATION:' + calendarText(location));
   lines.push('END:VEVENT', 'END:VCALENDAR');
-  return { filename: 'archify-' + event.slug + '.ics', mimeType: 'text/calendar;charset=utf-8', text: lines.map(foldLine).join('\r\n') + '\r\n' };
+  return { filename: 'archify-' + scope + '.ics', mimeType: 'text/calendar;charset=utf-8', text: lines.map(foldLine).join('\r\n') + '\r\n' };
 }

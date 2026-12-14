@@ -40,6 +40,8 @@ export function registrationState(event, now = Date.now()) {
   if (event.status !== 'published' || event.registrationOpen !== true) return { open: false, label: 'Başvuru kapalı', detail: 'Bu etkinlik şu anda başvuru almıyor.' };
   if (!event.startAt || !Number.isFinite(Date.parse(event.startAt))) return { open: false, label: 'Tarih duyurulacak', detail: 'Etkinlik tarihi netleştiğinde başvuru durumu burada gösterilecek.' };
   if ((!event.endAt && Date.parse(event.startAt) < now) || (event.endAt && !Number.isFinite(Date.parse(event.endAt)))) return { open: false, label: 'Başvuru kapalı', detail: 'Bu etkinlik şu anda başvuru almıyor.' };
+  if (event.capacityState === 'full') return {open:false, label:'Kontenjan dolu', detail:'Bu etkinlikte şu anda boş yer yok.'};
+  if (Object.hasOwn(event, 'capacityState') && event.capacityState !== 'available') return {open:false, label:'Kontenjan teyidi bekleniyor', detail:'Yer durumu doğrulandığında başvuru buradan açılır.'};
   return { open: true, label: 'Başvuru açık', detail: 'Başvurunu tamamla; son durum ve kapasite kayıt sırasında kontrol edilir.' };
 }
 export function archiveEvent(event) {

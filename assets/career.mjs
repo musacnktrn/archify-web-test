@@ -12,7 +12,7 @@ const requiredStatus=()=>form?.querySelector('#educationStatus')?.value==='stude
 const hasInternship=()=>Boolean(form?.querySelector('input[name="positions"][value="internship"]:checked'));
 const id=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')};
 let csrf=null,requestId=id(),busy=false,done=false,stepIndex=0,accountChoice=null;
-const messages={invalid_phone:'Geçerli bir telefon numarası gir.',invalid_email:'Geçerli e-posta adresi gir.',invalid_city:'Bir şehir seç.',invalid_positions:'En az bir pozisyon seç.',invalid_fields:'En az bir mesleki alan seç.',class_required:'Sınıfını seç.',internship_period_required:'Staj dönemini belirt.',cv_required:'CV veya portfolyo için PDF ya da HTTPS bağlantısı ekle.',invalid_file:'Dosya boyutunu kontrol et: PDF en çok 10 MB, fotoğraf en çok 3 MB.',invalid_file_type:'CV için PDF, fotoğraf için JPEG veya PNG kullan.',invalid_referenceInfo:'Referans alanına başka bir kişinin telefon veya e-posta bilgisini yazma.',terms_required:'Başvuru açıklamasını okuyup onayla.',contact_consent_required:'Firma başvurusuyla ilgili iletişim seçimini işaretle.',rate_limited:'Çok sık deneme yapıldı. Daha sonra tekrar dene.',idempotency_conflict:'Başvuru bilgileri değişti. Yeniden dene.',invalid_url:'HTTPS ile başlayan geçerli bir bağlantı gir.',invalid_gender:'Cinsiyet alanındaki seçeneklerden birini seç veya boş bırak.',invalid_military:'Askerlik durumu için geçerli bir seçenek seç.',military_not_applicable:'Askerlik alanı yalnız erkek seçimi için kullanılabilir.'};
+const messages={invalid_phone:'Geçerli bir telefon numarası gir.',invalid_email:'Geçerli e-posta adresi gir.',invalid_city:'Bir şehir seç.',invalid_positions:'En az bir pozisyon seç.',invalid_fields:'En az bir mesleki alan seç.',class_required:'Sınıfını seç.',internship_period_required:'Staj dönemini belirt.',cv_required:'CV veya portfolyo için PDF ya da HTTPS bağlantısı ekle.',invalid_file:'Boş dosya yüklenemez. PDF en fazla 10 MB, fotoğraf en fazla 3 MB olabilir.',invalid_file_type:'CV için PDF, fotoğraf için JPEG veya PNG kullan.',invalid_referenceInfo:'Referans alanına başka bir kişinin telefon veya e-posta bilgisini yazma.',terms_required:'Başvuru açıklamasını okuyup onayla.',contact_consent_required:'Firma başvurusuyla ilgili iletişim seçimini işaretle.',rate_limited:'Çok sık deneme yapıldı. Daha sonra tekrar dene.',idempotency_conflict:'Başvuru bilgileri değişti. Yeniden dene.',invalid_url:'HTTPS ile başlayan geçerli bir bağlantı gir.',invalid_gender:'Cinsiyet alanındaki seçeneklerden birini seç veya boş bırak.',invalid_military:'Askerlik durumu için geçerli bir seçenek seç.',military_not_applicable:'Askerlik alanı yalnız erkek seçimi için kullanılabilir.'};
 function show(message,kind=''){if(!status)return;status.textContent=message;status.className='form-status'+(kind?' '+kind:'');if(kind)status.focus();}
 Object.assign(messages,MEMBER_CAREER_ERRORS);
 function isLocked(){return busy||done||(!preview&&!csrf);}
@@ -99,13 +99,30 @@ async function submit(e){
   else if(!company&&(cv||photo)){
    const multi=new FormData();multi.set('payload',JSON.stringify(data));if(cv)multi.set('cv',cv);if(photo)multi.set('photo',photo);
    const req=await fetch(new URL('api/kariyer-dosya.php',base),{method:'POST',credentials:'same-origin',headers:{'X-CSRF-Token':csrf,...analyticsRequestHeaders(),...advertisingRequestHeaders()},body:multi,cache:'no-store'});
-   response=await req.json().catch(()=>({error:'network'}));if(!req.ok)throw Object.assign(Error(response.error||'network'),{code:response.error,status:req.status});
+   response=await req.json().catch(()=>({error:'network'}));if(!req.ok)throw Object.assign(Error(response.error||'network'),{code:response.error,status:req.status,field:req.headers.get('X-Archify-Invalid-Field')});
   }else response=await call(company?'career/companies':'career/candidates',data);
   if(response.status!=='received'||typeof response.reference!=='string')throw Error('network');
   done=true;accountChoice?.complete();form.reset();fields.hidden=true;form.querySelector('.career-actions')?.setAttribute('hidden','');window.dispatchEvent(new Event('archify:accepted'));
   show((accountLinked?'Başvurun alındı ve hesabına bağlandı. ':'Başvurun alındı. ')+'Archify ekibi değerlendirecek. Referans: '+response.reference,'success');
   if(accountLinked){const link=doc.createElement('a');link.className='text-link';link.href='hesabim.html#member-career';link.textContent='Başvurumu hesabımda gör ↗';status.append(doc.createElement('br'),link);}
- }catch(error){show(messages[error.code]||'Başvurun henüz doğrulanamadı. Aynı bilgilerle tekrar deneyebilirsin.','error');fields.disabled=false;if(error.code==='idempotency_conflict')requestId=id();}
+ }catch(error){
+  fields.disabled=false;
+  const file=['invalid_file','invalid_file_type'].includes(error.code)&&['cv','photo'].includes(error.field)?form.elements.namedItem(error.field):null;
+  if(file){
+   const index=steps.indexOf(file.closest('[data-career-step]'));if(index>=0)showStep(index);
+   if(!file.hasAttribute('aria-invalid')){
+    const originalDescription=file.getAttribute('aria-describedby');
+    file.setAttribute('aria-invalid','true');
+    file.setAttribute('aria-describedby',[originalDescription,status.id].filter(Boolean).join(' '));
+    file.addEventListener('change',()=>{
+     file.removeAttribute('aria-invalid');
+     if(originalDescription)file.setAttribute('aria-describedby',originalDescription);else file.removeAttribute('aria-describedby');
+    },{once:true});
+   }
+   show((error.field==='cv'?'CV dosyası':'Fotoğraf')+' kabul edilmedi. '+messages[error.code],'error');file.focus();
+  }else show(messages[error.code]||'Başvurun henüz doğrulanamadı. Aynı bilgilerle tekrar deneyebilirsin.','error');
+  if(error.code==='idempotency_conflict')requestId=id();
+ }
  finally{busy=false;updateNavigation();}
 }
 async function setup(){

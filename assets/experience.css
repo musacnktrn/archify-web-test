@@ -101,6 +101,13 @@ h3 {
 .button-dark:hover {
   background: #454b3b;
 }
+/* [codex] The three application actions retain the shared button geometry in every state. */
+.button.application-submit:disabled {
+  background: #e2e3d9;
+  border-color: #a2a696;
+  color: #484e40;
+  cursor: not-allowed;
+}
 .button-secondary:hover {
   background: #e9ecdf;
 }
@@ -1190,8 +1197,12 @@ body[data-category-page="yurt-disi-tur"] .ux-masthead-aside {
   border-radius: 2px;
   font-size: 16px;
 }
+/* [codex] Disabled inputs retain their native state. The accompanying instructions remain legible. */
 .application-form fieldset:disabled {
-  opacity: 0.75;
+  opacity: 1;
+}
+.application-form fieldset:disabled :is(input, select, textarea, button):disabled {
+  cursor: not-allowed;
 }
 .application-form fieldset:disabled :is(input, select, textarea, button) {
   cursor: not-allowed;
@@ -2508,4 +2519,27 @@ body[data-category-page="yurt-disi-tur"] .ux-masthead-aside {
     margin-inline: -9px;
     padding-inline: 10px;
   }
+}
+
+/* [codex] Form and navigation keep visible recovery targets in the visitor view. */
+body[data-page="application"] #phone-error:not([hidden]) {
+  display: block;
+  border-inline-start: 3px solid currentColor;
+  padding-inline-start: .65rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  html { scroll-padding-block-end: calc(5rem + env(safe-area-inset-bottom)); }
+  :is(.menu-toggle, .mobile-bar [data-mobile-menu], .nav-disclosure):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -4px;
+  }
+}
+
+/* [codex] ureten: codex · F15: dar ekranda büyütülen metin akışı. */
+@media (max-width: 560px) {
+  .ux-section-title > * { min-inline-size: 0; max-inline-size: 100%; }
+  .ux-section-title h2 { overflow-wrap: anywhere; }
 }

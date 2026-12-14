@@ -2,8 +2,63 @@
 import {escapeHTML as esc} from './core.mjs';
 const id=value=>typeof value==='string'&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(value);
 export function publicEventForm(value){if(!value||!Number.isInteger(value.revision)||value.revision<1||!Array.isArray(value.questions)||value.questions.length>30)throw Object.assign(new Error('form'),{code:'form_unavailable'});const seen=new Set(),questions=[];for(const q of value.questions){if(!id(q.id)||seen.has(q.id)||typeof q.label!=='string'||[...q.label].length>180||!['text','textarea','choice','boolean'].includes(q.type)||typeof q.required!=='boolean')throw Object.assign(new Error('form'),{code:'form_unavailable'});seen.add(q.id);const item={id:q.id,label:q.label,type:q.type,required:q.required};if(['text','textarea'].includes(q.type)){if(!Number.isInteger(q.maxLength)||q.maxLength<1||q.maxLength>2000)throw Object.assign(new Error('form'),{code:'form_unavailable'});item.maxLength=q.maxLength;}if(q.type==='choice'){if(!Array.isArray(q.options)||q.options.length<2||q.options.length>20||new Set(q.options.map(o=>o.id)).size!==q.options.length||q.options.some(o=>!id(o.id)||typeof o.label!=='string'))throw Object.assign(new Error('form'),{code:'form_unavailable'});item.options=q.options.map(o=>({id:o.id,label:o.label}));}questions.push(item);}return {revision:value.revision,questions};}
-export function renderEventQuestions(host,value,prefix='event-question'){const form=publicEventForm(value);host.innerHTML=form.questions.map(q=>{const controlId=`${prefix}-${q.id}`,attributes=`id="${esc(controlId)}" name="${esc(controlId)}" ${q.required?'required':''}`;let control;if(q.type==='text')control=`<input type="text" ${attributes} maxlength="${q.maxLength}" autocomplete="off">`;else if(q.type==='textarea')control=`<textarea ${attributes} maxlength="${q.maxLength}" rows="3"></textarea>`;else control=`<select ${attributes}><option value="">Seçiniz</option>${q.type==='boolean'?'<option value="true">Evet</option><option value="false">Hayır</option>':q.options.map(o=>`<option value="${esc(o.id)}">${esc(o.label)}</option>`).join('')}</select>`;return `<div class="event-question"><label for="${esc(controlId)}">${esc(q.label)}${q.required?' <span aria-hidden="true">*</span>':''}</label>${control}</div>`;}).join('');const controls=form.questions.map(q=>[q,host.querySelector('#'+prefix+'-'+q.id)]);return {validate(){return controls.every(([,element])=>element.reportValidity());},read(){const answers={};for(const [q,element]of controls){const value=String(element.value||'').trim();if(!value){if(q.required)throw Object.assign(new Error('required'),{code:'form_answer_required'});continue;}if(q.type==='boolean'){if(!['true','false'].includes(value))throw Object.assign(new Error('invalid'),{code:'invalid_form_answers'});answers[q.id]=value==='true';}else if(q.type==='choice'){if(!q.options.some(o=>o.id===value))throw Object.assign(new Error('invalid'),{code:'invalid_form_answers'});answers[q.id]=value;}else{if([...value].length>q.maxLength)throw Object.assign(new Error('invalid'),{code:'invalid_form_answers'});answers[q.id]=value;}}return {formRevision:form.revision,answers};}};}
-export async function setupEventQuestions({document,host=document.querySelector('#event-questions'),preview,request,eventSlug}){const empty={validate:()=>true,read:()=>({})};if(!host){if(preview)return empty;throw Object.assign(new Error('form host'),{code:'form_unavailable'});}host.innerHTML='';if(preview){host.hidden=true;return empty;}if(typeof eventSlug!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(eventSlug))throw Object.assign(new Error('event'),{code:'form_unavailable'});let data;try{data=await request('event-forms/'+encodeURIComponent(eventSlug));}catch{throw Object.assign(new Error('form service'),{code:'form_unavailable'});}if(data.form===null){host.hidden=true;return empty;}host.hidden=false;const form=publicEventForm(data.form);if(!form.questions.length){host.hidden=true;return{validate:()=>true,read:()=>({formRevision:form.revision,answers:{}})};}host.innerHTML='<h3>Etkinliğe özel sorular</h3><p class="event-form-note">Yanıtların yalnız başvurun için saklanır; herkese açık yayımlanmaz.</p><div id="event-question-fields"></div>';return renderEventQuestions(host.querySelector('#event-question-fields'),form);}
+// [codex] Drafts stay in this page only. A changed question must not inherit a different answer.
+function questionDraft(controls){
+ const draft=new Map();
+ for(const [q,field] of controls){
+  if(!field.value)continue;
+  const option=q.options?.find(o=>o.id===field.value);
+  draft.set(q.id,{type:q.type,label:q.label,value:field.value,optionLabel:option?.label});
+ }
+ return draft;
+}
+function restoreQuestions(controls,draft){
+ let restored=0;
+ for(const [q,field] of controls){
+  const old=draft.get(q.id);
+  if(!old||old.type!==q.type||old.label!==q.label)continue;
+  if(q.type==='choice'&&!q.options.some(o=>o.id===old.value&&o.label===old.optionLabel))continue;
+  if(q.type==='boolean'&&!['true','false'].includes(old.value))continue;
+  if(q.maxLength&&[...old.value].length>q.maxLength)continue;
+  field.value=old.value;restored++;
+ }
+ return restored===draft.size;
+}
+export function renderEventQuestions(host,value,prefix='event-question'){const form=publicEventForm(value);host.innerHTML=form.questions.map(q=>{const controlId=`${prefix}-${q.id}`,attributes=`id="${esc(controlId)}" name="${esc(controlId)}" ${q.required?'required':''}`;let control;if(q.type==='text')control=`<input type="text" ${attributes} maxlength="${q.maxLength}" autocomplete="off">`;else if(q.type==='textarea')control=`<textarea ${attributes} maxlength="${q.maxLength}" rows="3"></textarea>`;else control=`<select ${attributes}><option value="">Seçiniz</option>${q.type==='boolean'?'<option value="true">Evet</option><option value="false">Hayır</option>':q.options.map(o=>`<option value="${esc(o.id)}">${esc(o.label)}</option>`).join('')}</select>`;return `<div class="event-question"><label for="${esc(controlId)}">${esc(q.label)}${q.required?' <span aria-hidden="true">*</span>':''}</label>${control}</div>`;}).join('');const controls=form.questions.map(q=>[q,host.querySelector('#'+prefix+'-'+q.id)]);
+ for(const [question,field] of controls){
+  if(!question.required)continue;
+  const help=host.ownerDocument.createElement('small');help.id=field.id+'-help';help.hidden=true;
+  field.parentElement.append(help);field.setAttribute('aria-describedby',help.id);
+  const clear=()=>{field.setCustomValidity('');field.removeAttribute('aria-invalid');help.hidden=true;};
+  field.addEventListener('invalid',()=>{if(!field.value.trim()){field.setAttribute('aria-invalid','true');help.textContent=question.label+' alanını yanıtla.';help.hidden=false;}});
+  field.addEventListener('input',clear);field.addEventListener('change',clear);
+ }
+ return {draft:()=>questionDraft(controls),restore:draft=>restoreQuestions(controls,draft),validate(){return controls.every(([q,field])=>{
+  if(q.required&&!field.value.trim())field.setCustomValidity(q.label+' alanını yanıtla.');
+  if(field.reportValidity())return true;
+  field.focus();return false;
+ });},read(){const answers={};for(const [q,element]of controls){const value=String(element.value||'').trim();if(!value){if(q.required)throw Object.assign(new Error('required'),{code:'form_answer_required'});continue;}if(q.type==='boolean'){if(!['true','false'].includes(value))throw Object.assign(new Error('invalid'),{code:'invalid_form_answers'});answers[q.id]=value==='true';}else if(q.type==='choice'){if(!q.options.some(o=>o.id===value))throw Object.assign(new Error('invalid'),{code:'invalid_form_answers'});answers[q.id]=value;}else{if([...value].length>q.maxLength)throw Object.assign(new Error('invalid'),{code:'invalid_form_answers'});answers[q.id]=value;}}return {formRevision:form.revision,answers};}};}
+export async function setupEventQuestions({document,host=document.querySelector('#event-questions'),preview,request,eventSlug,active=()=>true}){
+ const empty={validate:()=>true,read:()=>({})};
+ if(!host){
+  if(preview)return empty;
+  throw Object.assign(new Error('form host'),{code:'form_unavailable'});
+ }
+ if(preview){host.innerHTML='';host.hidden=true;return empty;}
+ if(typeof eventSlug!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(eventSlug))throw Object.assign(new Error('event'),{code:'form_unavailable'});
+ let data;
+ try{data=await request('event-forms/'+encodeURIComponent(eventSlug));}
+ catch{throw Object.assign(new Error('form service'),{code:'form_unavailable'});}
+ if(!active())return empty;
+ const form=data.form===null?null:publicEventForm(data.form);
+ if(!form?.questions.length){
+  host.innerHTML='';host.hidden=true;
+  return form?{validate:()=>true,read:()=>({formRevision:form.revision,answers:{}})}:empty;
+ }
+ host.hidden=false;
+ host.innerHTML='<h3>Etkinliğe özel sorular</h3><p class="event-form-note">Yanıtların yalnız başvurun için saklanır; herkese açık yayımlanmaz.</p><div id="event-question-fields"></div>';
+ return renderEventQuestions(host.querySelector('#event-question-fields'),form);
+}
 const surveyVersions=new WeakMap();
 const messages={survey_participation_required:'Anket, etkinliğe giriş kaydı doğrulanan katılımcılara açılır.',survey_already_answered:'Bu bilet için anket yanıtı daha önce alındı.',survey_unavailable:'Bu etkinlik için açık anket bulunmuyor.',form_revision_conflict:'Anket soruları güncellendi. Sayfayı yenileyerek güncel formu açabilirsin.',form_answer_required:'Lütfen zorunlu soruları yanıtla.',invalid_form_answers:'Yanıtlarını kontrol ederek yeniden dene.',rate_limited:'Çok sık deneme yapıldı. Biraz bekleyip yeniden dene.'};
 export async function setupTicketSurvey({document,preview,request,session,token,crypto=globalThis.crypto}){const host=document.querySelector('#ticket-survey');if(!host)return null;const generation=(surveyVersions.get(host)||0)+1;surveyVersions.set(host,generation);const active=()=>surveyVersions.get(host)===generation;host.innerHTML='';host.hidden=true;if(preview||typeof token!=='string'||!/^[a-f0-9]{64}$/.test(token))return null;let busy=false,done=false,payload=null,controller=null;async function call(route,body){await session();if(!active())throw Object.assign(new Error('stale'),{code:'survey_stale'});try{return await request(route,body);}catch(error){if(['request_verification','csrf_invalid','invalid_csrf'].includes(error.code)){await session();if(!active())throw Object.assign(new Error('stale'),{code:'survey_stale'});return request(route,body);}throw error;}}

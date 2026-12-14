@@ -9,7 +9,7 @@
 .detail-visual{width:100%;min-width:0}.detail-visual>.cover{width:100%;max-width:100%;min-width:0}.detail-visual>.cover>span{min-width:0;max-width:100%}.category-tile,.category-tile>div{min-width:0}.category-tile h3{overflow-wrap:break-word}
 @media(max-width:620px){.category-grid{grid-template-columns:minmax(0,1fr)}.category-tile{min-height:160px;padding:24px;gap:20px}.category-tile h3{font-size:2rem}.category-tile p{font-size:.85rem;max-width:none}}
 .video-player{aspect-ratio:16/9;width:100%;overflow:hidden}.video-player .video-cover{aspect-ratio:16/9;width:100%;height:100%;margin:0}.video-trigger{font:inherit;text-align:left;cursor:pointer}.video-player iframe{display:block;width:100%;height:100%;border:0}.group-row{scroll-margin-top:100px}
-html:not(.js) .site-header{height:auto;flex-wrap:wrap;gap:20px;padding-block:20px}html:not(.js) #site-nav{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:20px!important;padding:0!important;height:auto!important}html:not(.js) .nav-disclosure,html:not(.js) .menu-toggle,html:not(.js) .mobile-bar button{display:none!important}
+html:not(.js) .site-header:not([data-menu-mode]){height:auto;flex-wrap:wrap;gap:20px;padding-block:20px}html:not(.js) .site-header:not([data-menu-mode]) #site-nav{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap;gap:20px!important;padding:0!important;height:auto!important}html:not(.js) .nav-disclosure,html:not(.js) .menu-toggle,html:not(.js) .mobile-bar button{display:none!important}
 
 /* [codex] 01a20fd9-f999-7b90-8b1b-b8cd977d4517 · Shared public search entry. */
 .site-header #site-nav .nav-search{display:inline-flex;align-items:center;justify-content:center;gap:.48rem;min-width:36px;min-height:40px;position:relative}
@@ -17,3 +17,27 @@ html:not(.js) .site-header{height:auto;flex-wrap:wrap;gap:20px;padding-block:20p
 .nav-search-symbol::after{content:"";position:absolute;width:7px;height:1.65px;background:currentColor;right:-5px;bottom:-2.5px;transform:rotate(45deg)}
 @media(min-width:801px){.nav-search-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:800px){.site-header #site-nav .nav-search{justify-content:flex-start}}
+
+/* [codex] The source directory uses each title as its primary navigation target. */
+@media (max-width: 800px) {
+  body[data-page="sources"] .source-row h2 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* [codex] Initial navigation remains usable until the enhanced controls own input. */
+.native-menu{display:none;position:relative}
+.site-header[data-menu-mode="native"] .native-menu{display:block}
+.site-header[data-menu-mode="native"] #site-nav,.site-header[data-menu-mode="native"] .menu-toggle{display:none!important}
+.native-menu summary{display:flex;align-items:center;min-height:44px;padding:0 .8rem;cursor:pointer;font-weight:650}
+.site-header .native-menu nav{position:absolute;z-index:1;inset:100% 0 auto auto;display:grid;width:min(20rem,85vw);height:auto;max-height:min(65vh,28rem);overflow:auto;overscroll-behavior:contain;padding:.5rem;background:#fff;color:#253529;border:1px solid #9fae9d;box-shadow:0 .3rem 1rem #0002}
+.native-menu:not([open])>nav{display:none}
+.native-menu a{display:block;padding:.6rem .8rem;color:inherit}
+.native-menu :focus-visible{outline:2px solid #335a43;outline-offset:-2px}
+body:has(.site-header[data-menu-mode="native"]) [data-mobile-menu]{visibility:hidden}
+@media (scripting:enabled){#event-detail:has(>.section>.loading-note){min-height:80svh}}

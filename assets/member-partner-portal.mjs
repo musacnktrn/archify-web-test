@@ -25,7 +25,11 @@ export async function mountPartnerPortal({host,memberId,api,isCurrent}){
   const seen=new Set();
   for(const s of data.shares){if(!portalId(s.shareId)||seen.has(s.shareId)||s.status!=='active'||!utcStamp(s.expiresAt)||s.expiresAt<=data.serverNow)throw Error('invalid_share');seen.add(s.shareId);
    const offer=offerMarkup(d,s.proposal);offer.dataset.offer=s.shareId;offer.append(el('p','Erişim sonu · '+portalDate(s.expiresAt)+' (İstanbul)','pp-end'));list.append(offer);}
-  if(!data.shares.length)list.append(el('p','Bu hesapla paylaşılmış, erişim süresi açık bir teklif bulunmuyor.','pp-empty'));
+  if(!data.shares.length){
+   list.append(el('p','Bu hesapla paylaşılmış, erişim süresi açık bir teklif bulunmuyor.','pp-empty'));
+   const contact=el('a',consent.active?'Mevcut teklif hakkında ekibe ulaş':'İş birliği başvurusunu aç');
+   contact.href=consent.active?'iletisim.html':'is-birligi.html';list.append(contact);
+  }
   if(data.truncated)list.append(el('p','En güncel paylaşımlar gösteriliyor.'));body.replaceChildren(prefs,list,button('Güncel teklifleri yenile','refresh',()=>load()));renewTimer(data.serverNow,data.shares);
  }
  async function load(message=''){

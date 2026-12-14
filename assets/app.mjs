@@ -57,8 +57,8 @@ async function session() {
   if (typeof value.csrfToken !== 'string' || !value.csrfToken) throw Object.assign(new Error('network'), { code: 'network', status: 0 });
   csrfToken = value.csrfToken; return value;
 }
-async function staticJSON(file) {
-  const response = await fetch(new URL(file, base), { cache: 'no-cache' });
+async function staticJSON(file, cache='no-cache') {
+  const response = await fetch(new URL(file, base), {cache});
   if (!response.ok) throw new Error('catalog_unavailable');
   return response.json();
 }
@@ -69,11 +69,11 @@ function staticSource(file){
 const readArchive=staticSource('data/catalog.json');
 const readEditorial=staticSource('data/editorial.json');
 // Static editorial sources never confer current registration permission.
-async function loadData() {
+async function loadData({fresh=false}={}) {
   return loadPublishedCatalog({
     preview,
-    readArchive,
-    readEditorial,
+    readArchive:fresh?()=>staticJSON('data/catalog.json','no-store'):readArchive,
+    readEditorial:fresh?()=>staticJSON('data/editorial.json','no-store'):readEditorial,
     readCurrent:()=>request('events')
   });
 }
@@ -117,11 +117,14 @@ function cover(event, editorial, {compact = false} = {}) {
     return `<div class="cover cover-photo"><img src="${esc(src)}"${responsive} alt="${esc(image.alt)}" loading="lazy"${size} decoding="async"></div>`;
   }
   const route=editorial?.events[event.slug]?.routeHighlights || [];
-  return `<div class="cover cover-document cover-${categoryClass(event.category)}" data-category="${categoryClass(event.category)}" aria-hidden="true"><span class="cover-category">${esc(event.category)}</span><span class="cover-word">${esc(event.title)}</span>${event.category==='Yurt dışı tur'?`<span class="cover-route">${esc(route.length?route.join(' · '):event.city || 'Avrupa')}</span>`:''}<span class="cover-year">${esc(event.year || 'Arşiv')}</span></div>`;
+  return `<div class="cover cover-document cover-${categoryClass(event.category)}" data-category="${categoryClass(event.category)}" aria-hidden="true"><span class="cover-category">${esc(event.category)}</span><span class="cover-word">${esc(event.title)}</span>${event.category==='Yurt dışı tur'?`<span class="cover-route">${esc(route.length?route.join(' · '):event.city || 'Avrupa')}</span>`:''}<span class="cover-year">${esc(event.year || (event.archived === false ? '' : 'Arşiv'))}</span></div>`;
 }
 function source(event, editorial) { return sourceMarkup(editorial.events[event.slug]?.source, 'Kaynak: '); }
-function card(event, editorial) {
-  return `<article class="editorial-card"><a href="${eventURL(event)}">${cover(event,editorial)}<p class="card-meta">${esc([event.category,event.city,event.year].filter(Boolean).join(' · '))}</p><h3>${esc(event.title)}</h3></a>${source(event, editorial)}</article>`;
+function card(event, editorial, {program = false, now = Date.now()} = {}) {
+  const facts = program ? [homeEventDate(event), event.city, event.category] : [event.category, event.city, event.year];
+  const state = program ? registrationState(event, now) : null;
+  const status = state ? `<p class="program-status">${esc(state.label)}</p>` : '';
+  return `<article class="editorial-card"><a href="${eventURL(event)}">${cover(event,editorial)}<p class="card-meta">${esc(facts.filter(Boolean).join(' · '))}</p><h3>${esc(event.title)}</h3>${status}</a>${source(event, editorial)}</article>`;
 }
 function row(event, editorial) {
   return `<article class="archive-row" data-category="${categoryClass(event.category)}"><a href="${eventURL(event)}" tabindex="-1" aria-hidden="true">${cover(event,editorial,{compact:true})}</a><div class="ux-archive-copy"><p class="card-meta">${esc([event.category,event.city].filter(Boolean).join(' · '))}</p><h3><a href="${eventURL(event)}">${esc(event.title)}</a></h3><p>${esc(event.summary)}</p>${source(event,editorial)}</div></article>`;
@@ -254,29 +257,58 @@ function renderHome(data) {
   if(focused){const target=[...host.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')===focused)||$('#hero-action');target?.focus({preventScroll:true});}
 }
 
-function renderArchive(data) {
+let publicationEpoch=0, archiveFocus=null;
+function renderArchive(data,{restored=false}={}) {
+  const form=$('#event-filters'),category=$('#category'),year=$('#year');
+  const selected=restored?{q:$('#search').value,category:category.value,year:year.value}:Object.fromEntries(params);
+  for(const control of form.elements)control.disabled=false;
   const events = data.events.filter(event => event.archived || (event.endAt && Date.parse(event.endAt) < Date.now()));
   const categories = [...new Set(events.map(e => e.category).filter(Boolean))].sort((a,b) => a.localeCompare(b,'tr'));
   const years = [...new Set(events.map(e => e.year).filter(Boolean))].sort((a,b) => b-a);
-  $('#category').innerHTML += categories.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
-  $('#year').innerHTML += years.map(v => `<option value="${v}">${v}</option>`).join('');
-  function readURL() { $('#search').value = params.get('q') || ''; $('#category').value = params.get('category') || ''; $('#year').value = params.get('year') || ''; }
+  category.innerHTML = category.options[0].outerHTML+categories.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  year.innerHTML = year.options[0].outerHTML+years.map(v => `<option value="${v}">${v}</option>`).join('');
+  $('#search').value=selected.q||'';
+  category.value=categories.includes(selected.category)?selected.category:'';
+  year.value=years.some(value=>String(value)===selected.year)?selected.year:'';
   function draw(updateURL = true) {
     const values = {q:$('#search').value,category:$('#category').value,year:$('#year').value};
     const filtered = filterEvents(events,values).sort((a,b) => (b.year || 0) - (a.year || 0));
-    $('#result-count').textContent = `${filtered.length} buluşma`;
-    $('#event-list').innerHTML = filtered.length ? archiveRows(filtered,data.editorial) : '<div class="empty-state"><h2>Henüz karşılaşmadık.</h2><p>Bu aramayla eşleşen bir etkinlik bulunamadı. Farklı bir kelime deneyebilir veya filtreleri temizleyebilirsin.</p><button class="button button-secondary" id="clear-results" type="button">Tüm arşivi göster</button></div>';
-    $('#clear-results')?.addEventListener('click', () => { $('#event-filters').reset(); });
+    const list=$('#event-list');
+    $('#result-count').textContent=events.length ? `${filtered.length} buluşma` : 'Yayında arşiv kaydı yok';
+    if(filtered.length){
+      list.innerHTML=archiveRows(filtered,data.editorial);
+    }else if(events.length){
+      list.innerHTML='<div class="empty-state" data-archive-state="no-match"><h2>Bu filtrelere uyan etkinlik yok.</h2><p>Başka bir kelime deneyebilir veya tüm etkinlikleri görmek için filtreleri temizleyebilirsin.</p><button class="button button-secondary" id="clear-results" type="button">Filtreleri temizle</button></div>';
+    }else{
+      for(const control of form.elements)control.disabled=true;
+      list.innerHTML='<div class="empty-state" data-archive-state="empty"><h2>Arşivde henüz yayımlanmış etkinlik yok.</h2><p>Yeni buluşmaların programını etkinlikler sayfasında takip edebilirsin.</p><a class="button button-secondary" href="etkinlikler.html">Etkinlik programına git</a></div>';
+    }
+    $('#clear-results')?.addEventListener('click', () => {
+      $('#event-filters').reset();
+      $('#search').focus();
+    });
     if (updateURL) { const next = new URL(location.href); for (const [key,value] of Object.entries(values)) value ? next.searchParams.set(key,value) : next.searchParams.delete(key); history.replaceState(null,'',next); }
   }
-  readURL(); draw(false);
-  $('#event-filters').addEventListener('input', () => draw());
-  $('#event-filters').addEventListener('submit', event => { event.preventDefault(); draw(); });
-  $('#event-filters').addEventListener('reset', () => setTimeout(() => draw(),0));
+  draw(false);
+  if(restored && archiveFocus && document.activeElement===document.body){
+    const match=[...$('#event-list').querySelectorAll('h3 a')].find(link=>link.getAttribute('href')===archiveFocus);
+    const target=match||$('#result-count');if(!match)target.tabIndex=-1;target.focus({preventScroll:true});
+  }
+  archiveFocus=null;
+  form.oninput=()=>draw();
+  form.onsubmit=event=>{event.preventDefault();draw();};
+  form.onreset=()=>setTimeout(()=>draw(),0);
 }
 function renderEvents(data) {
-  const upcoming = homeAvailableEvents(data.events,Date.now());
-  $('#upcoming-events').innerHTML = upcoming.length ? `<div class="editorial-grid">${upcoming.map(e => card(e,data.editorial)).join('')}</div>` : noEvents(data.live);
+  // [codex] Dated program entries precede explicitly undated public announcements.
+  const now = Date.now();
+  const cancelled = data.events.filter(event=>event.archived===false && event.status==='cancelled' &&
+    Number.isFinite(homeDate(event.startAt)) && homeDate(event.endAt||event.startAt)>now);
+  const dated = homeAvailableEvents(data.events, now).concat(cancelled).sort((a, b) => homeDate(a.startAt) - homeDate(b.startAt));
+  const undated = data.events.filter(event => (publicHomeEvent(event) || (event.archived===false && event.status==='cancelled')) && event.startAt === null && event.endAt === null);
+  const program = dated.concat(undated);
+  $('#upcoming-events').innerHTML = program.length ? `<div class="editorial-grid">${program.map(event => card(event, data.editorial, {program: true, now})).join('')}</div>` : noEvents(data.live);
+  $('#series-list').hidden=false;
   $('#series-list').innerHTML = seriesRows(data.editorial.series,data);
 }
 function renderSeries(data) {
@@ -323,13 +355,26 @@ function archiveProgram(edit) {
   if(!days.length)return '';
   return `<section class="archive-program" aria-labelledby="archive-program-title"><p class="eyebrow">Etkinlik duyurusundan</p><h3 id="archive-program-title">Yayımlanan program</h3><p class="archive-program-note">${esc(edit.programNote || 'Etkinlik öncesinde paylaşılan program akışı. Saatler ve başlıklar yayımlanan duyuruyu yansıtır.')}</p>${days.map(day=>`<div class="archive-program-day"><h4>${esc(day.label)}</h4><ol>${day.items.filter(item=>item&&typeof item.title==='string').map(item=>`<li>${item.time ? `<span class="archive-program-time">${esc(item.time)}</span>` : ''}<span>${esc(item.title)}</span></li>`).join('')}</ol></div>`).join('')}${edit.programSource ? sourceMarkup(edit.programSource,'Program kaynağı: ') : ''}</section>`;
 }
-async function renderDetail(data) {
+let releaseDetailCalendar=null;
+async function renderDetail(data,{restored=false}={}) {
+  const epoch=publicationEpoch;
+  releaseDetailCalendar?.();releaseDetailCalendar=null;
   const slug = params.get('slug');
+  if (slug && preview && data.availability==='unavailable') {
+    const detail=$('#event-detail');
+    detail.innerHTML='<section class="section page-intro"><h1>Arşiv kaydı yüklenemedi.</h1><p role="status">Bağlantını kontrol ederek bu kaydı yeniden açabilirsin.</p><button class="button" type="button">Yeniden dene</button> <a class="text-link" href="arsiv.html">Arşive dön</a></section>';
+    detail.querySelector('button').addEventListener('click',async e=>{
+      e.currentTarget.disabled=true;
+      const latest=await loadData({fresh:true});if(epoch===publicationEpoch)await renderDetail(latest);
+    },{once:true});
+    return;
+  }
   let event = data.events.find(e => e.slug === slug);
   let calendarObservation=null;
   if (slug && !preview) {
-    try { const response = await request('events/'+encodeURIComponent(slug)); event = response.event; calendarObservation=response; }
+    try { const response = await request('events/'+encodeURIComponent(slug)); if(epoch!==publicationEpoch)return; event = response.event; calendarObservation=response; }
     catch(error) {
+      if(epoch!==publicationEpoch)return;
       if (error.status === 404 || error.status === 403) event = null;
       else {
         $('#event-detail').innerHTML='<section class="section page-intro"><h1>Etkinlik kaydı yüklenemedi.</h1><p class="lead">Güncel kayda erişmek için yeniden dene.</p><a class="button" href="etkinlik.html?slug='+encodeURIComponent(slug)+'">Yeniden dene</a> <a class="text-link" href="arsiv.html">Arşive dön</a></section>';
@@ -349,6 +394,8 @@ async function renderDetail(data) {
   gallery = archiveGallery(event,edit);
   const image = gallery[0];
   const sources = [edit.source,...(edit.additionalSources || [])].filter(s => s && typeof s.title==='string');
+  const schools=Array.isArray(calendarObservation?.confirmedSchools)?calendarObservation.confirmedSchools:[];
+  const campusLinks=schools.filter(s=>s&&typeof s.id==='string'&&s.id.length<=100&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s.id)&&typeof s.name==='string'&&s.name.trim()).map(s=>`<a href="kampus.html?okul=${encodeURIComponent(s.id)}">${esc(s.name)}</a>`);
   const facts = [['Tarih',date],['Yer',venue || event.city],['Tür',event.category],['Kayıt dayanağı',edit.evidenceLabel]].filter(([,value])=>value);
   const programs=edit.program || [];
   $('#event-detail').innerHTML = `<header class="section detail-header"><p class="eyebrow">${esc([event.category,event.archived ? 'Arşiv' : state.label].filter(Boolean).join(' · '))}</p><h1>${esc(event.title)}</h1><div class="detail-meta"><span>${esc(date)}</span>${event.city ? `<span>${esc(event.city)}</span>` : ''}</div></header>
@@ -357,6 +404,22 @@ async function renderDetail(data) {
   ${edit.routeHighlights?.length ? `<section class="section archive-route" aria-labelledby="archive-route-title"><div><p class="eyebrow">Yerinde keşif</p><h2 id="archive-route-title">Rotadan duraklar</h2><p>Program kaydında yer alan kentler.</p></div><ol>${edit.routeHighlights.map(city=>`<li>${esc(city)}</li>`).join('')}</ol></section>` : ''}
   ${archivePosters(edit)}
   ${gallery.length ? `<section class="section gallery-section ux-event-gallery archive-gallery" aria-labelledby="archive-gallery-title" data-gallery-total="${gallery.length}"><div class="section-heading"><div><p class="eyebrow">Buluşmadan kalanlar</p><h2 id="archive-gallery-title">Fotoğraf seçkisi</h2></div><p class="archive-gallery-count">${gallery.length} fotoğraf</p></div><div class="gallery-grid" id="archive-gallery-grid">${gallery.slice(0,6).map(archivePhotoTile).join('')}</div>${gallery.length > 6 ? `<div class="archive-gallery-more"><p id="archive-gallery-progress" role="status">${gallery.length} fotoğrafın 6 tanesi gösteriliyor.</p><button type="button" class="button" id="archive-gallery-more" aria-controls="archive-gallery-grid">Diğer fotoğrafları göster</button></div>` : ''}<a class="text-link" href="albumler.html?etkinlik=${encodeURIComponent(event.slug)}">Etkinliğin albümünü aç</a><p class="gallery-note">${esc(edit.imageCredit || 'Bu etkinliğe ait yayımlanan galeri seçkisi.')}</p></section>` : ''}`;
+  // [codex] Keep the reserved image area and the gallery action if this edition's lead photo fails.
+  const leadButton=$('.archive-lead-open');
+  const leadImage=leadButton?.querySelector('img');
+  if(leadImage){
+    const message=document.createElement('span');
+    message.id='archive-lead-image-status';message.className='archive-image-message';
+    message.textContent='Fotoğraf yüklenemedi';message.hidden=true;
+    leadButton.append(message);
+    const reflect=()=>{
+      const missing=leadImage.complete && leadImage.naturalWidth===0;
+      message.hidden=!missing;leadButton.toggleAttribute('data-image-missing',missing);
+      if(missing)leadButton.setAttribute('aria-describedby',message.id);
+      else leadButton.removeAttribute('aria-describedby');
+    };
+    leadImage.addEventListener('load',reflect);leadImage.addEventListener('error',reflect);reflect();
+  }
   bindGalleryButtons($('#event-detail'));
   let shownPhotos=Math.min(6,gallery.length);
   $('#archive-gallery-more')?.addEventListener('click',()=>{
@@ -366,7 +429,12 @@ async function renderDetail(data) {
     shownPhotos=end;$('#archive-gallery-progress').textContent=`${gallery.length} fotoğrafın ${shownPhotos} tanesi gösteriliyor.`;
     if(shownPhotos===gallery.length){$('#archive-gallery-more').disabled=true;$('#archive-gallery-more').textContent='Tüm fotoğraflar gösteriliyor';}
   });
+  if(campusLinks.length){
+    const aside=$('#event-detail .detail-aside');
+    aside?.insertAdjacentHTML('beforeend',`<section class="detail-program" aria-label="İlişkili üniversiteler"><h3>İlişkili üniversiteler</h3><ul>${campusLinks.map(link=>`<li>${link}</li>`).join('')}</ul></section>`);
+  }
   const media=await loadMediaData();
+  if(epoch!==publicationEpoch)return;
   const related=media.videos.filter(video=>video.eventSlug===event.slug);
   if(related.length)$('#event-detail').insertAdjacentHTML('beforeend',`<section class="section detail-related"><div class="section-heading"><h2>Bu etkinliğin videoları</h2><a class="text-link" href="medya.html">Tüm içerikler</a></div><div class="video-grid">${related.map(videoCard).join('')}</div></section>`);
   const relatedEvents=data.events.filter(other=>other.slug!==event.slug && (edit.series ? data.editorial.events[other.slug]?.series===edit.series : other.category===event.category)).slice(-3).reverse();
@@ -377,12 +445,13 @@ async function renderDetail(data) {
       const host=document.createElement('div');
       host.className='detail-calendar-action';aside.append(host);
       const {mountEventCalendar}=await import('./event-calendar-action.mjs');
-      if(host.isConnected)mountEventCalendar({host,initial:calendarObservation,slug,read:()=>request('events/'+encodeURIComponent(slug))});
+      if(host.isConnected)releaseDetailCalendar=mountEventCalendar({host,initial:calendarObservation,slug,read:()=>request('events/'+encodeURIComponent(slug))});
     }
   }
   setupVideoPlayers();
-  await trackNavigation(event.slug);
-  try{await setupEventProgram({document,preview,request,eventSlug:event.slug});}catch{/* program unavailable never replaces other event content */}
+  if(!restored)await trackNavigation(event.slug);
+  if(epoch!==publicationEpoch)return;
+  try{await setupEventProgram({document,preview,request,eventSlug:event.slug,eventObservation:calendarObservation});}catch{/* program unavailable never replaces other event content */}
 }
 // The live publication catalogue is authoritative: a hidden video is never restored from static data.
 const MEDIA_FALLBACK=Object.freeze({channel:{name:'Archify',handle:'@archifycom',url:'https://www.youtube.com/@archifycom'},social:[{name:'Instagram',label:'@archifycom',url:'https://www.instagram.com/archifycom/'},{name:'YouTube',label:'@archifycom',url:'https://www.youtube.com/@archifycom'}]});
@@ -605,7 +674,31 @@ async function setupForm() {
   let retryKind = 'setup';
   const requestId = globalThis.crypto?.randomUUID?.() || null;
   const show = (text, kind = '', focus = false) => { status.className='form-status '+kind; status.textContent=text; if (focus) status.focus(); };
+  // [codex] A validation message stays next to the visitor's field until it is corrected.
+  const phoneField = $('#phone'), phoneHelp = !isTeam && !isCommunity ? $('#phone-help') : null;
+  const phoneError = phoneHelp ? document.createElement('span') : null;
+  if (phoneError) {
+    phoneError.setAttribute('id', 'phone-error');
+    phoneError.hidden = true;
+    phoneHelp.append(phoneError);
+  }
+  function invalidPhone(message) {
+    phoneField.setCustomValidity(message);
+    if (!phoneError) return;
+    phoneError.textContent = message;
+    phoneError.hidden = !message;
+    if (message) phoneField.setAttribute('aria-invalid', 'true');
+    else phoneField.removeAttribute('aria-invalid');
+  }
+  let setupVersion=0, recoveryCode='';
+  function recheckInventory(message){
+    show(message,'error',true);retryKind='setup';retry.textContent='Uygunluğu yeniden kontrol et';retry.hidden=false;
+  }
   async function setup() {
+    const version=++setupVersion, active=()=>version===setupVersion;
+    const priorTicket=ticketOptions?.draft?.();
+    const priorAnswers=eventQuestions?.draft?.();
+    const changes=[];
     retry.hidden=true; fields.disabled=true;
     if(isCommunity&&!group){
       try{const catalog=await staticJSON('data/community.json');group=catalog.groups.find(g=>g.id===params.get('grup'));}catch{show('Topluluk bilgisi şu anda alınamıyor. Daha sonra yeniden deneyebilirsin.','error');return;}
@@ -616,38 +709,62 @@ async function setupForm() {
     if (!requestId) { show('Başvuru güvenli bağlantı gerektiriyor. HTTPS adresinden yeniden aç.','error'); return; }
     try {
       await session();
+      if(!active())return;
       if (!isTeam&&!isCommunity) {
         const slug = params.get('slug');
         if (!slug) { show('Önce başvurmak istediğin etkinliği seç.'); $('#application-event').innerHTML='<p>Henüz bir etkinlik seçilmedi.</p>'; return; }
-        const data = await request('events/'+encodeURIComponent(slug)); event=data.event;
+        const data = await request('events/'+encodeURIComponent(slug));
+        if(!active())return;
+        event=data.event;
         const state=registrationState(event);
         $('#application-event').innerHTML=event ? `<h2>${esc(event.title)}</h2><p>${esc([friendlyDate(event.startAt),event.city].filter(Boolean).join(' · '))}</p>` : '<p>Etkinlik bulunamadı.</p>';
-        if (!state.open) { show(state.label+'. '+state.detail); return; }
-        payment=ticketConfig(await request('tickets/config/'+encodeURIComponent(slug)));
+        if (!state.open) { if(recoveryCode)recheckInventory(state.label+'. '+state.detail);else show(state.label+'. '+state.detail);return; }
+        const nextPayment=ticketConfig(await request('tickets/config/'+encodeURIComponent(slug)));
         const catalog=await request('ticket-options/'+encodeURIComponent(slug));
+        if(!active())return;
+        const nextQuestions=await setupEventQuestions({document,host:$('#event-questions'),preview,request,eventSlug:slug,active});
+        if(!active())return;
+        eventQuestions=nextQuestions;
+        if(priorAnswers?.size&&!eventQuestions.restore?.(priorAnswers))changes.push('Özel sorular değişti. Güncellenen soruları yeniden kontrol et.');
+        payment=nextPayment;
         ticketOptions=renderTicketOptions({document,host:$('#r14-ticket-options'),catalog,paymentAvailable:payment.paymentAvailable});
+        if(priorTicket){
+          const notice=ticketOptions.restore?.(priorTicket)??'Önceki bilet seçeneği kaldırıldı. Güncel kayıt koşullarını kontrol et.';
+          if(notice)changes.push(notice);
+        }
         if (catalog.classes.some(ticketClass => ticketClass.seatRequired)) {
           const selection = ticketOptions;
           void request('seat-layout/'+encodeURIComponent(slug)).then(plan => {
-            if (ticketOptions === selection && plan.eventSlug === slug && plan.layout) {
+            if (active() && ticketOptions === selection && plan.eventSlug === slug && plan.layout) {
               selection.setSeatPlan(plan);
             }
           }).catch(() => { /* Seat inventory and the accessible selection list remain available. */ });
         }
-        eventQuestions=await setupEventQuestions({document,host:$('#event-questions'),preview,request,eventSlug:slug});
         endpoint=payment.mode==='paid'?'tickets/orders':'applications';
-        if(ticketOptions.required){$('#application-event').insertAdjacentHTML('beforeend','<p class="ticket-price"><strong>Bilet sınıfına göre kayıt</strong> · Uygun sınıfı ve gerekiyorsa koltuğu seç.</p>');if(!ticketOptions.available){show('Şu anda uygun bilet sınıfı bulunmuyor.');return;}}
+        if(ticketOptions.required){$('#application-event').insertAdjacentHTML('beforeend','<p class="ticket-price"><strong>Bilet sınıfına göre kayıt</strong> · Uygun sınıfı ve gerekiyorsa koltuğu seç.</p>');if(!ticketOptions.available){recheckInventory(['Şu anda uygun bilet sınıfı bulunmuyor.',...changes].join(' '));return;}}
         else {$('#application-event').insertAdjacentHTML('beforeend',`<p class="ticket-price"><strong>${payment.mode==='paid'?esc(money(payment.priceMinor)):'Ücretsiz katılım'}</strong>${payment.mode==='paid'?' · Bilet, ödeme doğrulandıktan sonra oluşur.':' · Başvuru kabulünde kişisel giriş kodu oluşturulur.'}</p>`);if(payment.mode==='paid'&&!payment.paymentAvailable){show('Bu ücretli etkinliğin ödeme bağlantısı şu anda kapalı. Henüz kişisel bilgi veya ödeme alınmıyor.');return;}}
       }
       fields.disabled=false;
+      if(recoveryCode){
+        const reason=recoveryCode;recoveryCode='';
+        if(['form_revision_conflict','form_required','form_answer_required','form_unavailable','invalid_form_answers'].includes(reason)){
+          show(['Etkinliğe özel soruları yeniden kontrol et.',...changes].join(' '),'error');
+          const group=$('#event-questions');
+          (group?.querySelector(':invalid')||group?.querySelector('input, select, textarea')||$('#submit-application'))?.focus();
+        }else if(ticketOptions?.recovery){show([ticketOptions.recovery(reason),...changes].join(' '),'error');}
+        else {show('Başvuru uygunluğu güncellendi. Bilgilerini kontrol ederek devam edebilirsin.');$('#submit-application')?.focus();}
+        return;
+      }
+      if(changes.length){show(changes.join(' '));return;}
       show(isCommunity?'Adın ve telefonun yalnız seçtiğin topluluğa başvurunu değerlendirmek ve bu başvuruyla ilgili iletişim için kullanılır.':'Zorunlu alanlar işaretlidir. İletişim tercihlerini ayrı ayrı seçebilirsin.');
     } catch(error) {
+      if(!active())return;
       if (!isTeam&&!isCommunity && (error.status === 404 || error.status === 403)) {
         show('Etkinlik bulunamadı veya başvuruya açık değil. Etkinlik listesinden yeniden seçebilirsin.');
         $('#application-event').innerHTML='<p>Bu etkinlik için başvuru alınmıyor.</p>';
         return;
       }
-      show('Başvuru bağlantısı şu anda kurulamıyor. Bilgi girmeden bağlantıyı yeniden deneyebilirsin.','error');
+      show('Başvuru bağlantısı şu anda kurulamıyor. Girdiğin bilgiler bu sayfada duruyor. Bağlantıyı tekrar deneyebilirsin.','error');
       if(!isTeam&&!isCommunity) $('#application-event').innerHTML='<p>Etkinlik bilgileri henüz alınamadı.</p>';
       retryKind='setup';retry.textContent='Bağlantıyı tekrar dene';retry.hidden=false;
     }
@@ -676,7 +793,10 @@ async function setupForm() {
       show(['payment_unavailable','paid_registration_required','invalid_ticket_config'].includes(error.code)?ticketError(error):errorMessage(error.code),'error',true);
       const uncertain=!error.status || error.status>=500;
       if (uncertain) { retryKind='submit';retry.textContent='Aynı başvuruyu tekrar dene';retry.hidden=false; }
-      else if (['event_full','registration_closed','event_not_found','idempotency_conflict'].includes(error.code)) { retry.hidden=true; }
+      else if(!isTeam&&!isCommunity&&['invalid_coupon','coupon_class_mismatch','coupon_expired','coupon_exhausted','ticket_class_unavailable','ticket_class_full','ticket_seat_required','ticket_seat_unavailable','ticket_selection_required','event_full','form_revision_conflict','form_required','form_answer_required','form_unavailable','invalid_form_answers'].includes(error.code)){
+        payload=null;recoveryCode=error.code;await setup();
+      }
+      else if (['event_full','registration_closed','event_not_found','idempotency_conflict'].includes(error.code)) { retry.hidden=true;if(error.code!=='idempotency_conflict')payload=null; }
       else { fields.disabled=false; payload=null; }
     } finally { inFlight=false; }
   }
@@ -685,14 +805,18 @@ async function setupForm() {
     if(!form.reportValidity()) return;
     const values=new FormData(form);
     const phone=normalizePhone(values.get('phone'));
-    if(!phone) { $('#phone').setCustomValidity(errorMessage('invalid_phone'));$('#phone').reportValidity();return; }
+    if(!phone) { invalidPhone(errorMessage('invalid_phone'));phoneField.focus();phoneField.reportValidity();return; }
     payload=isCommunity?{groupId:group.id,name:String(values.get('name')).trim(),phone,termsAccepted:values.has('termsAccepted'),requestId}:{...(isTeam?{}:{eventSlug:event.slug}),name:String(values.get('name')).trim(),phone,email:String(values.get('email')).trim(),noticeConsent:values.has('noticeConsent'),marketingConsent:values.has('marketingConsent'),termsAccepted:values.has('termsAccepted'),requestId};
     if(isTeam) { payload.department=String(values.get('department'));payload.motivation=String(values.get('motivation')).trim(); }
     if(!isTeam&&!isCommunity){try{if(ticketOptions?.required){const selected=ticketOptions.read();payload.selection=selected.selection;endpoint=selected.mode==='paid'?'tickets/orders':'applications';}if(eventQuestions){if(!eventQuestions.validate()){payload=null;return;}Object.assign(payload,eventQuestions.read());}}catch(err){payload=null;show('Bilet sınıfı, koltuk ve zorunlu yanıtları kontrol et.','error',true);return;}}
     void submit();
   });
-  $('#phone').addEventListener('input',()=>$('#phone').setCustomValidity(''));
+  phoneField.addEventListener('input',()=>invalidPhone(''));
   retry.addEventListener('click',()=>{if(retryKind==='setup')void setup();else void submit();});
+  // Restoring this form must preserve its inputs and any receipt whose result is still uncertain.
+  if (!preview && !isTeam && !isCommunity) globalThis.window?.addEventListener('pageshow',e=>{
+    if(e.persisted && !completed && !inFlight && !payload)void setup();
+  });
   await setup();
 }
 
@@ -727,11 +851,37 @@ async function main(){
   if(!['home','archive','events','series','detail','sources','category'].includes(page))return;
   if(page==='category' && ['festival','zirve'].includes(params.get('tur'))){await renderFestivalSummit(params.get('tur'));return;}
   if(page==='category' && ['yurt-disi-tur','atolye'].includes(params.get('tur'))){await renderCategoryArchive(params.get('tur'));return;}
-  const data=await loadData();
+  const epoch=publicationEpoch,data=await loadData();
+  if(epoch!==publicationEpoch)return;
   if(data.availability==='unavailable'&&page!=='detail'){showCatalogOutage(page);return;}
   const renderers={home:renderHome,archive:renderArchive,events:renderEvents,series:renderSeries,detail:renderDetail,sources:renderSources,category:renderCategory};
   await renderers[page](data);
   enhanceCategoryIdentity(document,location);
+}
+// [codex] A restored archive or detail reads the current publication before exposing its old photos.
+if(['archive','detail'].includes(page)||(!preview&&page==='events')){
+  window.addEventListener('pagehide',()=>{
+    publicationEpoch++;
+    if(page==='archive'){
+      archiveFocus=document.activeElement?.closest?.('#event-list a')?.getAttribute('href')||null;
+      $('#event-list').replaceChildren();
+      $('#event-filters').oninput=null;$('#event-filters').onsubmit=null;$('#event-filters').onreset=null;
+    }
+    if(page==='detail'){
+      releaseDetailCalendar?.();releaseDetailCalendar=null;
+      photoViewer.close();gallery=[];
+      $('#event-detail').replaceChildren();
+    }
+  });
+  window.addEventListener('pageshow',async e=>{
+    if(!e.persisted)return;
+    const epoch=++publicationEpoch,data=await loadData({fresh:true});
+    if(epoch!==publicationEpoch)return;
+    if(page==='detail')await renderDetail(data,{restored:true});
+    else if(data.availability==='unavailable')showCatalogOutage(page);
+    else if(page==='archive')renderArchive(data,{restored:true});
+    else renderEvents(data);
+  });
 }
 main().finally(()=>analytics?.pageView()).catch(()=>{
   const host=(page==='series'&&params.get('seri')?$('#series-events'):null)||$('#home-events')||$('#event-list')||$('#upcoming-events')||$('#series-list')||$('#event-detail')||$('#source-list')||$('#group-list')||$('#media-list')||$('#category-upcoming');

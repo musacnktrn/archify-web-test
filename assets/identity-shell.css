@@ -5,3 +5,44 @@
 @media(min-width:901px){#site-nav .nav-member:hover,#site-nav .nav-member[aria-current="page"]{border-color:#405239;background:#ebefd9}}
 @media(prefers-reduced-motion:reduce){#site-nav .nav-member{transition:none}}
 @media(min-width:801px) and (max-width:1150px){#site-nav{gap:clamp(8px,1.15vw,20px)}.site-header .brand img{width:116px}#site-nav .nav-member{padding:7px 8px;margin-left:0}}
+
+/* [codex] Shared public control shapes. Feature pages retain their own sizes, colours and focus styles. */
+@media screen {
+  body.ux-site {
+    --archify-action-radius: 999px;
+    --archify-field-radius: 12px;
+  }
+
+  body.ux-site :is(
+    .button, .skip-link, .menu-toggle, .nav-disclosure, .filter-reset,
+    .ss-submit, .ss-kind, .ss-page-button, .ss-search-box,
+    .cd-button, .al-apply, .al-button, .pa-button, .mf-button,
+    .fs-apply, .fs-button, .fs-more, .ta-primary, .ta-button, .ta-filter,
+    .cw-button, .np-button, .va-button, .pp-btn, .mh-button, .li-button, .ev-button,
+    .bio-tool, .bio-retry, .bio-featured, .lightbox-close, .pa-photo-action
+  ),
+  body.ux-site #site-nav :is(.nav-member, .nav-search),
+  body.ux-site #member-root .member-button,
+  body.ux-site :is(.consent-actions, .cert-form, .seat-plan-zoom, .lightbox-bottom) > button,
+  body.ux-site .feedback-section button,
+  body.ux-site .native-menu > summary,
+  body.ux-site .mobile-bar button {
+    border-radius: var(--archify-action-radius);
+  }
+
+  body.ux-site :is(
+    form, #application-form, #community-profile-form, #member-root .member-form,
+    .event-question, .r14-ticket-options, .bio-manual-copy,
+    .ta-year, .al-filters, .fs-filter, .cd-field, .pa-field, .cw-filters, .np-field, .va-select
+  ) :is(
+    input:not([type]), input[type="text"], input[type="search"], input[type="email"],
+    input[type="password"], input[type="tel"], input[type="number"], input[type="url"],
+    select, textarea
+  ) {
+    border-radius: var(--archify-field-radius);
+  }
+
+  body.ux-site .career-wizard input[type="file"]::file-selector-button {
+    border-radius: var(--archify-action-radius);
+  }
+}

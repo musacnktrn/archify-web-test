@@ -1,0 +1,9 @@
+/* [codex] F82 · Private editing and the media page's editorial section. */
+.editorial-team{margin:0;background:#f8faf7;color:#192822;font:1rem/1.6 system-ui,sans-serif}
+.editorial-team main{max-width:56rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+.editorial-team label{display:grid;gap:.2rem;margin:.6rem 0}
+.editorial-team input,.editorial-team select,.editorial-team textarea,.editorial-team button{font:inherit;max-width:100%;min-width:0;padding:.45rem;box-sizing:border-box}
+.editorial-team fieldset{margin:1rem 0}.editorial-team :focus-visible,#roportajlar :focus-visible{outline:3px solid #247153;outline-offset:3px}
+.editorial-team button,#roportajlar button{cursor:pointer}.editorial-text{white-space:pre-line;overflow-wrap:anywhere}
+#roportajlar article{max-width:50rem}#roportajlar article>a{display:inline-block;margin:.5rem 1.4rem .5rem 0}
+#roportajlar img{display:block;max-width:100%;height:auto}#roportajlar li{margin-block:1rem}

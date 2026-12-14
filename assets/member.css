@@ -41,7 +41,8 @@
 #member-root .member-form input:not([type=checkbox]),#member-root .member-form select{display:block;width:100%;max-width:100%;min-height:48px;background:#fffefa;border:1px solid #b6bfac;border-radius:3px;padding:11px 13px;font-size:16px;line-height:1.5;color:#25351f}
 #member-root .member-form select{padding-right:28px;text-overflow:ellipsis}
 #member-root .member-form input:disabled,#member-root .member-form fieldset:disabled input{background:#f0f1e8;cursor:not-allowed}
-#member-root .member-form fieldset:disabled{opacity:.58}
+/* [codex] Help and the privacy link stay readable when entry is unavailable. */
+#member-root .member-form fieldset:disabled{opacity:1}
 #member-root .member-form small{display:block;color:#66705c;font-size:11px;line-height:1.65;margin-top:8px}
 #member-root .member-form-note{font-size:12px;color:#64705a;margin:22px 0}
 #member-root .member-form-note a{text-decoration:underline;text-underline-offset:3px}
