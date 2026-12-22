@@ -1,6 +1,11 @@
+// [codex] ureten: codex
+import {okulProfil,okulProgramlari,toplulukAlani} from './okul-profil.mjs';
+// [codex] ureten: codex · Yeni üyelikte ayrı teslim durumunu koru.
+import {beginEmail,local as localCode} from './forum-api.mjs';
 // [codex] 01a20fe8-199e-7631-8910-07e7d27b753d · R16 isolated Archify ID. No storage, logging, analytics, or automatic bearer claim.
 import {mountMemberPreferences} from './member-preferences.mjs';
-import {authMarkup,dashboardMarkup,dashboardFailureMarkup,MEMBER_ERRORS,MEMBER_INTERESTS,safeSlug,safeId,tokenValid} from './member-ui.mjs';
+// [codex] ureten: codex · R9 üye parolası
+import {bindMemberPassword,newPasswordState,isNewPasswordError,authMarkup,dashboardMarkup,dashboardFailureMarkup,MEMBER_ERRORS,MEMBER_INTERESTS,safeSlug,safeId,tokenValid} from './member-ui.mjs';
 import {normalizeCommunityProfile,COMMUNITY_ERRORS} from './community-eligibility.mjs';
 import {escapeHTML as esc,isPreviewDeployment as memberPreview} from './core.mjs';
 const fail=(code,status=0)=>Object.assign(new Error(code),{code,status});
@@ -32,7 +37,7 @@ export function memberAPIURL(route,href,query={}) {
 export function careerContinuation(search,hash=''){
  const params=new URLSearchParams(search||''),name=params.get('devam');
  if(name==='eposta-dogrulama'&&params.size===1&&/^#talep=[a-f0-9]{64}$/.test(hash))return name+'.html'+hash;
- if(['etkinlik-gecmisim','egitim-ilgilerim','topluluk-basvurularim','sponsor-paneli','firma-paneli','eposta-dogrulama'].includes(name))return params.size===1?name+'.html':null;
+ if(['forum','kod-onayi','etkinlik-gecmisim','egitim-ilgilerim','topluluk-basvurularim','sponsor-paneli','firma-paneli','eposta-dogrulama'].includes(name))return params.size===1?name+'.html':null;
  if(name==='etkinlik'){
   const slug=safeSlug(params.get('slug'));
   return params.size===2 && params.getAll('devam').length===1 && slug?'etkinlik.html?slug='+encodeURIComponent(slug):null;
@@ -50,8 +55,10 @@ export function consumeMemberHandoff(location,history){
  if(keys.length===1&&keys[0]==='claimTicket'&&tokenValid(p.get('claimTicket')))return {kind:'ticket',token:p.get('claimTicket')};
  if(keys.length===2&&new Set(keys).size===2&&keys.includes('claimOrderId')&&keys.includes('claimOrderToken')&&safeId(p.get('claimOrderId'))&&tokenValid(p.get('claimOrderToken')))return {kind:'order',orderId:p.get('claimOrderId'),token:p.get('claimOrderToken')};return null;
 }
-export function validateCredentials(input,register=false){const username=String(input.username||'').trim().toLowerCase(),password=input.password;if(!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(username))throw fail('invalid_username');if(typeof password!=='string'||!password||password.includes('\0'))throw fail('invalid_password');if(register){const bytes=new TextEncoder().encode(password).length;if(bytes<14)throw fail('password_too_short');if(bytes>72)throw fail('invalid_password');if(!textValid(input.displayName,120))throw fail('invalid_display_name');}return {username,password,...(register?{displayName:input.displayName.trim()}:{})};}
-export function publicMember(value){if(!value||!safeId(value.id)||!textValid(value.displayName,120)||!Number.isInteger(value.revision)||value.revision<1||!Array.isArray(value.interests))throw fail('invalid_member_response');return {id:value.id,displayName:value.displayName,revision:value.revision,profile:value.profile&&typeof value.profile==='object'?{status:value.profile.status,field:value.profile.field,cityId:value.profile.cityId,...(typeof value.profile.schoolId==='string'?{schoolId:value.profile.schoolId}:{}),...(typeof value.profile.schoolName==='string'?{schoolName:value.profile.schoolName}:{})}:null,interests:value.interests.filter(id=>Object.hasOwn(MEMBER_INTERESTS,id))};}
+export function validateCredentials(input,register=false){const username=String(input.username||'').trim().toLowerCase(),password=input.password;if(!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(username))throw fail('invalid_username');if(!register&&(typeof password!=='string'||!password||password.includes('\0')))throw fail('invalid_password');if(register){const {error}=newPasswordState(password);if(error)throw fail(error);if(!textValid(input.displayName,120))throw fail('invalid_display_name');}return {username,password,...(register?{displayName:input.displayName.trim()}:{})};}
+export function publicMember(value){if(!value||!safeId(value.id)||!textValid(value.displayName,120)||!Number.isInteger(value.revision)||value.revision<1||!Array.isArray(value.interests))throw fail('invalid_member_response');return {id:value.id,displayName:value.displayName,revision:value.revision,profile:value.profile&&typeof value.profile==='object'?{status:value.profile.status,field:value.profile.field,cityId:value.profile.cityId,...(typeof value.profile.schoolId==='string'?{schoolId:value.profile.schoolId}:{}),...(typeof value.profile.schoolName==='string'?{schoolName:value.profile.schoolName}:{}),
+ ...(typeof value.profile.department==='string'&&['catalog','manual'].includes(value.profile.departmentMode)?{department:value.profile.department,departmentMode:value.profile.departmentMode}:{}),
+ ...(value.profile.status==='graduate'&&Number.isInteger(value.profile.graduationYear)?{graduationYear:value.profile.graduationYear}:{})}:null,interests:value.interests.filter(id=>Object.hasOwn(MEMBER_INTERESTS,id))};}
 function careerSummaries(value){
  if(!value||value.available!==true)return {available:false,linked:[]};
  if(!Array.isArray(value.linked))throw fail('invalid_dashboard_response');
@@ -111,7 +118,8 @@ export function setupMember({document,window=globalThis.window,location=window?.
  host.setAttribute('aria-live','off');
  const q=selector=>host.querySelector(selector),on=(selector,type,callback)=>q(selector)?.addEventListener(type,callback);
  const status=(id,text,error=false)=>{const node=q(id);if(node){node.textContent=text;node.className='member-status'+(error?' member-status-error':'');}};
- const clearSecrets=()=>{for(const input of host.querySelectorAll('input[type="password"]'))input.value='';};
+ let refreshPasswordGuide;
+ const clearSecrets=()=>{for(const input of host.querySelectorAll('input[type="password"]'))input.value='';refreshPasswordGuide?.();};
  const protectedError=error=>{if(error.code==='member_authentication_required'){epoch++;member=null;dashboard=null;client.clear();renderAuth();status('#member-auth-status',message(error),true);void establish();return true;}return false;};
  function usernameError(text){
   const input=q('#member-username');
@@ -119,6 +127,15 @@ export function setupMember({document,window=globalThis.window,location=window?.
   status('#member-auth-status',text,true);
  }
  function renderAuth(loading=false){walletCleanup?.();walletCleanup=null;host.innerHTML=authMarkup({register:mode==='register',preview,available,registrationAvailable,pending:!!pending,loading});
+  refreshPasswordGuide=mode==='register'
+    ? bindMemberPassword(q('#member-password'),q('#member-password-hint'),()=>status('#member-auth-status',''))
+    : null;
+  const emailField=q('#member-check-email');
+  if(emailField&&localCode()){
+    emailField.placeholder='eskiz@ornek.test';
+    emailField.pattern='[^@ ]+@[^@ ]+[.][tT][eE][sS][tT]';
+    q('#member-check-info').textContent='Yerel deneme. Adres .test ile bitmeli. Gerçek iletişim bilgisi girme.';
+  }
   const username=q('#member-username');
   username?.addEventListener('invalid',()=>usernameError(username.validity.valueMissing?'Kullanıcı adını yaz.':message({code:'invalid_username'})));
   username?.addEventListener('input',()=>{
@@ -128,7 +145,7 @@ export function setupMember({document,window=globalThis.window,location=window?.
   on('#member-auth-form','submit',event=>{event.preventDefault();void authenticate();});
   for(const toggle of host.querySelectorAll('[data-member-auth-mode]'))toggle.addEventListener('click',()=>{if(busy)return;clearSecrets();mode=toggle.dataset.memberAuthMode;renderAuth();q('#member-username')?.focus();});
   if(continuation&&!preview){
-   const hint=document.createElement('p');hint.className='member-notice';hint.textContent=continuation.startsWith('etkinlik.html?slug=')?'Giriş yaptığında incelediğin etkinliğe döneceksin.':continuation==='firma-paneli.html'?'Giriş yaptığında firma paneline döneceksin.':continuation==='etkinlik-gecmisim.html'?'Giriş yaptıktan sonra etkinlik geçmişine döneceksin.':continuation==='sponsor-paneli.html'?'Giriş yaptıktan sonra sponsor paneline döneceksin.':continuation==='topluluk-basvurularim.html'?'Giriş yaptıktan sonra topluluk başvurularına döneceksin.':continuation==='egitim-ilgilerim.html'?'Giriş yaptıktan sonra eğitim ilgilerine döneceksin.':'Giriş yaptıktan sonra seçtiğin kariyer ekranına döneceksin.';q('.member-auth-card')?.append(hint);
+   const hint=document.createElement('p');hint.className='member-notice';hint.textContent=continuation==='forum.html'?'Giriş yaptıktan sonra foruma döneceksin.':continuation==='kod-onayi.html'?'E-posta doğrulamasına devam edeceksin.':continuation.startsWith('etkinlik.html?slug=')?'Giriş yaptığında incelediğin etkinliğe döneceksin.':continuation==='firma-paneli.html'?'Giriş yaptığında firma paneline döneceksin.':continuation==='etkinlik-gecmisim.html'?'Giriş yaptıktan sonra etkinlik geçmişine döneceksin.':continuation==='sponsor-paneli.html'?'Giriş yaptıktan sonra sponsor paneline döneceksin.':continuation==='topluluk-basvurularim.html'?'Giriş yaptıktan sonra topluluk başvurularına döneceksin.':continuation==='egitim-ilgilerim.html'?'Giriş yaptıktan sonra eğitim ilgilerine döneceksin.':'Giriş yaptıktan sonra seçtiğin kariyer ekranına döneceksin.';q('.member-auth-card')?.append(hint);
   }
   if(pending){q('.member-auth-card')?.insertAdjacentHTML('beforeend','<button type="button" class="member-text-button" id="member-cancel-pending-auth">Kaydı eklemekten vazgeç</button>');on('#member-cancel-pending-auth','click',()=>{pending=null;renderAuth();});}
  }
@@ -140,9 +157,29 @@ export function setupMember({document,window=globalThis.window,location=window?.
  }
  async function authenticate(){
   if(preview||busy||!available||(mode==='register'&&!registrationAvailable))return;const form=q('#member-auth-form');if(!form?.reportValidity())return;
-  let body;try{body=validateCredentials({username:q('#member-username').value,password:q('#member-password').value,displayName:q('#member-display-name')?.value},mode==='register');}catch(error){status('#member-auth-status',message(error),true);return;}
-  const generation=++epoch;busy=true;q('#member-auth-fields').disabled=true;q('#member-password').value='';status('#member-auth-status','Güvenli oturum açılıyor…');
-  try{const result=await client.request('member/'+(mode==='register'?'register':'login'),body);body=null;if(generation!==epoch)return;client.setCSRF(result.csrfToken);member=publicMember(result.member);await loadDashboard();}
+  let body;try{body=validateCredentials({username:q('#member-username').value,password:q('#member-password').value,displayName:q('#member-display-name')?.value},mode==='register');}catch(error){
+    status('#member-auth-status',message(error),true);
+    if(mode==='register' && isNewPasswordError(error.code)){
+      const input=q('#member-password');input.setAttribute('aria-invalid','true');input.focus();
+    }
+    return;
+  }
+  const generation=++epoch;busy=true;
+  if(mode==='register')body.promotionConsent=q('#member-promotion').checked;
+  const sendTo=mode==='register'?q('#member-check-email').value.trim():null;
+  q('#member-auth-fields').disabled=true;q('#member-password').value='';refreshPasswordGuide?.();status('#member-auth-status','Güvenli oturum açılıyor…');
+  try{const result=await client.request('member/'+(mode==='register'?'register':'login'),body);body=null;if(generation!==epoch)return;client.setCSRF(result.csrfToken);member=publicMember(result.member);
+    // Kaydolma ve teslim ayrı işlemler. Bir posta hatasında hesabı tekrar oluşturma.
+    if(sendTo){
+      let retry=false;
+      status('#member-auth-status','Hesabın açıldı. Kod hazırlanıyor…');
+      try{await beginEmail(sendTo,result.csrfToken)}catch{retry=true}
+      if(generation!==epoch)return;
+      if(!pending&&(!continuation||continuation==='forum.html'||continuation==='kod-onayi.html')){
+        navigate('kod-onayi.html'+(retry?'?devam=tekrar':''));return;
+      }
+    }
+    await loadDashboard();}
   catch(error){
    if(generation!==epoch)return;
    q('#member-auth-fields').disabled=false;
@@ -156,7 +193,7 @@ export function setupMember({document,window=globalThis.window,location=window?.
   if(continuation){const path=continuation;continuation=null;navigate(path);return;}
   const generation=epoch,expectedId=member.id;
   try{const result=privateDashboard(await client.request('member/dashboard'));if(generation!==epoch||member?.id!==expectedId)return;if(result.member.id!==expectedId)throw fail('member_authentication_required',401);dashboard=result;member=result.member;renderDashboard();}
-  catch(error){if(generation!==epoch)return;if(protectedError(error))return;dashboard=null;host.innerHTML=dashboardFailureMarkup(member);bindCommon();}
+  catch(error){if(generation!==epoch)return;if(protectedError(error))return;dashboard=null;refreshPasswordGuide=null;host.innerHTML=dashboardFailureMarkup(member);bindCommon();}
  }
  function bindCommon(){on('#member-refresh','click',()=>{if(!busy)void refresh();});on('#member-logout','click',()=>void logout());}
  async function refresh(){if(busy||preview)return;busy=true;status('#member-global-status','Kayıtların yenileniyor…');try{await loadDashboard();}finally{busy=false;}}
@@ -184,6 +221,9 @@ export function setupMember({document,window=globalThis.window,location=window?.
  function renderDashboard(){
   walletCleanup?.();walletCleanup=null;
   host.innerHTML=dashboardMarkup(dashboard,{pending});bindCommon();
+  const mailAction=document.createElement('p');mailAction.className='member-notice';
+  mailAction.innerHTML='<a href="kod-onayi.html">E-posta doğrulaması</a> · <a href="forum.html?ben=1">Forum yazılarım</a>';
+  host.prepend(mailAction);
   const target=document.createElement('section');target.id='member-certificates';const ticketSection=host.querySelector('#member-tickets');if(ticketSection)ticketSection.after(target);else host.append(target);
   const account=member.id, stamp=epoch;
   const current=()=>epoch===stamp && member?.id===account && target.isConnected;
@@ -228,23 +268,34 @@ export function setupMember({document,window=globalThis.window,location=window?.
   on('#member-cancel-claim','click',()=>{if(busy)return;pending=null;renderDashboard();});on('#member-confirm-claim','click',()=>{if(!pending)return;const body=pending.kind==='ticket'?{token:pending.token}:{orderId:pending.orderId,token:pending.token},route=pending.kind==='ticket'?'member/tickets/claim':'member/orders/claim';void action(route,body,{reload:true,after:()=>{pending=null;}});});
   for(const kind of ['ticket','order'])on('#member-'+kind+'-claim-form','submit',event=>{event.preventDefault();if(busy||preview)return;const token=q('#member-'+kind+'-token').value.trim(),orderId=kind==='order'?q('#member-order-id').value.trim():null;q('#member-'+kind+'-token').value='';if(kind==='order')q('#member-order-id').value='';const statusId='#member-'+kind+'-claim-status';if(!tokenValid(token)||(kind==='order'&&!safeId(orderId))){status(statusId,'Gizli kod 64, sipariş numarası 32 küçük harf veya rakamdan oluşur. Kaydındaki kodu kontrol et.',true);return;}void action('member/'+(kind==='ticket'?'tickets':'orders')+'/claim',kind==='ticket'?{token}:{orderId,token},{statusId,reload:true});});
   setupProfile();
-  on('#member-password-form','submit',event=>{event.preventDefault();if(busy||preview)return;const currentPassword=q('#member-current-password').value,newPassword=q('#member-new-password').value;clearSecrets();const bytes=new TextEncoder().encode(newPassword).length;if(!currentPassword||bytes<14||bytes>72){status('#member-password-status',message({code:bytes<14?'password_too_short':'invalid_password'}),true);return;}void action('member/password',{currentPassword,newPassword},{statusId:'#member-password-status',reload:true,after:value=>{if(value.csrfToken)client.setCSRF(value.csrfToken);if(value.member)member=publicMember(value.member);}});});
+  refreshPasswordGuide=bindMemberPassword(q('#member-new-password'),q('#member-new-password-help'),()=>status('#member-password-status',''));
+  on('#member-password-form','submit',event=>{event.preventDefault();if(busy||preview)return;const currentPassword=q('#member-current-password').value,newPassword=q('#member-new-password').value;
+    if(!currentPassword){status('#member-password-status','Mevcut parolanı yaz.',true);return;}
+    const {error}=newPasswordState(newPassword);
+    if(error){
+      const input=q('#member-new-password');
+      input.setAttribute('aria-invalid','true');
+      status('#member-password-status',message({code:error}),true);
+      input.focus();return;
+    }
+    clearSecrets();
+    void action('member/password',{currentPassword,newPassword},{statusId:'#member-password-status',reload:true,after:value=>{if(value.csrfToken)client.setCSRF(value.csrfToken);if(value.member)member=publicMember(value.member);}});});
  }
  async function catalog(){if(!catalogPromise)catalogPromise=fetch(new URL('data/community-profiles.json',new URL('./',location.href)),{credentials:'same-origin',cache:'no-cache',redirect:'error'}).then(response=>{if(!response.ok)throw fail('network');return response.json();}).then(value=>{if(value.version!=='r12-1'||!['statuses','fields','cities','schools'].every(k=>Array.isArray(value[k])))throw fail('invalid_profile_catalog');return value;}).catch(error=>{catalogPromise=null;throw error;});return catalogPromise;}
  function setupProfile(){
-  const form=q('#member-profile-form'),generation=epoch,revision=member.revision,original=member.profile;let profileData=null,loading=true;
+  const form=q('#member-profile-form'),generation=epoch,revision=member.revision,original=member.profile;let profileData=null,education=null,loading=true;
   // Explicit property sync also supports structural tests without HTML form initialization.
   q('#member-profile-enabled').checked=!!original;for(const input of host.querySelectorAll('[data-member-interest]'))input.checked=member.interests.includes(input.dataset.memberInterest);
-  const conditional=()=>{const enabled=q('#member-profile-enabled').checked,school=['student','graduate'].includes(q('#member-profile-status').value);q('#member-profile-details').hidden=!enabled;q('#member-profile-school-wrap').hidden=!school;q('#member-profile-manual-wrap').hidden=!school||q('#member-profile-school').value!=='manual';};
-  for(const id of ['#member-profile-enabled','#member-profile-status','#member-profile-school'])on(id,'change',conditional);
+  const conditional=()=>{q('#member-profile-details').hidden=!q('#member-profile-enabled').checked;};
+  on('#member-profile-enabled','change',conditional);
   q('#member-profile-catalog-status').textContent='Profille ilgili seçenekler yükleniyor…';
-  void catalog().then(data=>{if(generation!==epoch||q('#member-profile-form')!==form)return;profileData=data;loading=false;
+  void Promise.all([catalog(),okulProgramlari()]).then(([data,programs])=>{if(generation!==epoch||q('#member-profile-form')!==form)return;profileData=data;loading=false;
    for(const [id,key,label] of [['status','statuses','label'],['field','fields','label'],['city','cities','label'],['school','schools','name']]){const select=q('#member-profile-'+id);select.innerHTML='<option value="">Seç</option>'+data[key].map(item=>`<option value="${esc(item.id)}">${esc(item[label])}</option>`).join('')+(id==='school'?'<option value="manual">Okulum listede yok</option>':'');select.value=original?.[id==='city'?'cityId':id==='school'?'schoolId':id]||(id==='school'&&original?.schoolName?'manual':'');}
-   q('#member-profile-catalog-status').textContent='';conditional();
-  }).catch(()=>{if(generation!==epoch||q('#member-profile-form')!==form)return;loading=false;q('#member-profile-catalog-status').textContent='Profil seçenekleri şu anda yüklenemiyor. Mevcut profilin değiştirilmeden korunur; yeniden denemek için kayıtlarını yenile.';q('#member-profile-enabled').disabled=true;});
+   education=okulProfil(form,data.schools,programs,{original,member:true});q('#member-profile-catalog-status').textContent='';conditional();
+  }).catch(()=>{if(generation!==epoch||q('#member-profile-form')!==form)return;loading=false;profileData=null;q('#member-profile-details').hidden=true;q('#member-profile-catalog-status').textContent='Profil seçenekleri şu anda yüklenemiyor. Mevcut profilin değiştirilmeden korunur; yeniden denemek için kayıtlarını yenile.';q('#member-profile-enabled').disabled=true;});
   on('#member-profile-form','submit',event=>{event.preventDefault();if(preview||busy)return;const displayName=q('#member-profile-name').value.trim();if(!textValid(displayName,120)){status('#member-profile-save-status',message({code:'invalid_display_name'}),true);return;}let profile=original;
    if(loading){status('#member-profile-save-status','Profil seçeneklerinin yüklenmesini bekle.',true);return;}
-   if(profileData){if(q('#member-profile-enabled').checked){const checked=normalizeCommunityProfile({status:q('#member-profile-status').value,field:q('#member-profile-field').value,cityId:q('#member-profile-city').value,schoolId:q('#member-profile-school').value,schoolName:q('#member-profile-school-name').value},profileData);if(!checked.ok){status('#member-profile-save-status',checked.message,true);return;}profile=checked.profile;}else profile=null;}
+   if(profileData){if(q('#member-profile-enabled').checked){const checked=normalizeCommunityProfile({status:q('#member-profile-status').value,field:q('#member-profile-field').value,cityId:q('#member-profile-city').value,schoolId:q('#member-profile-school').value,schoolName:q('#member-profile-school-name').value,...education.read()},profileData);if(!checked.ok){status('#member-profile-save-status',checked.message,true);return;}profile=checked.profile;}else profile=null;}
    const interests=[...host.querySelectorAll('[data-member-interest]')].filter(input=>input.checked).map(input=>input.dataset.memberInterest);
    void action('member/profile',{expectedRevision:revision,displayName,profile,interests},{statusId:'#member-profile-save-status',reload:true,after:value=>{if(value.csrfToken)client.setCSRF(value.csrfToken);if(value.member)member=publicMember(value.member);}});
   });conditional();

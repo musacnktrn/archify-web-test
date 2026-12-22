@@ -1,4 +1,6 @@
 // [codex] 01a20fd9-f999-7b90-8b1b-b8cd977d4517 · Anonymous local account recovery.
+// [codex] ureten: codex · R9 üye parolası
+import {bindMemberPassword,newPasswordState,isNewPasswordError,MEMBER_ERRORS,PASSWORD_HINT} from './member-ui.mjs';
 const base = 'member/account-recovery';
 
 export async function mountAccountRecovery({host, client, state, isCurrent}) {
@@ -69,19 +71,15 @@ export async function mountAccountRecovery({host, client, state, isCurrent}) {
     form.dataset.action = confirm ? 'confirm' : 'request';
     const group = make('fieldset');
     group.append(make('legend', confirm ? 'Kodu kullan ve yeni parolanı seç' : 'Kurtarma kodu iste'));
-    let username, email, proof, password;
+    let username, email, proof, password, refreshPasswordGuide;
     if (confirm) {
       group.append(make('p', 'Kod on dakika geçerli. En son istediğin kodu kullan.'));
       proof = field(group, '64 karakterli kurtarma kodu', 'proof', {type:'password', minLength:64, maxLength:64, pattern:'[a-f0-9]{64}', autocomplete:'one-time-code'});
-      password = field(group, 'Yeni parola', 'newPassword', {type:'password', maxLength:72, autocomplete:'new-password'});
-      const hint = make('small', '14–72 bayt kullan. Türkçe karakterler ve emojiler birden fazla bayt tutabilir.');
+      password = field(group, 'Yeni parola', 'newPassword', {type:'password', autocomplete:'new-password'});
+      const hint = make('small', PASSWORD_HINT);
       hint.id = 'recovery-password-help';
-      password.setAttribute('aria-describedby', hint.id);
-      password.addEventListener('input', () => {
-        if (password.hasAttribute('aria-invalid')) notice.textContent = '';
-        password.removeAttribute('aria-invalid');
-      });
       group.append(hint);
+      refreshPasswordGuide = bindMemberPassword(password, hint, () => { notice.textContent = ''; });
     } else {
       group.append(make('p', 'Bu bilgisayardaki denemede daha önce doğruladığın .test adresini ve Archify kullanıcı adını gir.'));
       username = field(group, 'Archify kullanıcı adı', 'username', {type:'text', minLength:3, maxLength:64, autocomplete:'username'});
@@ -127,14 +125,14 @@ export async function mountAccountRecovery({host, client, state, isCurrent}) {
       }
       let payload;
       if (confirm) {
-        const size = new TextEncoder().encode(password.value).length;
-        if (size < 14 || size > 72) {
-          notice.textContent = 'Parola 14 ile 72 bayt arasında olmalı.';
+        const {error} = newPasswordState(password.value);
+        if (error) {
+          notice.textContent = MEMBER_ERRORS[error];
           password.setAttribute('aria-invalid', 'true');
           password.focus(); return;
         }
         payload = {proof:proof.value, newPassword:password.value};
-        proof.value = ''; password.value = '';
+        proof.value = ''; password.value = ''; refreshPasswordGuide();
       } else {
         const name = username.value.trim().toLowerCase(), address = email.value.trim();
         if (!/^[a-z0-9][a-z0-9_.-]{2,63}$/.test(name)) {
@@ -165,7 +163,14 @@ export async function mountAccountRecovery({host, client, state, isCurrent}) {
         if (!current()) return;
         if (error.code === 'recovery_anonymous_required') return showSignedIn();
         if (error.status === 429) setStep('code', 'Deneme sınırına ulaştın. Bir süre sonra tekrar dene.');
-        else if (confirm && error.status >= 400 && error.status < 500) notice.textContent = 'Kod doğrulanamadı. En son talebini ve kodun süresini kontrol et.';
+        else if (confirm && isNewPasswordError(error.code)) {
+          notice.textContent = MEMBER_ERRORS[error.code];
+          password.setAttribute('aria-invalid', 'true');
+        }
+        else if (confirm && ['invalid_recovery_input','recovery_proof_unavailable'].includes(error.code))
+          notice.textContent = 'Kod doğrulanamadı. En son talebini ve kodun süresini kontrol et.';
+        else if (confirm && error.status >= 400 && error.status < 500)
+          notice.textContent = 'İşlem tamamlanamadı. Sayfayı yenileyip tekrar dene.';
         else if (confirm) {
           notice.textContent = 'İşlemin sonucu alınamadı. Yeni parolanla giriş yapmayı deneyebilirsin.';
           pane.append(link('Giriş ekranına git'));

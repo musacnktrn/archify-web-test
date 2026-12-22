@@ -46,7 +46,8 @@ export function travelArchiveData(value,now=Date.now()){
  return {historical,upcoming,ongoing,undated,preview:value.preview};
 }
 
-export async function mountTravelArchive({host,loadArchive}){
+export async function mountTravelArchive({host,loadArchive,noticeFactory}){
+ let ayNotice=null;
  mounts.get(host)?.();const doc=host.ownerDocument,win=doc.defaultView;
  const el=(tag,cls='',content)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;};
  const a=(label,url,cls='ta-link')=>{const n=el('a',cls,label);n.href=url;return n;};
@@ -73,9 +74,15 @@ export async function mountTravelArchive({host,loadArchive}){
  function render(){
   root.replaceChildren();root.dataset.travelState='ready';root.removeAttribute('aria-busy');
   const hero=el('header','ta-hero'),copy=el('div','ta-hero-copy');copy.append(el('p','ta-kicker','ARCHIFY TRAVEL / TUR ARŞİVİ'));
-  const h1=el('h1','ta-title','Birlikte görülen kentler.');h1.tabIndex=-1;copy.append(h1,el('p','ta-lead','Yurt dışı yolculuklarını yılları, kaynakta yer alan durakları ve kendi arşiv kayıtlarıyla keşfet.'));
-  const actions=el('div','ta-actions');if(data.historical.length)actions.append(a('Tur kayıtlarına bak','#travel-records','ta-primary'));if(data.upcoming.length)actions.append(a('Yaklaşan turlar','#travel-upcoming'));actions.append(a('Tüm etkinlikler','etkinlikler.html'));copy.append(actions);hero.append(copy);
-  const illustrated=data.historical.find(row=>row.photo);if(illustrated)hero.append(image(illustrated,true));else{const paper=el('div','ta-cover');paper.setAttribute('aria-hidden','true');paper.append(el('span','ta-cover-label','ARCHIFY / TRAVEL'),el('strong','ta-cover-word','KENT\nDEFTERİ'),el('span','ta-cover-years',[...new Set(data.historical.map(row=>row.year).filter(Boolean))].join(' / ')||'YOLCULUK KAYITLARI'));hero.append(paper);}root.append(hero);
+  const h1=el('h1','ta-title','Bir otobüs dolusu mimarla dünyayı gez.');h1.tabIndex=-1;copy.append(h1,el('p','ta-lead','Bir meydanda eskiz molası, bir sonraki durakta yıllarca çizimlerini incelediğin yapı. Rotayı birlikte keşfedelim.'));
+  const actions=el('div','ta-actions');if(noticeFactory){
+   ayNotice??=noticeFactory();
+   const sign=a('Ön kayıt bırak','#duyurular','ta-primary');
+   sign.addEventListener('click',()=>{if(!ayNotice.querySelector('[aria-expanded=true]'))ayNotice.querySelector('.ay-duyuru-ac')?.click();});
+   actions.append(sign);
+  }
+  if(data.historical.length)actions.append(a('Geçmiş turlar','#travel-records'));if(data.upcoming.length)actions.append(a('Yaklaşan turlar','#travel-upcoming'));actions.append(a('Tüm etkinlikler','etkinlikler.html'));copy.append(actions);hero.append(copy);
+  const illustrated=data.historical.find(row=>row.photo);if(illustrated)hero.append(image(illustrated,true));else{const paper=el('div','ta-cover');paper.setAttribute('aria-hidden','true');paper.append(el('span','ta-cover-label','ARCHIFY / TRAVEL'),el('strong','ta-cover-word','KENT\nDEFTERİ'),el('span','ta-cover-years',[...new Set(data.historical.map(row=>row.year).filter(Boolean))].join(' / ')||'YOLCULUK KAYITLARI'));hero.append(paper);}root.append(hero);if(ayNotice)root.append(ayNotice);
   liveSection(data.upcoming,'Yaklaşan turlar','travelUpcoming');const upcoming=root.querySelector('[data-travel-upcoming]');if(upcoming)upcoming.id='travel-upcoming';liveSection(data.ongoing,'Devam eden turlar','travelOngoing');liveSection(data.undated,'Diğer yayımlanan tur kayıtları','travelUndated');
   const section=el('section','ta-archive');section.id='travel-records';const heading=el('div','ta-section-heading'),labels=el('div');labels.append(el('p','ta-kicker','YILLARA GÖRE YOLCULUKLAR'),el('h2','','Tur defterleri'));const refresh=button('Kayıtları yenile','refresh','ta-refresh');refresh.addEventListener('click',()=>void load(true));heading.append(labels,refresh);section.append(heading);
   if(!data.historical.length){section.append(el('p','ta-no-history','Şu anda yayımlanmış tarihsel tur kaydı bulunmuyor.'));root.append(section);return;}

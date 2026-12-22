@@ -1,3 +1,4 @@
+// [codex] R12 · yalnız yayımlanan etkinliğin konuşmacıları
 // [codex] 01a20fe8-199e-7631-8910-07e7d27b753d · P38 pure, memory-only public search.
 import {normalizeSearch, archiveEvent} from './core.mjs';
 import {campusCatalog} from './campus-directory.mjs';
@@ -72,7 +73,7 @@ export function buildSiteSearchIndex(sources = {}) {
       const city = plain(event.city,150), category = plain(event.category,100), eventYear = year(event.year);
       currentEvents.set(event.slug, {...event,title,city,category,year:eventYear});
       const description = [category,city,eventYear].filter(Boolean).join(' · ') || 'Etkinlik dosyası';
-      add('event',event.slug,title,description,'etkinlik.html?slug='+encodeURIComponent(event.slug),{city,category,year:eventYear},'etkinlik');
+      add('event',event.slug,title,description,'etkinlik.html?slug='+encodeURIComponent(event.slug),{city,category,year:eventYear},['etkinlik',plain(event.venue,300),...((event.archived&&Array.isArray(sources.editorial?.events?.[event.slug]?.speakers))?sources.editorial.events[event.slug].speakers.map(p=>plain(p?.name,140)):[])].join(' '));
     }
     setState('event',partial?'partial':'ready');
 

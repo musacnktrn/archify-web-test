@@ -2,9 +2,9 @@
 'use strict';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'archify-wallet:' + encodeURIComponent(BASE.href) + ':';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const SHELL = [
-  ['assets/pwa/offline.html','text/html','d6e1e48dabd8ebae298610439f2aed63f901d3ea579e42c20611816142cbe9a9'],
+  ['assets/pwa/offline.html','text/html','4263780f5819fe6bf04f028a49efa09e7e3c1f28b0dd055db5006105292f4153'],
   ['assets/pwa/icon-192.png','image/png','01ca9effba6146d7f3b1f57c21df9b50b646a8cc4a1b6589a8f2dd336fe99eb8'],
   ['assets/pwa/icon-512.png','image/png','3a87ff39d226dd1dcbec84980eee81ae36d9e98beec33f10e055e6a7ef7b58ae'],
   ['assets/pwa/icon-maskable-512.png','image/png','84368e6f3e33204dcee812e6ac91ba12500f7834f6fe91f52b12c4ee5f204b7a'],

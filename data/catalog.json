@@ -1,315 +1,31 @@
 {
   "events": [
     {
-      "slug": "kahvalti-bulusmalari-2022",
-      "title": "Kahvaltı Buluşmaları",
-      "year": 2022,
-      "city": "İstanbul, Ankara ve İzmir",
-      "category": "Buluşma",
-      "summary": "Topluluk kahvaltıları İstanbul, Ankara ve İzmir’de yapıldı. Buluşmalar için kayıt toplandı.",
-      "gallery": [],
-      "venue": null
-    },
-    {
-      "slug": "ktu-kulube-atolyesi",
-      "title": "KTÜ Kulübe Atölyesi",
-      "year": null,
-      "city": "Trabzon",
-      "category": "Atölye",
-      "summary": "Karadeniz Teknik Üniversitesindeki atölye, sokak hayvanları için kulübe tasarlama ve üretme sürecini bir araya getirdi.",
-      "gallery": [
-        {
-          "src": "assets/images/archive-r11/ktu-kulube-atolyesi-salon-toplu-1600.webp",
-          "alt": "KTÜ Kulübe Atölyesi sonunda salon sahnesindeki toplu görünüm."
-        },
-        {
-          "src": "assets/images/archive-r11/ktu-kulube-atolyesi-fakulte-onu-1600.webp",
-          "alt": "KTÜ Kulübe Atölyesi topluluğu Mimarlık Fakültesi girişinin önünde."
-        }
-      ],
-      "venue": "Karadeniz Teknik Üniversitesi"
-    },
-    {
-      "slug": "istanbul-mimarlik-zirvesi-2023",
-      "title": "İstanbul Mimarlık Zirvesi 2023",
-      "year": 2023,
-      "city": "İstanbul",
-      "category": "Zirve",
-      "summary": "İTÜ’de iki gün boyunca mimarlık üzerine konuşmalar, üretim ve yeni karşılaşmalar. Mimarlık Zirvesi’nin ilk İstanbul buluşması.",
-      "gallery": [
-        {
-          "src": "assets/images/ux/istanbul-zirve-2023-sahne-detay-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2023: boş sahnede Archify harfleri."
-        },
-        {
-          "src": "assets/images/ux/istanbul-zirve-2023-amfi-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2023: amfinin arkasından sahne ve salon."
-        },
-        {
-          "src": "assets/images/archive-r11/istanbul-mimarlik-zirvesi-2023-konusmaci-sahne-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2023 sahnesinde mikrofonla yapılan konuşma."
-        },
-        {
-          "src": "assets/images/archive-r11/istanbul-mimarlik-zirvesi-2023-sahne-genis-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2023 sahnesinin geniş açıdan görünümü."
-        },
-        {
-          "src": "assets/images/archive-r11/istanbul-mimarlik-zirvesi-2023-panel-oturumu-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2023 sahnesinde mimarlık üzerine panel oturumu."
-        },
-        {
-          "src": "assets/images/archive-r11/istanbul-mimarlik-zirvesi-2023-sahne-bulusmasi-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2023 sahnesinde toplu buluşma."
-        },
-        {
-          "src": "assets/images/archive-r11/istanbul-mimarlik-zirvesi-2023-salon-oturum-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2023 salonunda dinleyicilerin arkasından konuşma sahnesi."
-        }
-      ],
-      "venue": "İTÜ Maçka Kampüsü, Mustafa Kemal Amfisi"
-    },
-    {
-      "slug": "izmir-sempozyumu-2023",
-      "title": "İzmir Sempozyumu: Yarının Temeli",
-      "year": 2023,
-      "city": "İzmir",
-      "category": "Sempozyum",
-      "summary": "Yarının Temeli sempozyumu, 11 Mayıs 2023’te İzmir İktisat Kongresi Salonu’nda mimarlık topluluğunu bir araya getirdi. Tek günlük program, konuşmalarla fuaye buluşmalarını yan yana taşıdı.",
-      "gallery": [
-        {
-          "src": "assets/images/ux/izmir-sempozyumu-2023-salon-1600.webp",
-          "alt": "İzmir Sempozyumu 2023: üst sıradan salonun ve sahnenin genel görünümü."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-sempozyumu-2023-salon-toplu-1600.webp",
-          "alt": "İzmir Sempozyumu 2023 salonunda sahneden görülen topluluk."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-sempozyumu-2023-amfi-genel-1600.webp",
-          "alt": "İzmir Sempozyumu 2023 amfisinin üst sıradan genel görünümü."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-sempozyumu-2023-sahne-paylasimi-1600.webp",
-          "alt": "İzmir Sempozyumu 2023 sahnesinde Archify ekranı önündeki buluşma."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-sempozyumu-2023-sunum-sahne-1600.webp",
-          "alt": "İzmir Sempozyumu 2023 salonunda sunum ekranı ve konuşma sahnesi."
-        }
-      ],
-      "venue": "İzmir İktisat Kongresi Salonu"
-    },
-    {
-      "slug": "archfest-2023",
-      "title": "ARCHFEST 2023",
-      "year": 2023,
-      "city": "İzmir",
-      "category": "Festival",
-      "summary": "ARCHFEST’in ilk edisyonu, 15–17 Eylül 2023’te İzmir Menderes’teki Kalemlik Orman Kampı’nda gerçekleşti. Mimarlık topluluğu üç gün boyunca kamp ve açık hava festivalinde buluştu.",
-      "gallery": [
-        {
-          "src": "assets/images/ux/archfest-2023-gece-sahne-1600.webp",
-          "alt": "ARCHFEST 2023: gece ışıkları altında açık hava sahnesi."
-        },
-        {
-          "src": "assets/images/ux/archfest-2023-acik-sahne-1600.webp",
-          "alt": "ARCHFEST 2023: dinleyicilerin arkasından açık hava sahnesi."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2023-atolye-cizimleri-1600.webp",
-          "alt": "ARCHFEST 2023 açık hava atölyesinde ağaca asılan tasarım çizimleri."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2023-atolye-alani-1600.webp",
-          "alt": "ARCHFEST 2023 ağaçların altında gerçekleşen tasarım atölyesi."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2023-acik-hava-bulusmasi-1600.webp",
-          "alt": "ARCHFEST 2023 açık hava konuşma alanında geniş topluluk görünümü."
-        }
-      ],
-      "venue": "Kalemlik Orman Kampı, Menderes, İzmir"
-    },
-    {
-      "slug": "izmir-vizyon-2024",
-      "title": "İzmir Vizyon 2024",
-      "year": 2024,
-      "city": "İzmir",
-      "category": "Buluşma",
-      "summary": "İzmir Mimarlık Merkezi’nde mimarlık, iç mimarlık ve tasarım öğrencileriyle meslek pratiğinden isimlerin buluştuğu bir gün.",
-      "gallery": [
-        {
-          "src": "assets/images/ux/izmir-vizyon-2024-sahne-1600.webp",
-          "alt": "İzmir Vizyon 2024: salonun arkasından konuşma sahnesi."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-vizyon-2024-salon-genel-1600.webp",
-          "alt": "İzmir Vizyon 2024 salonunda geniş topluluk görünümü."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-vizyon-2024-oturum-arkadan-1600.webp",
-          "alt": "İzmir Vizyon 2024 oturumunda dinleyicilerin arkasından sahne görünümü."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-vizyon-2024-salon-ust-kot-1600.webp",
-          "alt": "İzmir Vizyon 2024 salonunun üst kotundan oturum görünümü."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-vizyon-2024-mimarlik-merkezi-1600.webp",
-          "alt": "İzmir Vizyon 2024 sırasında Mimarlık Merkezi’nin merdivenli fuayesi ve bayraklar."
-        },
-        {
-          "src": "assets/images/archive-r11/izmir-vizyon-2024-fuaye-genel-1600.webp",
-          "alt": "İzmir Vizyon 2024 buluşmasında Mimarlık Merkezi fuayesinin geniş görünümü."
-        }
-      ],
-      "venue": "İzmir Mimarlık Merkezi"
-    },
-    {
-      "slug": "harmony-2024",
-      "title": "ARCHIFY x CUTPAPER HARMONY",
-      "year": 2024,
-      "city": "İzmir",
-      "category": "Buluşma",
-      "summary": "Archify ve Cut Paper kulübünün Harmony buluşması, 23 Mart 2024’te İzmir Ekonomi Üniversitesinde gerçekleşti.",
-      "gallery": [
-        {
-          "src": "assets/images/archive-r11/harmony-2024-soylesi-sahne-1600.webp",
-          "alt": "Harmony 2024 salonunda sahnedeki söyleşinin genel görünümü."
-        },
-        {
-          "src": "assets/images/archive-r11/harmony-2024-duygu-diyagrami-1600.webp",
-          "alt": "Harmony 2024 buluşmasında renkli iplerle hazırlanmış duygu diyagramı."
-        },
-        {
-          "src": "assets/images/archive-r11/harmony-2024-konusma-sahne-1600.webp",
-          "alt": "Harmony 2024 sahnesinde sunum ekranı ve Archify bayrağı önündeki konuşma."
-        },
-        {
-          "src": "assets/images/archive-r11/harmony-2024-salon-genel-1600.webp",
-          "alt": "Harmony 2024 salonunda sahne tarafından görülen dinleyiciler ve mekân."
-        }
-      ],
-      "venue": "İzmir Ekonomi Üniversitesi"
-    },
-    {
-      "slug": "archfest-2024",
-      "title": "ARCHFEST 2024",
-      "year": 2024,
-      "city": "İzmir",
-      "category": "Festival",
-      "summary": "Foça’da üç gün. Acar Camping’de seminerler, atölyeler, müzik ve kamp deneyimi etrafında bir araya gelen mimarlık topluluğu.",
-      "gallery": [
-        {
-          "src": "assets/images/archive-r11/archfest-2024-festival-mekani-1600.webp",
-          "alt": "ARCHFEST 2024 ağaçlar arasındaki festival alanı ve geçiş yolları."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2024-aksam-sahne-1600.webp",
-          "alt": "ARCHFEST 2024 akşam programında açık hava sahnesindeki konuşma."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2024-muzik-sahnesi-1600.webp",
-          "alt": "ARCHFEST 2024 açık hava müzik sahnesinde DJ performansı."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2024-konusma-sahnesi-1600.webp",
-          "alt": "ARCHFEST 2024 açık hava sahnesinde gün içi konuşma."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2024-acik-hava-hareket-1600.webp",
-          "alt": "ARCHFEST 2024 sahil alanında açık hava hareket çalışması."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2024-uretim-masasi-1600.webp",
-          "alt": "ARCHFEST 2024 atölye masasında malzemelerle birlikte üretim."
-        },
-        {
-          "src": "assets/images/archive-r11/archfest-2024-sahneden-genel-1600.webp",
-          "alt": "ARCHFEST 2024 sahnesinden açık hava dinleyici alanının görünümü."
-        }
-      ],
-      "venue": "Acar Camping, Foça"
-    },
-    {
-      "slug": "istanbul-mimarlik-zirvesi-2025",
-      "title": "İstanbul Mimarlık Zirvesi 2025",
-      "year": 2025,
-      "city": "İstanbul",
-      "category": "Zirve",
-      "summary": "İstinye Üniversitesi’nde mimarlığın toplumsal sorumluluğuna, tasarıma ve üretime açılan iki günlük buluşma.",
-      "gallery": [
-        {
-          "src": "assets/images/ux/istanbul-zirve-2025-avlu-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2025: yukarıdan avludaki atölye masaları."
-        },
-        {
-          "src": "assets/images/archive-r11/istanbul-mimarlik-zirvesi-2025-avlu-cizim-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2025 avlusunda çizim çalışması."
-        },
-        {
-          "src": "assets/images/archive-r11/istanbul-mimarlik-zirvesi-2025-avlu-oyun-masasi-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2025 avlusunda sayı kartlarıyla etkileşim masası."
-        },
-        {
-          "src": "assets/images/archive-r11/istanbul-mimarlik-zirvesi-2025-salon-isik-1600.webp",
-          "alt": "İstanbul Mimarlık Zirvesi 2025 salonunun sahne yanından geniş görünümü."
-        }
-      ],
-      "venue": "İstinye Üniversitesi Vadi Ana Kampüsü, Kongre Merkezi"
-    },
-    {
-      "slug": "deprem-ozel-sempozyumu-2025",
-      "title": "Deprem Özel Sempozyumu 2025",
-      "year": 2025,
-      "city": "İstanbul",
-      "category": "Sempozyum",
-      "summary": "Mimarlık, mühendislik, şehircilik ve deprem bilimi üzerine ortak bir düşünme alanı. İSÜ Mimarlık Kulübü ile İstinye Üniversitesi’nde.",
-      "gallery": [
-        {
-          "src": "assets/images/archive-r11/deprem-ozel-sempozyumu-2025-kursu-konusma-1600.webp",
-          "alt": "Deprem Özel Sempozyumu 2025 kürsüsünde konuşma."
-        },
-        {
-          "src": "assets/images/archive-r11/deprem-ozel-sempozyumu-2025-kongre-girisi-1600.webp",
-          "alt": "Deprem Özel Sempozyumu 2025 sırasında kongre merkezi girişinin görünümü."
-        },
-        {
-          "src": "assets/images/archive-r11/deprem-ozel-sempozyumu-2025-oturum-genel-1600.webp",
-          "alt": "Deprem Özel Sempozyumu 2025 salonunda sahne ve sunumun geniş görünümü."
-        }
-      ],
-      "venue": "İstinye Üniversitesi Topkapı Yerleşkesi, Kongre Merkezi"
-    },
-    {
-      "slug": "kastamonu-entegre-teknik-gezi",
-      "title": "Kastamonu Entegre Teknik Gezisi",
-      "year": null,
-      "city": "İstanbul",
-      "category": "Teknik gezi",
-      "summary": "Kastamonu Entegre’nin Altunizade showroomuna teknik gezi yapıldı. Gezi İstanbul ekibinin etkinlik portföyünde yer aldı.",
-      "gallery": [],
-      "venue": "Kastamonu Entegre Altunizade Showroom"
-    },
-    {
-      "slug": "stoneline-doganin-sanatina-yolculuk-2026",
-      "title": "Doğanın Sanatına Yolculuk",
-      "year": 2026,
-      "city": "İstanbul",
-      "category": "Teknik gezi",
-      "summary": "Doğanın Sanatına Yolculuk buluşması Stoneline Showroom’da yapıldı. Programda sunum ve showroom gezisi yer aldı.",
-      "gallery": [],
-      "venue": "Stoneline Showroom"
-    },
-    {
-      "slug": "women-of-architecture-2026",
-      "title": "Women of Architecture 2026",
+      "slug": "istanbul-mimarlik-zirvesi-2026",
+      "title": "İstanbul Mimarlık Zirvesi 2026",
       "year": 2026,
       "city": "İstanbul",
       "category": "Zirve",
-      "summary": "Kadın mimarların mesleki deneyimlerini ve tasarım yaklaşımlarını buluşturan 8 Mart programı.",
-      "gallery": [],
-      "venue": "İstinye Üniversitesi Topkapı Yerleşkesi, Kongre Merkezi"
+      "summary": "Archify’ın dördüncü mimarlık zirvesi, mimarları ve iç mimarları Maçka’da buluşturdu. İki günlük programın son bölümü atölyelere ayrıldı.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2026-1.jpg",
+          "alt": "İTÜ’nün kırmızı koltuklu amfisinde zirvenin açılışı"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2026-2.jpg",
+          "alt": "Fuayede buluşan katılımcılar"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2026-3.jpg",
+          "alt": "Sahnedeki toplu zirve fotoğrafı"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2026-4.jpg",
+          "alt": "Zirve sahnesinde iki konuşmacı"
+        }
+      ],
+      "venue": "İTÜ Maçka Yerleşkesi"
     },
     {
       "slug": "izmir-mimarlik-zirvesi-2026",
@@ -317,59 +33,269 @@
       "year": 2026,
       "city": "İzmir",
       "category": "Zirve",
-      "summary": "İzmir Mimarlık Merkezi’nde iki gün: mimarlık konuşmaları, atölyeler ve yeni karşılaşmalar.",
-      "gallery": [],
+      "summary": "Mimarlık Zirvesi ilk kez İzmir’deydi. İki günlük programda mimarlık konuşmalarına ahşap, kâğıt ve kil atölyeleri eşlik etti.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/izmir-mimarlik-zirvesi-2026-1.jpg",
+          "alt": "İzmir Mimarlık Merkezi’nde zirveyi izleyen katılımcılar"
+        },
+        {
+          "src": "assets/images/album-12/izmir-mimarlik-zirvesi-2026-2.jpg",
+          "alt": "Fuaye masası çevresinde buluşan öğrenciler"
+        },
+        {
+          "src": "assets/images/album-12/izmir-mimarlik-zirvesi-2026-3.jpg",
+          "alt": "Sahne basamaklarında zirve ekibi"
+        },
+        {
+          "src": "assets/images/album-12/izmir-mimarlik-zirvesi-2026-4.jpg",
+          "alt": "Konuşmacının gözünden zirve salonu"
+        }
+      ],
       "venue": "İzmir Mimarlık Merkezi"
     },
     {
-      "slug": "yapi-fuari-gezisi-2026",
-      "title": "Yapı Fuarı Gezisi",
-      "year": 2026,
-      "city": "İstanbul",
-      "category": "Teknik gezi",
-      "summary": "Yapı Fuarı için İstanbul’da bir gezi düzenlendi. Fuar gezisi TÜYAP’ta yapıldı.",
-      "gallery": [],
-      "venue": "TÜYAP"
-    },
-    {
-      "slug": "istanbul-mimarlik-zirvesi-2026",
-      "title": "İstanbul Mimarlık Zirvesi 2026",
+      "slug": "women-of-architecture-2026",
+      "title": "Women of Architecture 2026",
       "year": 2026,
       "city": "İstanbul",
       "category": "Zirve",
-      "summary": "İTÜ Maçka Kampüsü’nde mimarlık ve tasarım üzerine iki günlük konuşma ve atölye programı.",
-      "gallery": [],
-      "venue": "İTÜ Maçka Kampüsü"
+      "summary": "8 Mart’ta mimarlık, iç mimarlık ve peyzaj alanlarında çalışan kadınlar “İnşa Eden Kadınlar” temasıyla Topkapı’da buluştu.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/women-of-architecture-2026-1.jpg",
+          "alt": "Women of Architecture sonunda sahnede buluşan katılımcılar"
+        },
+        {
+          "src": "assets/images/album-12/women-of-architecture-2026-2.jpg",
+          "alt": "Etkinliğin mor tonlardaki baskı ve kartları"
+        },
+        {
+          "src": "assets/images/album-12/women-of-architecture-2026-3.jpg",
+          "alt": "Topkapı Kampüsü’nde karşılama masası"
+        },
+        {
+          "src": "assets/images/album-12/women-of-architecture-2026-4.jpg",
+          "alt": "Women of Architecture sahnesinde plaket sunumu"
+        }
+      ],
+      "venue": "İstinye Üniversitesi Topkapı Kampüsü"
     },
     {
-      "slug": "dokudan-tasarima-2026",
-      "title": "Dokudan Tasarıma: Mekanın Malzeme Dili",
-      "year": 2026,
+      "slug": "deprem-ozel-sempozyumu-2025",
+      "title": "Deprem Özel Sempozyumu 2025",
+      "year": 2025,
       "city": "İstanbul",
-      "category": "Atölye",
-      "summary": "Dokudan Tasarıma atölyesi QAT Project ofisinde yapıldı. Buluşmada atölye çalışması ve portfolyo yorumu yer aldı.",
-      "gallery": [],
-      "venue": "QAT Project ofisi"
+      "category": "Sempozyum",
+      "summary": "Bir bina depreme nasıl hazırlanır? Peki ya bir kent? Sempozyumda mimarlar, mühendisler ve şehir plancıları bu soruları birlikte ele aldı.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/deprem-ozel-sempozyumu-2025-1.jpg",
+          "alt": "Deprem Özel Sempozyumu’nda sunumu izleyen salon"
+        },
+        {
+          "src": "assets/images/album-12/deprem-ozel-sempozyumu-2025-2.jpg",
+          "alt": "Sempozyum giriş kartı"
+        },
+        {
+          "src": "assets/images/album-12/deprem-ozel-sempozyumu-2025-3.jpg",
+          "alt": "Sahnede sunum yapan konuşmacı"
+        },
+        {
+          "src": "assets/images/album-12/deprem-ozel-sempozyumu-2025-4.jpg",
+          "alt": "Fuayede katılımcılarla söyleşi"
+        }
+      ],
+      "venue": "İstinye Üniversitesi Topkapı Kampüsü"
     },
     {
-      "slug": "urbanjobs-istanbul-bulusmasi-2026",
-      "title": "URBANJOBS ve Archify İstanbul Buluşması",
-      "year": 2026,
+      "slug": "istanbul-mimarlik-zirvesi-2025",
+      "title": "İstanbul Mimarlık Zirvesi 2025",
+      "year": 2025,
       "city": "İstanbul",
+      "category": "Zirve",
+      "summary": "İkinci İstanbul Mimarlık Zirvesi’nde öğrenciler, akademisyenler ve tasarımcılar mimarlığın toplumsal sorumluluğunu konuştu.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2025-1.jpg",
+          "alt": "İstinye Üniversitesi’nde sahneden zirve salonuna bakış"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2025-2.jpg",
+          "alt": "Zirve ’25’in kırmızı sahne grafiği"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2025-3.jpg",
+          "alt": "Zirvede amfiyi dolduran dinleyiciler"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2025-4.jpg",
+          "alt": "Açık alanda ortak masalar etrafında buluşan katılımcılar"
+        }
+      ],
+      "venue": "İstinye Üniversitesi Vadi Ana Kampüsü"
+    },
+    {
+      "slug": "archfest-2024",
+      "title": "ARCHFEST 2024",
+      "year": 2024,
+      "city": "İzmir",
+      "category": "Festival",
+      "summary": "ARCHFEST’in ikinci yılında çadırlar Foça’da kuruldu. Üç gün boyunca kamp alanında mimarlık seminerleri, atölyeler ve konserler vardı.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/archfest-2024-1.jpg",
+          "alt": "Foça’da gün batımında festival alanı"
+        },
+        {
+          "src": "assets/images/album-12/archfest-2024-2.jpg",
+          "alt": "ARCHFEST sahnesinden izleyicilere bakış"
+        },
+        {
+          "src": "assets/images/album-12/archfest-2024-3.jpg",
+          "alt": "Festivalin fotoğraf çerçevesinde katılımcılar"
+        },
+        {
+          "src": "assets/images/album-12/archfest-2024-4.jpg",
+          "alt": "Ağaçların altında dinleyiciler"
+        }
+      ],
+      "venue": "Foça, İzmir"
+    },
+    {
+      "slug": "harmony-2024",
+      "title": "Harmony 2024",
+      "year": 2024,
+      "city": "İzmir",
       "category": "Buluşma",
-      "summary": "URBANJOBS ile Archify İstanbul buluşması Tersane İstanbul’da yapıldı. Söyleşi ve proje incelemesi aynı programda yer aldı.",
-      "gallery": [],
-      "venue": "Tersane İstanbul"
+      "summary": "Archify ve CutPaper tasarım kulübünün düzenlediği Harmony’de öğrenciler mimarlar, tasarımcılar ve sektör temsilcileriyle buluştu.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/harmony-2024-1.jpg",
+          "alt": "Harmony’de konuşmayı takip eden öğrenciler"
+        },
+        {
+          "src": "assets/images/album-12/harmony-2024-2.jpg",
+          "alt": "Harmony oturumunda kürsüdeki konuşmacı"
+        },
+        {
+          "src": "assets/images/album-12/harmony-2024-3.jpg",
+          "alt": "Sahnede iki konuşmacının söyleşisi"
+        },
+        {
+          "src": "assets/images/album-12/harmony-2024-4.jpg",
+          "alt": "İzmir Ekonomi Üniversitesi’nde salona geniş açıdan bakış"
+        }
+      ],
+      "venue": "İzmir Ekonomi Üniversitesi"
     },
     {
-      "slug": "baret-susleme-atolyesi",
-      "title": "Baret Süsleme Atölyesi",
-      "year": null,
-      "city": null,
-      "category": "Atölye",
-      "summary": "İstinye Mimarlık Kulübü ile gerçekleştirilen Baret Süsleme Atölyesi.",
-      "gallery": [],
-      "venue": null
+      "slug": "izmir-vizyon-2024",
+      "title": "İzmir Vizyon 2024",
+      "year": 2024,
+      "city": "İzmir",
+      "category": "Buluşma",
+      "summary": "İlk İzmir Vizyon’da konu mimari yarışmalardan oyun dünyalarının tasarımına uzandı. Öğle arasında öğrenciler kule yarışmasında karşı karşıya geldi.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/izmir-vizyon-2024-1.jpg",
+          "alt": "İzmir Vizyon’da dinleyicilerle dolu salon"
+        },
+        {
+          "src": "assets/images/album-12/izmir-vizyon-2024-2.jpg",
+          "alt": "Sahnede gösterilen mimari çizimler"
+        },
+        {
+          "src": "assets/images/album-12/izmir-vizyon-2024-3.jpg",
+          "alt": "Fuaye standında katılımcılar ve ekip"
+        },
+        {
+          "src": "assets/images/album-12/izmir-vizyon-2024-4.jpg",
+          "alt": "İzmir Vizyon’da sahne önündeki toplu fotoğraf"
+        }
+      ],
+      "venue": "İzmir Mimarlık Merkezi · Mimarlar Odası İzmir Şubesi"
+    },
+    {
+      "slug": "archfest-2023",
+      "title": "ARCHFEST 2023",
+      "year": 2023,
+      "city": "İzmir",
+      "category": "Festival",
+      "summary": "Archify’ın ilk kamp festivali, mimarlık topluluğunu üç gün ve iki gece boyunca açık havada buluşturdu.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/archfest-2023-1.jpg",
+          "alt": "Gümüldür’de çamların altında festivalin toplu fotoğrafı"
+        },
+        {
+          "src": "assets/images/album-12/archfest-2023-2.jpg",
+          "alt": "Açık hava sahnesinde söyleşi"
+        },
+        {
+          "src": "assets/images/album-12/archfest-2023-3.jpg",
+          "alt": "Ağaçlar altındaki çalışma masasında atölye"
+        },
+        {
+          "src": "assets/images/album-12/archfest-2023-4.jpg",
+          "alt": "Açık alanda grup buluşması"
+        }
+      ],
+      "venue": "Gümüldür, İzmir"
+    },
+    {
+      "slug": "izmir-sempozyumu-2023",
+      "title": "İzmir Sempozyumu · Yarının Temeli 2023",
+      "year": 2023,
+      "city": "İzmir",
+      "category": "Sempozyum",
+      "summary": "“Yarının Temeli”, Archify’ın İzmir’deki ilk büyük buluşmasıydı. Mimarlar ve endüstriyel tasarımcılar sürdürülebilirlik ve toplumsal sorumluluk üzerine konuştu.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/izmir-sempozyumu-2023-1.jpg",
+          "alt": "İzmir İktisat Kongre Merkezi’nin üst sıralarından sahneye bakış"
+        },
+        {
+          "src": "assets/images/album-12/izmir-sempozyumu-2023-2.jpg",
+          "alt": "İzmir Sempozyumu’nda fuaye buluşması"
+        },
+        {
+          "src": "assets/images/album-12/izmir-sempozyumu-2023-3.jpg",
+          "alt": "Etkinlik masasında katılımcılar ve ekip"
+        },
+        {
+          "src": "assets/images/album-12/izmir-sempozyumu-2023-4.jpg",
+          "alt": "Turkuaz koltuklu salonda konuşmacı ve dinleyiciler"
+        }
+      ],
+      "venue": "İzmir İktisat Kongre Merkezi"
+    },
+    {
+      "slug": "istanbul-mimarlik-zirvesi-2023",
+      "title": "İstanbul Mimarlık Zirvesi 2023",
+      "year": 2023,
+      "city": "İstanbul",
+      "category": "Zirve",
+      "summary": "Mimarlık Zirvesi serisi İTÜ Maçka’da başladı. Farklı üniversitelerden mimarlık ve tasarım öğrencileri iki gün boyunca Mustafa Kemal Amfisi’nde buluştu.",
+      "gallery": [
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2023-1.jpg",
+          "alt": "Maçka’da İstanbul Mimarlık Zirvesi’nin ilk yılında dolu amfi"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2023-2.jpg",
+          "alt": "Archify harflerinin yanında sahne söyleşisi"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2023-3.jpg",
+          "alt": "Zirve sahnesinde soru ve yanıtlar"
+        },
+        {
+          "src": "assets/images/album-12/istanbul-mimarlik-zirvesi-2023-4.jpg",
+          "alt": "İTÜ Maçka’da geniş açıdan sahne ve salon"
+        }
+      ],
+      "venue": "İTÜ Maçka Yerleşkesi"
     },
     {
       "slug": "buyuk-avrupa-turu-2024",
@@ -427,5 +353,5 @@
       "venue": null
     }
   ],
-  "_producer": "codex / 01a20fe8-62df-78c3-a20e-1c904d040938; [codex] archive-r11 · 01a20fe8-199e-7631-8910-07e7d27b753d"
+  "_producer": "codex / 01a20fe8-62df-78c3-a20e-1c904d040938; [codex] archive-r11 · 01a20fe8-199e-7631-8910-07e7d27b753d · [codex] ureten: codex · R12"
 }

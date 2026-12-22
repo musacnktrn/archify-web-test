@@ -13,12 +13,14 @@ export async function mountEditorial({host, read, slug=null}) {
   const live=turn=>alive&&host.isConnected&&epoch===turn;
   const heading=()=>node('h2','Röportajlar');
   async function load(after=null){
-    const turn=++epoch;host.hidden=false;host.replaceChildren(heading());
+    const turn=++epoch;host.hidden=slug===null&&!after;host.replaceChildren(heading());
     const status=node('p','Yayınlar yükleniyor…');status.setAttribute('role','status');host.append(status);
     try{
       if(slug!==null&&!validSlug(slug))throw Error('missing');
       const payload=await read(slug?{slug}:after?{after}:{});
       if(!live(turn))return;
+      if(slug===null&&!after&&Array.isArray(payload?.articles)&&!payload.articles.length){host.hidden=true;host.replaceChildren();return;}
+      host.hidden=false;
       if(slug){
         const a=payload.article;
         if(!a||a.slug!==slug||!Number.isInteger(a.version)||!a.title||!a.text)throw Error('missing');
@@ -46,6 +48,7 @@ export async function mountEditorial({host, read, slug=null}) {
       if(after){const first=host.querySelector('a');first?.focus();}
     }catch(err){
       if(!live(turn))return;
+      host.hidden=false;
       const message=node('p',err?.message==='missing'?'Bu röportaj şu anda yayında değil.':'Röportajlar şu anda yüklenemedi.');
       message.setAttribute('role','status');host.replaceChildren(heading(),message);
       host.append(slug?home():button('Tekrar yükle',()=>load(after)));

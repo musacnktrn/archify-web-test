@@ -50,7 +50,7 @@ export async function mountEmailVerification({host,memberId,api,isCurrent}){
    const form=element('form',null,'ev-form'),fs=element('fieldset');form.dataset.action='request';fs.append(element('legend',row.status==='empty'?'Adres ekle':'Yeni doğrulama talebi'));
    fs.append(element('p','Yerel provada .test ile biten bir örnek adres kullan. Kod bu bilgisayardaki deneme kutusuna gider.'));
    const email=field(fs,'Deneme e-posta adresi','email',{type:'email',maxLength:254,placeholder:'ornek@archify.test'});email.autocomplete='off';
-   const password=field(fs,'Mevcut Archify parolan','currentPassword',{type:'password',maxLength:255});password.autocomplete='current-password';
+   const password=field(fs,'Mevcut Archify parolan','currentPassword',{type:'password'});password.autocomplete='current-password';
    fs.append(button('Doğrulama kodu iste'));form.append(fs);body.append(form);
    if(waiting){
     const hint=element('p','Yeni kodu '+formatter.format(Date.parse(row.retryAt))+' (İstanbul) sonrasında isteyebilirsin.');

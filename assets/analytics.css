@@ -61,3 +61,68 @@
 @media (max-width: 480px) {
  .consent-banner { max-height: max(5rem, calc(48svh - 80px)); }
 }
+
+/* [codex] ureten: codex · Çerez bildirimi ve tercih penceresi */
+body #consent-banner.consent-banner {
+  inset:auto 12px calc(20px + env(safe-area-inset-bottom,0px));
+  margin-inline:auto; width:max-content; max-width:calc(100% - 24px); box-sizing:border-box;
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center;
+  padding:7px 8px 7px 18px; color:#f5f8f0; background:#1c2f27; border:1px solid #637d70;
+  border-radius:999px!important; box-shadow:0 8px 36px #040c0966
+}
+#consent-banner[hidden] {display:none!important}
+#consent-banner p {margin:0; font-size:14px; font-weight:500; line-height:1.4; overflow-wrap:anywhere}
+#consent-banner #consent-settings {
+  margin:0; min-height:44px; padding:8px 18px; border:1px solid transparent; border-radius:999px;
+  color:#142117; background:#cce333; font:600 14px/1.2 var(--sans,sans-serif); text-decoration:none
+}
+#consent-banner #consent-settings:hover {color:#142117; background:#e6fa73}
+#consent-dialog.consent-dialog {
+  box-sizing:border-box; padding:62px clamp(18px,5vw,30px) 22px; width:min(31rem,calc(100% - 24px));
+  max-height:calc(100svh - 32px); border-radius:24px; background:#1c2f27; color:#f5f8f0;
+  overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere
+}
+#consent-dialog::backdrop {background:#08120ec2}
+#consent-dialog #consent-title {font-size:clamp(24px,5vw,32px); line-height:1.12; margin:0 0 12px; color:#f5f8f0}
+#consent-dialog #consent-intro,#consent-dialog .consent-choice small,#consent-dialog #consent-status {
+  color:#d0ded5; line-height:1.5; font-size:14px; margin:0 0 16px
+}
+#consent-dialog .consent-choice {gap:12px; padding:16px 0; border-color:#587066}
+#consent-dialog .consent-choice span {min-width:0}
+#consent-dialog .consent-choice strong {color:#f5f8f0; font-weight:600; margin-bottom:4px}
+#consent-dialog .consent-choice small {margin:0}
+#consent-dialog .consent-choice input {accent-color:#cce333; margin:2px 0 0}
+#consent-dialog #consent-status:empty {display:none}
+#consent-dialog .consent-actions {gap:8px}
+#consent-dialog .consent-actions button,#consent-dialog #consent-close {
+  font-size:14px; font-weight:600; min-height:44px; padding:10px 13px; border-radius:999px;
+  color:#f5f8f0; background:#233e32; border:1px solid #789286
+}
+#consent-dialog .consent-actions button {flex:1 1 180px; min-width:0}
+#consent-dialog .consent-actions button:enabled:hover,#consent-dialog #consent-close:hover {color:#142117; background:#cce333}
+#consent-dialog button:disabled {cursor:not-allowed}
+#consent-dialog > a {font-size:14px; margin-top:16px; color:#e0f48f}
+#consent-banner #consent-settings:focus-visible,#consent-dialog :is(button,a,input):focus-visible {
+  outline:3px solid #ebfa96; outline-offset:3px
+}
+#cerez-tercihleri {
+  display:inline-block; min-height:44px; max-width:100%; border-radius:999px; border:1px solid #81998c;
+  color:#f5f8f0; background:#233e32; padding:10px 17px; font-size:14px; font-weight:600; overflow-wrap:anywhere
+}
+#cerez-tercihleri:is(:hover,:focus-visible) {color:#142117; background:#cce333}
+#cerez-tercihleri:focus-visible {outline:3px solid #ebfa96; outline-offset:3px}
+/* [codex] ureten: codex · Alt gezinmeyle aynı ekran eşiği. */
+@media screen and (max-width:800px) {
+  body #consent-banner.consent-banner {bottom:calc(76px + env(safe-area-inset-bottom,0px));gap:8px}
+  #consent-banner #consent-settings {padding-inline:14px}
+}
+@media print {body #consent-banner.consent-banner {display:none}}
+
+/* [codex] ureten: codex · Geçici açıklama, arkasındaki dokunma hedeflerini engellemesin. */
+body #consent-banner.consent-banner {pointer-events:none}
+body #consent-banner #consent-settings {pointer-events:auto}
+html:has(.mobile-bar) {scroll-padding-block:90px 90px}
+html:has(#consent-banner:not([hidden])) {scroll-padding-bottom:158px}
+@media screen and (max-width:800px) {
+ body.ux-site :where(main,footer) input:not([type=checkbox],[type=radio],[type=hidden]),body.ux-site main select,body.ux-site main textarea {font-size:max(16px,1rem)}
+}

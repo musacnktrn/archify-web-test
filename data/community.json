@@ -71,6 +71,13 @@
       "description": "Antalya çevresindeki mimarlık ve tasarım topluluğuyla bağlantı kur."
     },
     {
+      "id": "konya",
+      "name": "Konya Grubu",
+      "category": "Şehir / Bölge",
+      "city": "Konya",
+      "description": "Konya’daki mimarlık öğrencileri ve tasarımcılarla yerel buluşmaları takip et."
+    },
+    {
       "id": "karadeniz",
       "name": "Karadeniz Grubu",
       "category": "Şehir / Bölge",

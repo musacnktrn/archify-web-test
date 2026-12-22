@@ -7,22 +7,1364 @@
   },
   "videos": [
     {
-      "id": "Zi7DA-7ozEA",
-      "title": "MİMARLIK BULAŞICI MI?",
-      "subtitle": "Talkarch · ZİRVE25",
-      "kind": "Söyleşi",
-      "description": "Mimarlık üzerine bir soruyla başlayan Talkarch buluşması. ZİRVE25’in sohbetini ekranda sürdür.",
-      "url": "https://www.youtube.com/watch?v=Zi7DA-7ozEA",
-      "eventSlug": "istanbul-mimarlik-zirvesi-2025"
-    },
-    {
       "id": "okaeVZXCzGE",
       "title": "İzmir Zirve26",
       "subtitle": "ARCHIFY VLOG",
       "kind": "Etkinlik günlüğü",
-      "description": "İzmir Mimarlık Zirvesi 2026’ya Archify’nin gözünden dönüp bak.",
+      "description": "İzmir Mimarlık Zirvesi’nin sahne arkasına geçiyoruz. Ekibin hazırlıklarından salondaki buluşmalara, zirve gününü bir de kameramızdan izle.",
       "url": "https://www.youtube.com/watch?v=okaeVZXCzGE",
-      "eventSlug": "izmir-mimarlik-zirvesi-2026"
+      "eventSlug": "izmir-mimarlik-zirvesi-2026",
+      "publishedDay": "2026-05-21"
+    },
+    {
+      "id": "IqtMIpYh1DU",
+      "title": "Moodboard ve portfolyo yorumları",
+      "subtitle": "QAT Project",
+      "kind": "Atölye",
+      "description": "Renk, doku ve malzemeyi aynı panoda nasıl bir araya getirirsin? QAT Project’te birlikte moodboard hazırladık, ardından portfolyoları masaya yatırdık.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=IqtMIpYh1DU",
+      "publishedDay": "2026-09-08"
+    },
+    {
+      "id": "Zi7DA-7ozEA",
+      "title": "MİMARLIK BULAŞICI MI?",
+      "subtitle": "Talkarch · ZİRVE25",
+      "kind": "Söyleşi",
+      "description": "Talkarch, İstanbul Mimarlık Zirvesi’nde sahneye bir soruyla çıktı. Mimarlık merakı bir insandan diğerine geçebilir mi?",
+      "url": "https://www.youtube.com/watch?v=Zi7DA-7ozEA",
+      "eventSlug": "istanbul-mimarlik-zirvesi-2025",
+      "publishedDay": "2026-01-05"
+    },
+    {
+      "id": "aWw7pTnGswk",
+      "title": "Özyeğin’de mimarlık okumak",
+      "subtitle": "Özyeğin Üniversitesi",
+      "kind": "Kampüs",
+      "description": "Özyeğin Üniversitesi’nde stüdyo dersleri nasıl geçiyor? Öğrencilerin gözünden fakülteyi ve kampüste geçen bir günü keşfet.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=aWw7pTnGswk",
+      "publishedDay": "2026-08-14"
+    },
+    {
+      "id": "KMk574Y2d98",
+      "title": "Nevzat Sayın",
+      "subtitle": "Mimarlık Yolculuğunda",
+      "kind": "Söyleşi",
+      "description": "Nevzat Sayın’la mimarlığa nasıl başladığını ve bugün öğrencilerin yoluna ışık tutabilecek deneyimlerini konuştuk.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=KMk574Y2d98",
+      "publishedDay": "2025-02-24"
+    },
+    {
+      "id": "tLoE3S1NdNE",
+      "title": "Women of Architecture",
+      "subtitle": "İnşa Eden Kadınlar",
+      "kind": "Etkinlik günlüğü",
+      "description": "8 Mart’ta İnşa Eden Kadınlar buluşmasındaydık. Ekip hazırlıklarından konuşmalara, günün kamera önündeki ve arkasındaki anları burada.",
+      "eventSlug": "women-of-architecture-2026",
+      "url": "https://www.youtube.com/watch?v=tLoE3S1NdNE",
+      "publishedDay": "2026-04-27"
+    },
+    {
+      "id": "WHUvTvQMPEU",
+      "title": "GTÜ’de mimarlık okumak",
+      "subtitle": "Gebze Teknik Üniversitesi",
+      "kind": "Kampüs",
+      "description": "Gebze Teknik Üniversitesi’nde bir mimarlık öğrencisinin günü nasıl geçiyor? Stüdyolara uğradık, dersleri, jüri sürecini ve kampüs yaşamını öğrencilerin gözünden dinledik.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=WHUvTvQMPEU",
+      "publishedDay": "2026-08-05"
+    },
+    {
+      "id": "iSxQNzy1Yl8",
+      "title": "Derya Toros ile Han Spaces",
+      "subtitle": "Bir Mimar Bir Mekân",
+      "kind": "Mekân gezisi",
+      "description": "Derya Toros’la Han Spaces’ı geziyoruz. Bir çalışma mekânının kurgusunu ve malzeme seçimlerini yerinde inceliyoruz.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=iSxQNzy1Yl8",
+      "publishedDay": "2026-03-30"
+    },
+    {
+      "id": "Lz_y1Egmnpo",
+      "title": "Ozan Ertuğ ile yapay zekâ",
+      "subtitle": "ARCHFEST 2024",
+      "kind": "Konuşma",
+      "description": "Yapay zekâ tasarım kararlarımızı nasıl etkiliyor? Ozan Ertuğ, ARCHFEST’te mimarların kullandığı veriler ve yaratıcılık üzerine konuşuyor.",
+      "eventSlug": "archfest-2024",
+      "url": "https://www.youtube.com/watch?v=Lz_y1Egmnpo",
+      "publishedDay": "2025-02-17"
+    },
+    {
+      "id": "ALzX2VjxiWQ",
+      "title": "DS Mimarlık",
+      "subtitle": "Mimarlık Yolculuğunda",
+      "kind": "Söyleşi",
+      "description": "Bir proje ofiste hangi aşamalardan geçiyor? DS Mimarlık ekibiyle çalışma biçimlerini ve tasarım sürecini konuştuk.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=ALzX2VjxiWQ",
+      "publishedDay": "2026-04-14"
+    },
+    {
+      "id": "i0IehYK6v2U",
+      "title": "DOĞAL TAŞIN HİKAYESİ",
+      "subtitle": "STONELINE",
+      "kind": "Malzeme",
+      "description": "Archify Vlog’un bu bölümünde Stoneline’a konuk oluyor, mimaride kullandığımız doğal taşın hikâyesini dinliyoruz.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=i0IehYK6v2U",
+      "publishedDay": "2026-03-17"
+    },
+    {
+      "id": "1rmoDM3mBnA",
+      "title": "BUDA MİMARLIK",
+      "subtitle": "ARCHIFY OFİS TURU",
+      "kind": "Ofis gezisi",
+      "description": "Bir mimarlık ofisinde gün nasıl geçiyor? Buda Mimarlık’ta ekibin çalışma ortamına ve birlikte nasıl ürettiklerine baktık.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=1rmoDM3mBnA",
+      "publishedDay": "2026-03-02"
+    },
+    {
+      "id": "EQPMI7dbzd8",
+      "title": "Deprem Özel Sempozyumu",
+      "subtitle": "ARCHIFY VLOG",
+      "kind": "Etkinlik günlüğü",
+      "description": "İstanbul’daki Deprem Özel Sempozyumu’nda sahnede konuşulanları ve buluşmanın perde arkasını Archify ekibiyle takip et.",
+      "eventSlug": "deprem-ozel-sempozyumu-2025",
+      "url": "https://www.youtube.com/watch?v=EQPMI7dbzd8",
+      "publishedDay": "2026-02-16"
+    },
+    {
+      "id": "n0L-NAGI01g",
+      "title": "MİMAR OLACAĞIM BEN!",
+      "subtitle": "Derya Toros",
+      "kind": "Zirve",
+      "description": "Derya Toros’un ZİRVE’25 konuşması, mimarlığı meslek olarak seçme kararını bir cümleyle anlatıyor. “Mimar olacağım ben!”",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=n0L-NAGI01g",
+      "publishedDay": "2026-02-02"
+    },
+    {
+      "id": "SgJZX0my5WQ",
+      "title": "YA ABAT YA BERBAT!",
+      "subtitle": "Semra Uygur",
+      "kind": "Zirve",
+      "description": "Semra Uygur’un “Ya Abat Ya Berbat!” başlıklı konuşmasını ZİRVE’25 sahnesinden izleyebilirsin.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=SgJZX0my5WQ",
+      "publishedDay": "2026-01-19"
+    },
+    {
+      "id": "FHyiyfPOelM",
+      "title": "BAŞARILI PROJE NEDİR?",
+      "subtitle": "Caps Ofis",
+      "kind": "Zirve",
+      "description": "Bir projeyi başarılı kılan nedir? ZİRVE’25’te bu soruyu Caps Ofis’in bakış açısından dinliyoruz.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=FHyiyfPOelM",
+      "publishedDay": "2025-12-22"
+    },
+    {
+      "id": "BAcEvkUG8zw",
+      "title": "SİSTEMCİ EKOLOJİ MİMARİ",
+      "subtitle": "Begüm Yazgan",
+      "kind": "Zirve",
+      "description": "Begüm Yazgan, ZİRVE’25 sahnesinde mimarlıkla ekoloji arasındaki ilişkiyi sistemci bir yaklaşımla ele alıyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=BAcEvkUG8zw",
+      "publishedDay": "2025-11-17"
+    },
+    {
+      "id": "e6EURj4qpg0",
+      "title": "İSTANBUL DEPREME HAZIR MI?",
+      "subtitle": "Yoshinori Moriwaki",
+      "kind": "Zirve",
+      "description": "Yoshinori Moriwaki’nin ZİRVE’25 konuşması İstanbul’un depreme ne kadar hazır olduğu sorusu etrafında şekilleniyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=e6EURj4qpg0",
+      "publishedDay": "2025-10-27"
+    },
+    {
+      "id": "hizzUOvTmTw",
+      "title": "UĞUR TANYELİ",
+      "subtitle": "Zirve 2025",
+      "kind": "Zirve",
+      "description": "ZİRVE’25’te Uğur Tanyeli’yi ağırladık. Buluşmayı kaçırdıysan konuşmanın kaydını burada izleyebilirsin.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=hizzUOvTmTw",
+      "publishedDay": "2025-10-13"
+    },
+    {
+      "id": "tjh7am_tGNM",
+      "title": "EN İYİ ÜÇ YÖNÜNÜZÜ BULUN!",
+      "subtitle": "Mert Tanrıkulu",
+      "kind": "Zirve",
+      "description": "En güçlü üç yönünü sayabilir misin? Mert Tanrıkulu’nun ZİRVE’25 konuşması bu soruyu kendine sormaya çağırıyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=tjh7am_tGNM",
+      "publishedDay": "2025-09-29"
+    },
+    {
+      "id": "J2uy6PUkEIA",
+      "title": "AHŞAP DEĞİL AĞAÇ",
+      "subtitle": "Boran Ekinci",
+      "kind": "Zirve",
+      "description": "Boran Ekinci, ZİRVE’25 konuşmasında bir kelime tercihine dikkat çekiyor. Bir yapının malzemesini anlatırken “ahşap” mı dersin, “ağaç” mı?",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=J2uy6PUkEIA",
+      "publishedDay": "2025-09-22"
+    },
+    {
+      "id": "IoHHzvTpRFw",
+      "title": "Ece Ceylan Baba",
+      "subtitle": "Mimarlık Yolculuğunda",
+      "kind": "Söyleşi",
+      "description": "Ece Ceylan Baba’yla üniversitedeki mimarlık eğitiminin ofisteki tasarım pratiğiyle nerelerde kesiştiğini konuştuk.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=IoHHzvTpRFw",
+      "publishedDay": "2025-09-15"
+    },
+    {
+      "id": "63dPuuZqMAs",
+      "title": "Rüya Akyol",
+      "subtitle": "Mimarlık Yolculuğunda",
+      "kind": "Söyleşi",
+      "description": "Endüstriyel tasarımcı Rüya Akyol, nesne ile mekân arasında nasıl çalıştığını anlatıyor ve mesleğe yeni başlayanlara önerilerini paylaşıyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=63dPuuZqMAs",
+      "publishedDay": "2025-05-12"
+    },
+    {
+      "id": "3-YZD-qGaa8",
+      "title": "Özgür OKÇU",
+      "subtitle": "Mimarlık Yolculuğunda",
+      "kind": "Söyleşi",
+      "description": "Çizimde alınan kararlar şantiyede nasıl karşılık buluyor? Özgür Okçu’yla uygulama deneyimlerinin tasarıma etkisini konuştuk.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=3-YZD-qGaa8",
+      "publishedDay": "2025-04-28"
+    },
+    {
+      "id": "zlrHIW3Q9vs",
+      "title": "M+D Mimarlık",
+      "subtitle": "Mimarlık Yolculuğunda",
+      "kind": "Söyleşi",
+      "description": "M+D Mimarlık’ın kurucu ekibinden ofis kurma sürecini ve tasarımlarında sürdürülebilirliğe nasıl yer verdiklerini dinliyoruz.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=zlrHIW3Q9vs",
+      "publishedDay": "2025-04-07"
+    },
+    {
+      "id": "lT-e4pBCSKo",
+      "title": "Engin Aktaş",
+      "subtitle": "Mimarlık Yolculuğunda",
+      "kind": "Söyleşi",
+      "description": "Peyzaj mimarı Engin Aktaş’la meslekte izlediği yolu ve tasarıma yeni başlayanlara önerilerini konuştuk.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=lT-e4pBCSKo",
+      "publishedDay": "2025-03-12"
+    },
+    {
+      "id": "Uhx1CZbXtZY",
+      "title": "Selim YUHAY",
+      "subtitle": "ARCHFEST 2024",
+      "kind": "Festival",
+      "description": "Bir mekânın dönüşümünü ekranda anlatmak nasıl bir deneyim? Selim Yuhay’la ARCHFEST’te mimarlık ve televizyon üzerine konuştuk.",
+      "eventSlug": "archfest-2024",
+      "url": "https://www.youtube.com/watch?v=Uhx1CZbXtZY",
+      "publishedDay": "2025-02-12"
+    },
+    {
+      "id": "8j21om2Z07M",
+      "title": "Celal Abdi Güzer",
+      "subtitle": "ARCHFEST 2024",
+      "kind": "Festival",
+      "description": "Celal Abdi Güzer’le mimarlık eleştirisinin ne anlama geldiğini, eğitimde ve meslek hayatında nasıl bir yer tuttuğunu konuştuk.",
+      "eventSlug": "archfest-2024",
+      "url": "https://www.youtube.com/watch?v=8j21om2Z07M",
+      "publishedDay": "2025-02-03"
+    },
+    {
+      "id": "EeDbErMMGow",
+      "title": "Erhan Sağır ve Hasan Burak Akyıldız",
+      "subtitle": "ARCHFEST 2024",
+      "kind": "Festival",
+      "description": "ARCHFEST’te iç mimar Erhan Sağır ve Hasan Burak Akyıldız’la bir araya geldik. İki konuğumuzun mesleki deneyimlerini kendi ağızlarından dinle.",
+      "eventSlug": "archfest-2024",
+      "url": "https://www.youtube.com/watch?v=EeDbErMMGow",
+      "publishedDay": "2025-01-27"
+    },
+    {
+      "id": "5xj-Zbj67II",
+      "title": "Fatih DEMİREL ile Restorasyon",
+      "subtitle": "ARCHFEST 2024",
+      "kind": "Festival",
+      "description": "Mimar Fatih Demirel’le ARCHFEST’te restorasyon üzerine konuştuk. Mevcut bir yapıyla çalışırken mimarın tasarım kararlarına yakından bakıyoruz.",
+      "eventSlug": "archfest-2024",
+      "url": "https://www.youtube.com/watch?v=5xj-Zbj67II",
+      "publishedDay": "2025-01-20"
+    },
+    {
+      "id": "KLNtu8VuEek",
+      "title": "📢 Archify Artık YouTube’da!",
+      "subtitle": "Archify",
+      "kind": "Video",
+      "description": "Archify’ın YouTube kanalını açarken yayınlamak istediğimiz söyleşileri, eğitimleri ve etkinlik günlüklerini anlattığımız ilk duyuru.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=KLNtu8VuEek",
+      "publishedDay": "2025-01-17"
+    },
+    {
+      "id": "hLW6-Y3SZco",
+      "title": "Hangi Yapıyı Seçerdiniz? 🏛️ | O mu, Bu mu? | DaTa Studyo",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=hLW6-Y3SZco",
+      "publishedDay": "2026-11-10"
+    },
+    {
+      "id": "dX_b58BaRTg",
+      "title": "Hangi Yapıyı Seçerdiniz? 🏛️ | O mu, Bu mu? | Burak Pelenk",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=dX_b58BaRTg",
+      "publishedDay": "2026-11-06"
+    },
+    {
+      "id": "a9cydOU-IWQ",
+      "title": "O mu, Bu mu? | DaTa Studyo",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=a9cydOU-IWQ",
+      "publishedDay": "2026-11-03"
+    },
+    {
+      "id": "i04ch0QcSIs",
+      "title": "Hangi Mimar ile proje yapmak isterdin? 🏛️ | O mu, Bu mu? | Zülal Aktaş Çağlak",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=i04ch0QcSIs",
+      "publishedDay": "2026-10-30"
+    },
+    {
+      "id": "sZYSrXThe1I",
+      "title": "Hangi Mimar ile proje yapmak isterdin? 🏛️ | O mu, Bu mu? | Tuğba Altınoklu Sağlam",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=sZYSrXThe1I",
+      "publishedDay": "2026-10-27"
+    },
+    {
+      "id": "2-eJHayoI6I",
+      "title": "\" Farklı kültürler, yeni bakış açılar. \" | Berk Ekici",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=2-eJHayoI6I",
+      "publishedDay": "2026-10-16"
+    },
+    {
+      "id": "IbentwHRNHc",
+      "title": "\"Tasarımcının işi zorlukları çözebilmektir.\" | Mert Tanrıkulu",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=IbentwHRNHc",
+      "publishedDay": "2026-10-13"
+    },
+    {
+      "id": "HZeJtHZncLs",
+      "title": "\"Sadece mimarlığı dert ederek çalışmak.\" | Başak Akkoyunlu",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=HZeJtHZncLs",
+      "publishedDay": "2026-10-13"
+    },
+    {
+      "id": "RUj7Iy1tVxo",
+      "title": "Gençler neden motivasyonsuz? | Noyan Vural",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=RUj7Iy1tVxo",
+      "publishedDay": "2026-10-10"
+    },
+    {
+      "id": "K2VCM9FpRxA",
+      "title": "İş bulma süreci: Olacak mı, Olmayacak mı? | Yaren Başkal",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=K2VCM9FpRxA",
+      "publishedDay": "2026-10-06"
+    },
+    {
+      "id": "uvuL5t_AuuU",
+      "title": "\"Proje bitince sorumluluk bitmiyor.\" | Özgür Okçu",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=uvuL5t_AuuU",
+      "publishedDay": "2026-10-03"
+    },
+    {
+      "id": "xXJz85R3OP8",
+      "title": "Mimarlara tavsiyeler: \"Çok görmek, çok çalışmak.\" | Başak Akkoyunlu",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=xXJz85R3OP8",
+      "publishedDay": "2026-09-27"
+    },
+    {
+      "id": "_5AKCHKlmdU",
+      "title": "\"Zirve değil yolculuk önemli.\" | Bünyamin Atan",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=_5AKCHKlmdU",
+      "publishedDay": "2026-09-24"
+    },
+    {
+      "id": "HVQYof-HpFI",
+      "title": "“Okulda öğrendiğinizden Fazlası Stajda!” | Gönen Çapkın",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=HVQYof-HpFI",
+      "publishedDay": "2026-09-22"
+    },
+    {
+      "id": "YaMtaN3Qo10",
+      "title": "Yaren Başkal’dan genç Mimarlara tavsiye: “Denemekten korkmayın!”",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=YaMtaN3Qo10",
+      "publishedDay": "2026-09-18"
+    },
+    {
+      "id": "EZQg86z-amg",
+      "title": "Özgür Okçu’dan genç Mimarlara: “Mezun olur olmaz ofis kurmayın!”",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=EZQg86z-amg",
+      "publishedDay": "2026-09-15"
+    },
+    {
+      "id": "qd-y4_NHfvo",
+      "title": "Genç Mimarlara tavsiye | Bünyamin Atan",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=qd-y4_NHfvo",
+      "publishedDay": "2026-09-10"
+    },
+    {
+      "id": "3CG2f6u0jxM",
+      "title": "\"Her şeyi aynı anda yapmaya çalışmak.\" | DaTa Studyo",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=3CG2f6u0jxM",
+      "publishedDay": "2026-09-02"
+    },
+    {
+      "id": "aWfMdTQSiIg",
+      "title": "\"Kariyerde zirveye giden yol: sabır.\" | Burak Pelenk",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=aWfMdTQSiIg",
+      "publishedDay": "2026-08-30"
+    },
+    {
+      "id": "REVAmI5Np8E",
+      "title": "\"Estetik ve güvenlik bir arada olabilir mi?\" | Zehra Güngördü",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=REVAmI5Np8E",
+      "publishedDay": "2026-08-27"
+    },
+    {
+      "id": "bcLeXQCcjCs",
+      "title": "O mu, Bu mu? Sizce hangisi?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=bcLeXQCcjCs",
+      "publishedDay": "2026-08-25"
+    },
+    {
+      "id": "1Mv-MeYRwMc",
+      "title": "O mu, Bu mu? Sizce hangisi?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=1Mv-MeYRwMc",
+      "publishedDay": "2026-08-23"
+    },
+    {
+      "id": "jbXn9H7eRG4",
+      "title": "\"Estetik ve güvenlik birbirinden ayrılamaz.\" | Rasa Stüdyo",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=jbXn9H7eRG4",
+      "publishedDay": "2026-08-21"
+    },
+    {
+      "id": "GdMmA-92dVk",
+      "title": "\"Az yap, etik yap.\" | Zehra Güngördü",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=GdMmA-92dVk",
+      "publishedDay": "2026-08-19"
+    },
+    {
+      "id": "ptLSpJLy4j0",
+      "title": "\"Sektörün gençlere ihtiyacı var.\" | Derya Toros",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=ptLSpJLy4j0",
+      "publishedDay": "2026-08-11"
+    },
+    {
+      "id": "14RqgcOU-Vw",
+      "title": "Genç kadın Mimarlara en önemli tavsiye | Tuğba Altınoklu",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=14RqgcOU-Vw",
+      "publishedDay": "2026-08-07"
+    },
+    {
+      "id": "-BamkCKEoQE",
+      "title": "\"Teori olmadan pratik olmaz.\" | DS Mimarlık",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=-BamkCKEoQE",
+      "publishedDay": "2026-07-26"
+    },
+    {
+      "id": "zuNr6s2n2ak",
+      "title": "\"Bir yeri inşa etmeden önce onu anlamak gerekir.\" | Zeynep Altınbaşlı",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=zuNr6s2n2ak",
+      "publishedDay": "2026-07-23"
+    },
+    {
+      "id": "jJ1zQ03I9pE",
+      "title": "Uğur Tanyeli hangi kitabını öneriyor?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=jJ1zQ03I9pE",
+      "publishedDay": "2026-07-21"
+    },
+    {
+      "id": "kkIlxKOmKTY",
+      "title": "\"En sevdiğim yapı elemanı: Ağaç\" | Boran Ekinci",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=kkIlxKOmKTY",
+      "publishedDay": "2026-06-28"
+    },
+    {
+      "id": "78Pu91z4Mk8",
+      "title": "\"Peyzaj hatayı kabul eder, mimarlık etmez.\" | DS Mimarlık",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=78Pu91z4Mk8",
+      "publishedDay": "2026-06-25"
+    },
+    {
+      "id": "GHqBOe-3Tuk",
+      "title": "Tarihe açılan kapılar",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=GHqBOe-3Tuk",
+      "publishedDay": "2026-06-21"
+    },
+    {
+      "id": "4rK0YCCdExg",
+      "title": "T İnsan nedir? | Derya Toros",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=4rK0YCCdExg",
+      "publishedDay": "2026-06-16"
+    },
+    {
+      "id": "LwvZNMePsY4",
+      "title": "#turkey",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=LwvZNMePsY4",
+      "publishedDay": "2026-06-12"
+    },
+    {
+      "id": "CPdbx_eQy2c",
+      "title": "\"Etkilenmenin tek bir yolu yok.\" | Uğur Tanyeli",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=CPdbx_eQy2c",
+      "publishedDay": "2026-06-09"
+    },
+    {
+      "id": "imHYWXKN9vY",
+      "title": "\"İyi mimarlık önce etikle başlar.\" | Abdurrahman Çekim",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=imHYWXKN9vY",
+      "publishedDay": "2026-06-07"
+    },
+    {
+      "id": "zdIX4o7_atQ",
+      "title": "\"Tek motivasyonumuz ölmemek olmamalı.\" | Tuna Han Koç",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=zdIX4o7_atQ",
+      "publishedDay": "2026-06-04"
+    },
+    {
+      "id": "1_SwKT_JBQ4",
+      "title": "Asıl öğrenme mezuniyetten sonra başlıyor. | Boran Ekinci",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=1_SwKT_JBQ4",
+      "publishedDay": "2026-05-26"
+    },
+    {
+      "id": "wd5l4v5yvPo",
+      "title": "\"Mimarlık hastalığı diye bir şey var.\" | TalkArch",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=wd5l4v5yvPo",
+      "publishedDay": "2026-05-24"
+    },
+    {
+      "id": "cQUbGL8IgIY",
+      "title": "\"Mimarın müşterisi değil, kullanıcısı vardır.\" | Semra Uygur",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=cQUbGL8IgIY",
+      "publishedDay": "2026-05-19"
+    },
+    {
+      "id": "EJic79_GbgQ",
+      "title": "\"Mimarlık öğrencilerinin en büyük kaygısı.\" | Uğur Tanyeli",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=EJic79_GbgQ",
+      "publishedDay": "2026-05-17"
+    },
+    {
+      "id": "-4mwt_bzZCk",
+      "title": "Süleymaniye Camii",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=-4mwt_bzZCk",
+      "publishedDay": "2026-05-03"
+    },
+    {
+      "id": "sJHmSMrDib8",
+      "title": "\"Küçülen yaşam alanlarında neyi kaybediyoruz?\" | Caps ofis",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=sJHmSMrDib8",
+      "publishedDay": "2026-04-30"
+    },
+    {
+      "id": "at6yRfcmMX8",
+      "title": "\"Mimarların dikkat etmesi gereken detaylar\" | Abdurrahman Çekim",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=at6yRfcmMX8",
+      "publishedDay": "2026-04-26"
+    },
+    {
+      "id": "shbSduZYVeI",
+      "title": "Al Sahaba Camii",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=shbSduZYVeI",
+      "publishedDay": "2026-04-23"
+    },
+    {
+      "id": "yM0I82t2Oy0",
+      "title": "\"Plastik mekanları basitleştirir.\" | Talkarch",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=yM0I82t2Oy0",
+      "publishedDay": "2026-04-19"
+    },
+    {
+      "id": "hlmU0sAw6xE",
+      "title": "\"Mimarlık tarihi sadece yapıları sıralamak değildir.\" | Uğur Tanyeli",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=hlmU0sAw6xE",
+      "publishedDay": "2026-04-16"
+    },
+    {
+      "id": "4bg75HMMgkc",
+      "title": "Osmanlı sanatı",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=4bg75HMMgkc",
+      "publishedDay": "2026-04-12"
+    },
+    {
+      "id": "ASeQ-3oszzk",
+      "title": "\"Her mesleğin zorluğu var; Seviyorsan yap!\" | Semra Uygur",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=ASeQ-3oszzk",
+      "publishedDay": "2026-04-09"
+    },
+    {
+      "id": "tGVm1F1RJAQ",
+      "title": "Multidisipliner olmak | Derya Toros",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=tGVm1F1RJAQ",
+      "publishedDay": "2026-04-07"
+    },
+    {
+      "id": "isWuKVUQejg",
+      "title": "Pertevniyel Valide Sultan Camii",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=isWuKVUQejg",
+      "publishedDay": "2026-04-05"
+    },
+    {
+      "id": "YZLpHbLBH88",
+      "title": "Yanlış kent yoğunlaşması | Boran Ekinci",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=YZLpHbLBH88",
+      "publishedDay": "2026-03-26"
+    },
+    {
+      "id": "d8H34pcwuls",
+      "title": "\"Mimarın deprem sonrası değil, deprem öncesi görevi vardır.\" | Rasa Stüdyo",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=d8H34pcwuls",
+      "publishedDay": "2026-03-24"
+    },
+    {
+      "id": "jU7ALZU399c",
+      "title": "Çiçek Pasajı'nın içinden",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=jU7ALZU399c",
+      "publishedDay": "2026-03-22"
+    },
+    {
+      "id": "e4U5mcYHonE",
+      "title": "\"Mimarın başarısı sadece proje değildir.\" | Ahmet Yalçın",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=e4U5mcYHonE",
+      "publishedDay": "2026-03-19"
+    },
+    {
+      "id": "wt2GMXSwuCs",
+      "title": "\"Mimarlık bir sonuç değil bir serüven.\" | Begüm Yazgan",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=wt2GMXSwuCs",
+      "publishedDay": "2026-03-15"
+    },
+    {
+      "id": "7q1h9N2ymic",
+      "title": "\"Yoğunluk hatası şehri batırır.\" | Boran Ekinci",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=7q1h9N2ymic",
+      "publishedDay": "2026-03-01"
+    },
+    {
+      "id": "4jv5-N-gn20",
+      "title": "Aziziye cami | Konya",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=4jv5-N-gn20",
+      "publishedDay": "2026-02-26"
+    },
+    {
+      "id": "BC0Sj3W2BEc",
+      "title": "Mekansal karşılık | Caps ofis",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=BC0Sj3W2BEc",
+      "publishedDay": "2026-02-22"
+    },
+    {
+      "id": "HpXmFEy80gI",
+      "title": "\"Mimarlık Popüler olandan fazlasıdır.\" | Uğur Tanyeli",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=HpXmFEy80gI",
+      "publishedDay": "2026-02-19"
+    },
+    {
+      "id": "Hpemf9Ef-Ws",
+      "title": "Dolmabahçe Sarayı",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=Hpemf9Ef-Ws",
+      "publishedDay": "2026-02-15"
+    },
+    {
+      "id": "_dh4h6KEihY",
+      "title": "Archify kesit | TalkArch",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=_dh4h6KEihY",
+      "publishedDay": "2026-02-12"
+    },
+    {
+      "id": "_QXmG9Xg-d4",
+      "title": "YA ABAT YA BERBAT! | Semra Uygur",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=_QXmG9Xg-d4",
+      "publishedDay": "2026-02-10"
+    },
+    {
+      "id": "rXgin_sI8fU",
+      "title": "Siz en çok nereye gitmek isterdiniz?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=rXgin_sI8fU",
+      "publishedDay": "2026-02-05"
+    },
+    {
+      "id": "9Rj9vgeNFKo",
+      "title": "\"Türkiye ve Japonya'da mimarlık pratiği neden farklı?\" | Begüm Yazgan",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=9Rj9vgeNFKo",
+      "publishedDay": "2026-02-01"
+    },
+    {
+      "id": "Mh5y87SD-EU",
+      "title": "\"Mekan, ölçekle başlar.\" | Caps ofis",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=Mh5y87SD-EU",
+      "publishedDay": "2026-01-29"
+    },
+    {
+      "id": "KMZRAlsiEhs",
+      "title": "Bahçeşehir mi Apartman Şehir mi? | Boran Ekinci",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=KMZRAlsiEhs",
+      "publishedDay": "2026-01-27"
+    },
+    {
+      "id": "2id1W2nuwBY",
+      "title": "İstanbul'un Endüstri Çağının mirası | Demir Kilise",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=2id1W2nuwBY",
+      "publishedDay": "2026-01-25"
+    },
+    {
+      "id": "BaXxi4mhCL4",
+      "title": "\"Zamanla eskimeyen bir davranış.\" | Semra Uygur",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=BaXxi4mhCL4",
+      "publishedDay": "2026-01-22"
+    },
+    {
+      "id": "YQzdTh4xBE8",
+      "title": "Archify sizin için 3 kelime olsaydı ne olurdu?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=YQzdTh4xBE8",
+      "publishedDay": "2026-01-18"
+    },
+    {
+      "id": "4TbDpH2MiBs",
+      "title": "Begüm Yazgan | \"Doktora, düşünmeyi sistemli hale getirir.\"",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=4TbDpH2MiBs",
+      "publishedDay": "2026-01-15"
+    },
+    {
+      "id": "ChAkg9MHHsk",
+      "title": "\"Duvarların anlattığı hikaye: Kariye Cami\"",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=ChAkg9MHHsk",
+      "publishedDay": "2026-01-13"
+    },
+    {
+      "id": "EFqb3sBzYMY",
+      "title": "TalkArch | \"Zirve sandığın yer, yeni bir basamak\"",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=EFqb3sBzYMY",
+      "publishedDay": "2026-01-11"
+    },
+    {
+      "id": "810KiCU_t9A",
+      "title": "CAPS Ofis | \"Peyzaj sadece mimarın problemi değil.\"",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=810KiCU_t9A",
+      "publishedDay": "2026-01-08"
+    },
+    {
+      "id": "75fwN-3OQT8",
+      "title": "\"Archify'da paylaşınca güzel\"",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=75fwN-3OQT8",
+      "publishedDay": "2026-01-04"
+    },
+    {
+      "id": "yOS9P93TSVU",
+      "title": "Yeni Yılda Archify!",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Archify ekibinin yeni yıldan beklentilerini dinle. Sen bu yıl toplulukla neler yapmak isterdin?",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=yOS9P93TSVU",
+      "publishedDay": "2026-01-02"
+    },
+    {
+      "id": "iWS2eu9FEXQ",
+      "title": "İstanbul | Perili Köşk",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=iWS2eu9FEXQ",
+      "publishedDay": "2026-01-01"
+    },
+    {
+      "id": "eXrtOQN_hXw",
+      "title": "Begüm Yazgan | \"Mimarlık, parçalar arası ilişki kurma sanatıdır.\"",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=eXrtOQN_hXw",
+      "publishedDay": "2025-12-30"
+    },
+    {
+      "id": "228qYdBwssQ",
+      "title": "2000 Yıldır ayakta: Kolezyum neden yıkılmadı?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=228qYdBwssQ",
+      "publishedDay": "2025-12-28"
+    },
+    {
+      "id": "YqSj9sifBO0",
+      "title": "Ece Ceylan Baba | \"Mimarlık eğitimi teoriden ibaret değil.\"",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=YqSj9sifBO0",
+      "publishedDay": "2025-12-26"
+    },
+    {
+      "id": "I7v9KQSnzaM",
+      "title": "Yoshinori Moriwaki | İstanbul'da en yıkıcı etkiyi yaşayacak bölgeler",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=I7v9KQSnzaM",
+      "publishedDay": "2025-11-14"
+    },
+    {
+      "id": "yvrbuqfyr2M",
+      "title": "Fener Rum Lisesi'ni hiç yakından gördünüz mü?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=yvrbuqfyr2M",
+      "publishedDay": "2025-11-12"
+    },
+    {
+      "id": "0rcxgCR_jII",
+      "title": "Mert Tanrıkulu | “Sorunlar bitmez, ama mimarlık zaten çözüm üretmektir.”",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Mert Tanrıkulu, İstanbul Zirvesi’nde mimarlık ve sorun çözme üzerine konuşuyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=0rcxgCR_jII",
+      "publishedDay": "2025-11-08"
+    },
+    {
+      "id": "s5QcGlhDI7w",
+      "title": "Vitrivius",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=s5QcGlhDI7w",
+      "publishedDay": "2025-11-06"
+    },
+    {
+      "id": "EpEHj7Hgnh0",
+      "title": "“Aynı kurallar, farklı sonuçlar! Yoshinori Moriwaki nedenini açıklıyor \"",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=EpEHj7Hgnh0",
+      "publishedDay": "2025-11-04"
+    },
+    {
+      "id": "IiU_2ovnqwo",
+      "title": "Şehrin Pencereleri",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=IiU_2ovnqwo",
+      "publishedDay": "2025-11-02"
+    },
+    {
+      "id": "qdArUtQM0uk",
+      "title": "Mert Tanrıkulu | Mimarlık Hayatın Her Noktasında",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=qdArUtQM0uk",
+      "publishedDay": "2025-10-31"
+    },
+    {
+      "id": "X5eXNY-pMGs",
+      "title": "Ece Ceylan Baba | İMSAD",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=X5eXNY-pMGs",
+      "publishedDay": "2025-10-09"
+    },
+    {
+      "id": "y-8VDcsmqtQ",
+      "title": "Rüya Akyol | Kolay olmayan bir serüven",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Rüya Akyol, eğitimden iş hayatına geçerken karşılaşılan zorluklardan söz ediyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=y-8VDcsmqtQ",
+      "publishedDay": "2025-09-26"
+    },
+    {
+      "id": "AZGCGVsg8lQ",
+      "title": "Ece Ceylan Baba l Tasarım ayrışmaz, Ölçek değişir",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Ece Ceylan Baba, mimarlık, iç mimarlık ve peyzaj tasarımında ölçeğin nasıl değiştiğini anlatıyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=AZGCGVsg8lQ",
+      "publishedDay": "2025-09-18"
+    },
+    {
+      "id": "iX-eX7kNW9Q",
+      "title": "Nevzat Sayın | Mimarlık eğitimi tek tip olmamalı!",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=iX-eX7kNW9Q",
+      "publishedDay": "2025-05-28"
+    },
+    {
+      "id": "nHsGlwkU7v4",
+      "title": "M+D Mimarlık | Yönetmelikler",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=nHsGlwkU7v4",
+      "publishedDay": "2025-05-23"
+    },
+    {
+      "id": "WjS6mH4UvKw",
+      "title": "Engin Aktaş | Sahayı düşünmeden çizme!",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=WjS6mH4UvKw",
+      "publishedDay": "2025-05-16"
+    },
+    {
+      "id": "8xBzmGxXjKw",
+      "title": "Fatih Demirel | Mimarlığın iki kanadı: Teorik ve pratik",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=8xBzmGxXjKw",
+      "publishedDay": "2025-05-14"
+    },
+    {
+      "id": "CX3JkaEVPm0",
+      "title": "Dürrin Süer | Yapının dilini okuyabiliyor muyuz?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Dürrin Süer’le bir yapıyı okurken çevresiyle kurduğu ilişkiye de bakıyoruz.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=CX3JkaEVPm0",
+      "publishedDay": "2025-05-09"
+    },
+    {
+      "id": "rPLE7oeTOsY",
+      "title": "Özgür Okçu | Okul başka, piyasa bambaşka",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Özgür Okçu, mimarlık öğrencilerine okul ile çalışma hayatı arasındaki farkları anlatıyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=rPLE7oeTOsY",
+      "publishedDay": "2025-05-07"
+    },
+    {
+      "id": "A8XW2EgdgbU",
+      "title": "Celal Abdi Güzer | Eleştiri zorla yapılmaz",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Celal Abdi Güzer, mimarlık eleştirisinin nasıl ortaya çıktığı üzerine konuşuyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=A8XW2EgdgbU",
+      "publishedDay": "2025-05-02"
+    },
+    {
+      "id": "Ri3RhYarRZM",
+      "title": "Fatih Demirel | Restorasyon kariyerine nasıl başlanır?",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Restorasyon alanında çalışmak isteyenlere Fatih Demirel’den başlangıç önerileri.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=Ri3RhYarRZM",
+      "publishedDay": "2025-04-30"
+    },
+    {
+      "id": "e3BpzaiZh-Y",
+      "title": "M+D Mimarlık | Değerlerin yitirilmesi!",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=e3BpzaiZh-Y",
+      "publishedDay": "2025-04-18"
+    },
+    {
+      "id": "TNWiiQGOr0I",
+      "title": "Nevzat Sayın | Mimarlık eğitimi tek tip olmamalı!",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Nevzat Sayın, mimarlık okullarında tek tip bir eğitim programını tartışıyor.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=TNWiiQGOr0I",
+      "publishedDay": "2025-04-16"
+    },
+    {
+      "id": "38zZstfhPeU",
+      "title": "Celal Abdi Güzer ile Mimarlık haritası üzerine",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=38zZstfhPeU",
+      "publishedDay": "2025-04-11"
+    },
+    {
+      "id": "rWcivGaDSco",
+      "title": "Engin Aktaş | \"Hayal Edilen Nokta Asla Bitmez”",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=rWcivGaDSco",
+      "publishedDay": "2025-04-09"
+    },
+    {
+      "id": "EadgwGRxjoY",
+      "title": "Ozan Ertuğ ile Yapay Zeka Yayında!",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=EadgwGRxjoY",
+      "publishedDay": "2025-02-17"
+    },
+    {
+      "id": "bwAS1rx_HXA",
+      "title": "Selim Bey'le röportajımız bu akşam yayında! @mimarselimbey",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "ARCHFEST’te Selim Yuhay’la gerçekleştirdiğimiz söyleşinin yayın duyurusu.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=bwAS1rx_HXA",
+      "publishedDay": "2025-02-12"
+    },
+    {
+      "id": "Uu-9eakfkn8",
+      "title": "Archfest'24 | Selim YUHAY",
+      "subtitle": "Archify Shorts",
+      "kind": "Kısa video",
+      "description": "Foça’da Selim Yuhay’la yaptığımız röportajdan önce paylaştığımız kısa tanıtım.",
+      "eventSlug": null,
+      "url": "https://www.youtube.com/watch?v=Uu-9eakfkn8",
+      "publishedDay": "2025-02-07"
     }
   ],
   "social": [
@@ -36,5 +1378,6 @@
       "label": "@archifycom",
       "url": "https://www.youtube.com/@archifycom"
     }
-  ]
+  ],
+  "_editor": "[codex] 01a22cf8-27dc-7771-81b4-71c49c346eae · [codex] R12"
 }

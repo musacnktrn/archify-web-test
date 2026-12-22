@@ -1,0 +1,94 @@
+/* [codex] ureten: codex · Archify vurgu rengi */
+/* [codex] ureten: codex · Yerel Archify yazı ve tartışma alanı */
+.af{--purple:#dad6ff;--ink:#191921;--soft:#ecebe6;--mint:#e5f988;position:relative;width:min(1310px,92%);margin:clamp(20px,4vw,60px) auto 96px;color:var(--ink);font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.af *{box-sizing:border-box;min-width:0}
+.af [hidden]{display:none!important}
+.af h1,.af h2,.af h3,.af p{margin:0;text-wrap:pretty;max-width:none}
+.af h1,.af h2,.af h3{font-family:inherit;font-weight:650;letter-spacing:-.038em;line-height:1.1}
+.af h2{font-size:clamp(1.35rem,2.2vw,2rem)}.af h3{font-size:1.23rem}
+.af a{color:inherit;text-decoration:none}
+.af .af-text{border-bottom:1px solid;line-height:1.4;font-weight:600;font-size:.95rem}
+.af .af-text:hover,.af h2 a:hover,.af-post a:hover{color:#643aa2}
+.af input,.af textarea,.af select,.af button{font:inherit;color:inherit;margin:0;box-shadow:none}
+.af :is(input:not([type=checkbox]),textarea,select){display:block;background:white;border:1px solid #d1d2cf;width:100%;border-radius:14px;padding:12px 14px;font-size:16px;font-weight:450;max-width:100%;min-height:48px}
+.af button,.af .af-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;font-size:.94rem;font-weight:600;padding:10px 17px;line-height:1.3;min-height:44px;border-radius:999px;cursor:pointer;background:none;text-align:center}
+.af button:not(:disabled):hover,.af .af-link:hover{background:#dedcf5;color:#161424}
+.af button:disabled{opacity:.58;cursor:default}
+.af :is(.af-primary,.af-pale){padding:14px 25px;min-height:50px}
+.af .af-primary{background:#191921;color:#fff}
+.af .af-primary span{font-size:1.25rem;line-height:1}
+.af .af-pale,.af .af-icon{background:var(--soft)}
+.af .af-icon{font-size:1.5rem;width:44px;height:44px;flex:none}
+.af-cover{position:relative;isolation:isolate;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;overflow:hidden;background-color:var(--purple);border-radius:32px;padding:clamp(27px,4vw,60px)}
+.af-cover:after{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#34385b19 1px,transparent 1px),linear-gradient(#34385b19 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(90deg,transparent 28%,#000 100%);z-index:-1}
+.af-cap,.af .af-cap{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.09em;font-size:.78rem;text-transform:uppercase}
+.af-sun{display:inline-block;background:#cce333;border:1.5px solid #111;border-radius:50%;width:14px;height:14px}
+.af-intro h1{font-size:clamp(3.3rem,6.3vw,6.4rem);letter-spacing:-.066em;line-height:.98;margin:.25em 0 .18em}
+.af h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em}
+.af-intro>p:not(.af-cap){font-size:clamp(1rem,1.32vw,1.15rem);max-width:46ch}
+.af-actions{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.af-model{width:100%;display:block;max-height:335px}
+.af-hint:empty,#ak-state:empty{display:none}
+.af-hint:not(:empty),#ak-state:not(:empty),#af-state:not(:empty){padding:14px 18px;margin:15px 0;background:#f9ecbf;color:#2a2511;border-radius:16px}
+.af-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 24px}
+.af-tabs button{background:#fff;border:1px solid #deddd9}
+.af-tabs [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.af-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,27%);gap:26px;align-items:start}
+.af-line{display:grid;grid-template-columns:1.15fr 1fr .65fr;gap:8px;margin-bottom:17px}
+.af .af-line :is(input,select){height:50px;min-height:0;border-radius:99px;text-overflow:ellipsis}
+.af-search{position:relative}
+.af-search span{position:absolute;top:50%;left:15px;transform:translateY(-55%);font-size:1.7rem;color:#575669}
+.af .af-search input:not([type]){padding-left:44px}
+.af .af-search input[type=search]{padding-left:42px}
+.af-rail,.af-board,#af-list,#af-admin{display:grid;gap:14px}
+.af-board{gap:0}
+.af-box,.af-post,.af-account,.af-sheet{border:1px solid #dfdfda;border-radius:24px;background:#fff;padding:clamp(21px,2.2vw,32px)}
+.af :is(.af-post,.af-account,.af-box,.af-sheet)>*+*{margin-top:14px}
+.af .af-account{background:#1d1e28;color:#fff;border-color:#1d1e28}
+.af-account .af-link{background:var(--mint);color:#171813}
+.af-account .af-text:hover{color:#e5f988}
+.af-account p:not(.af-cap){color:#dadbe8}
+.af-rail p:not(.af-cap),.af-meta{font-size:.96rem;line-height:1.5}
+.af .af-meta{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;color:#555560;font-size:.89rem}
+.af .af-tag{display:inline-block;background:#eeeaff;color:#463c71;padding:5px 12px;border-radius:30px;font-size:.84rem;font-weight:650}
+.af-post .af-body{white-space:pre-wrap;line-height:1.68;letter-spacing:.002em}
+.af-post .af-bottom{border-top:1px solid #eeedea;padding-top:11px;justify-content:space-between}
+.af-bottom button{padding:6px 11px;min-height:42px;font-size:.88rem}
+.af-bottom a{font-weight:650}
+.af-empty{display:grid;place-items:start;gap:12px;background:#eae9e4;padding:34px;border-radius:26px}
+.af-sr{position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+.af #af-list:focus{outline:none}
+.af #af-list,.af .af-post,.af h2[id]{scroll-margin-top:105px}
+.af dialog{background:#fff;color:var(--ink);border:0;border-radius:26px;padding:clamp(20px,3vw,36px);width:min(94%,650px);max-width:94%;max-height:90dvh;overscroll-behavior:contain;margin:auto;box-shadow:0 20px 100px #15182d55}
+.af dialog::backdrop{background:#14142296;backdrop-filter:blur(3px)}
+.af-modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.af .af-form{display:grid;gap:15px}
+.af-form label{display:grid;gap:7px;font-weight:600}
+.af-form textarea{min-height:150px;resize:vertical;line-height:1.5}
+.af-form .af-check{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;font-weight:450}
+.af-form input[type=checkbox]{flex:0 0 20px;width:20px;height:20px;accent-color:#191921;margin-top:2px}
+.af .af-form small,.af-soft{color:#565461;font-weight:400}
+.af-form [role=alert]{color:#9f2626}
+.af-form [role=alert]:empty{display:none}
+.af .af-form a,.af-sheet p a{text-decoration:underline;text-underline-offset:3px}
+.af .af-sheet{padding:clamp(24px,4vw,52px)}
+.af .af-sheet h1{font-size:clamp(2.05rem,4.5vw,4rem)}
+.af-narrow{max-width:680px}.af-document{max-width:850px}
+.af .af-document h2,.af-document .af-sheet h2{margin-top:1.5em}
+.af .af-form input[name=code]{font:600 clamp(1.45rem,3vw,2.2rem)/1.1 ui-monospace,monospace;letter-spacing:.25em;text-align:center}
+.af-sheet #ak-code,.af-sheet #ak-send{margin-block:24px}
+.af-admin-card{border-left:4px solid #7156cc}
+.af :is(button,a,input,select,textarea):focus-visible{outline:3px solid #3857a0;outline-offset:4px}
+@media(max-width:960px){.af-grid{grid-template-columns:1fr}.af-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.af .af-intro h1{font-size:clamp(3.25rem,7.5vw,5.2rem)}}
+@media(max-width:720px){.af{width:calc(100% - 28px);margin-top:16px}.af-cover{grid-template-columns:1fr;border-radius:23px;padding:26px 22px 25px}.af-cover:after{mask-image:linear-gradient(115deg,transparent 20%,#000 100%)}
+.af .af-intro h1{font-size:clamp(2.5rem,11.8vw,4.1rem);margin:.46em 0 .38em}.af-intro{position:relative;z-index:1}
+.af-model{position:absolute;width:30%;right:6px;top:6px;z-index:0;max-height:95px}
+.af-tabs{gap:6px;margin:18px 0}.af-tabs button{padding:10px 14px;font-size:.9rem}
+.af-line{grid-template-columns:1.2fr 1fr}.af-search{grid-column:1/-1}.af-line select{font-size:16px;padding-left:12px}
+.af-rail{grid-template-columns:1fr}.af .af-post{padding:19px}.af .af-chip{font-size:.9rem}.af-grid{gap:13px}
+.af .af-actions{gap:16px}.af-sheet .af-post{padding:16px}.af .af-icon{font-size:1.3rem}
+.af .af-form input[name=code]{padding:12px 4px;letter-spacing:.14em}
+}
+@media(max-width:365px){.af-model{width:23%;right:5px;top:3px}.af .af-sheet{padding:17px}.af-line{grid-template-columns:1fr}.af .af-intro h1{font-size:2.32rem}}
+@media(prefers-reduced-motion:no-preference){.af button,.af a{transition:background-color .16s ease,color .16s ease}.af dialog[open]{animation:af-enter .16s ease-out}@keyframes af-enter{from{opacity:0;transform:translateY(6px)}}}
+

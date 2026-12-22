@@ -1,0 +1,47 @@
+/* [codex] ureten: codex · 01a27666-1b84-7743-bde1-16e7d4a204af */
+.okul-secim,.okul-bolum{position:relative;min-width:0;width:100%;display:block}
+.okul-secim input[role=combobox],.okul-bolum input[type=number]{width:100%;box-sizing:border-box;min-width:0;border-radius:1rem;min-height:48px;overflow:hidden;text-overflow:ellipsis}
+.okul-liste[hidden],.okul-bolum[hidden],.okul-yil[hidden],.okul-kayit[hidden]{display:none!important}
+.okul-liste:not([hidden]){box-sizing:border-box;display:block;position:absolute;top:calc(100% - 1.15rem);z-index:55;left:0;right:0;max-height:min(17rem,40vh);padding:.35rem;overflow-y:auto;overscroll-behavior:contain;scroll-padding:.35rem;background:#fff;color:#162922;box-shadow:0 14px 36px #10241a1f;border:1px solid #d5ded8;border-radius:1.1rem;text-align:left;text-transform:none;letter-spacing:normal}
+.okul-liste [role=option]{font:500 .95rem/1.35 system-ui,sans-serif;padding:.72rem .8rem;display:flex;align-items:center;min-height:44px;box-sizing:border-box;border-radius:.85rem;cursor:pointer;overflow-wrap:anywhere}
+.okul-liste [role=option]:hover,.okul-liste [role=option][aria-selected=true]{background:#e6f6ed;color:#113e2f}
+.okul-liste [role=option][aria-selected=true]{outline:2px solid #296e55;outline-offset:-2px}
+.okul-liste .okul-serbest{color:#365144;background:#f3f6f4}
+.okul-secim .okul-ipucu{display:block;font:400 .8rem/1.4 system-ui,sans-serif;min-height:1.15rem;margin-top:.35rem;text-transform:none;letter-spacing:normal;white-space:normal;color:inherit;opacity:.81}
+.okul-bolum .okul-yil,.okul-bolum label[for$='-department']{display:block;margin-top:1rem}
+.okul-bolum:focus-within{z-index:5}
+@media(max-width:640px){.okul-secim input[role=combobox],.okul-yil input[type=number]{font-size:1rem}}
+
+
+/* [codex] ureten: codex · R8 oval kontroller */
+#career-form .career-field:has(.okul-secim),#club-application-form .club-grid>label:has(.okul-secim),.af-line>label:has(.okul-secim){min-width:0}
+.okul-secim:focus-within{z-index:60}
+#career-form .okul-secim .okul-ipucu,#club-application-form .okul-secim .okul-ipucu,.af-form .okul-secim .okul-ipucu{font-weight:400;text-transform:none;letter-spacing:0;line-height:1.4}
+.af-line .okul-secim .okul-ipucu{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.af-line .okul-secim .okul-liste:not([hidden]){top:calc(100% + 5px)}
+.af-line .okul-secim input{border-radius:25px}
+.af-form .okul-secim input,.af-line .okul-secim input,#club-school{width:100%;min-width:0}
+@media(max-width:630px){.okul-liste:not([hidden]){max-height:min(16rem,35dvh)}.okul-secim input[role=combobox]{font-size:16px!important}}
+.okul-secim:has(input:disabled) .okul-ipucu{display:none}
+.okul-secim:has(input:disabled)::after{content:"Önce üniversiteni seç.";display:block;font:400 .8rem/1.4 system-ui,sans-serif;opacity:.81;letter-spacing:0;margin-top:.35rem;text-transform:none}
+.okul-secim:has(input:disabled:not([name=department]))::after,#career-form .okul-secim:has(input:disabled)::after{display:none}
+body .okul-secim input[role=combobox],body .okul-yil input,body #community-profile-form select,body #career-form select{border-radius:18px!important}
+body #community-profile-form,body #application-form{border-radius:22px}
+body:has(.okul-secim input[aria-expanded=true]) .mobile-bar{visibility:hidden;pointer-events:none}
+#community-profile-form .okul-bolum:focus-within{z-index:62}
+@media(max-width:720px){.af #af-filter{grid-template-columns:minmax(0,1fr) minmax(130px,.71fr)}.af #af-filter label:has(#af-lookup){min-width:0}.af #af-filter label:has(#af-lookup:focus){position:relative;z-index:61}.af #af-filter .okul-liste{width:min(calc(100vw - 30px),360px)}}
+@media(max-width:365px){.af #af-filter{grid-template-columns:minmax(0,1fr)}.af #af-filter>*{grid-column:1}.af #af-filter .okul-liste{width:100%}}
+
+/* [codex] ureten: codex */
+#profile-school-section :is(.ay-program,.ay-okul,.okul-yil){min-width:0}
+#profile-school-section :is(.ay-program,.ay-okul):focus-within{position:relative;z-index:6}
+@media(min-width:761px) {
+  .community-profile .career-grid:has(#profile-school-section) {align-items:start;row-gap:21px}
+  #profile-school-section.okul-bolum:not([hidden]) {display:contents}
+  #profile-school-section .okul-yil,#profile-school-section .okul-yil > label,#profile-school-section .ay-program > label {margin-top:0}
+  #profile-school-section:has(.okul-yil[hidden]) .ay-program {grid-column:1/-1}
+  #profile-school-section .okul-liste {box-shadow:0 18px 48px #111f1a26}
+}
+.okul-liste [role=option]:is(:hover,[aria-selected=true]) {background:#eff5d4;color:#1f3114}
+.okul-liste [role=option][aria-selected=true] {outline-color:#556e1e}
+.okul-liste .okul-serbest {font-weight:530;color:#35412e;background:#f1f2ec}

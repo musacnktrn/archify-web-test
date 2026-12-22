@@ -59,7 +59,7 @@ export function setupAnalytics({document,window,location,preview,request,session
  activeConsent=false;activeAdvertising=false;
  const page=ANALYTICS_PAGES.includes(document.body.dataset.page)?document.body.dataset.page:'not-found';
  const albums=page==='albums';let albumContext=null;
- const publicSlugs=new Set();let preference=null,consented=false,ready=false,pageReady=false,pageSent=false,visitorId=null,visitId=null,queue=[],timer=null,inFlight=new Set(),generation=0,lastScroll=0,returnFocus=null,disposed=false;
+ const publicSlugs=new Set();let preference=null,consented=false,ready=false,pageReady=false,pageSent=false,visitorId=null,visitId=null,queue=[],timer=null,inFlight=new Set(),generation=0,lastScroll=0,disposed=false;
  let local=storage,visitStorage=sessionStorage;
  if(!preview){try{local??=window.localStorage;visitStorage??=window.sessionStorage;}catch{}}
  if(!preview)preference=consentValue(readJSON(local,CONSENT_KEYS.preference));
@@ -118,8 +118,7 @@ export function setupAnalytics({document,window,location,preview,request,session
   const accepted=emit('click',target,slug);if(accepted)void flush({urgent:true});return accepted;
  }
  const status=text=>{const host=q('#consent-status');if(host)host.textContent=text;};
- const reflect=()=>{q('#consent-banner').hidden=!!preference||preview;q('#consent-analytics').checked=preference?.analytics===true;q('#consent-advertising').checked=preference?.advertising===true;};
- async function choose(choice,{restore=false}={}){
+ async function choose(choice,{restore=false,fromDialog=false}={}){
   if(disposed)return false;
   if(preview){status('Test yayınında ölçüm veya reklam kaydı yapılmaz.');return false;}
   const next=consentValue({version:CONSENT_VERSION,...choice});if(!next)return false;
@@ -133,25 +132,17 @@ export function setupAnalytics({document,window,location,preview,request,session
    let payload={...next,...(next.analytics?{visitorId,visitId,source:analyticsSource(location.search,document.referrer||'',deviceType(window))}:{})};
    let result;
    try{result=await request('analytics/consent',payload);}catch(error){
-    if(albums&&(current!==generation||disposed))return false;
+    if(current!==generation||disposed)return false;
     if(next.analytics&&error.code==='analytics_identifier_expired'){clearOptional();ensureIds();payload={...payload,visitorId,visitId};result=await request('analytics/consent',payload);}
-    else if(['request_verification','csrf_invalid','invalid_csrf'].includes(error.code)){await session();if(albums&&(current!==generation||disposed))return false;result=await request('analytics/consent',payload);}else throw error;
+    else if(['request_verification','csrf_invalid','invalid_csrf'].includes(error.code)){await session();if(current!==generation||disposed)return false;result=await request('analytics/consent',payload);}else throw error;
    }
    if(current!==generation)return false;
    const accepted=consentValue(result);if(!accepted||accepted.analytics!==next.analytics||accepted.advertising!==next.advertising)throw new Error('consent_not_confirmed');
    ready=next.analytics;consented=next.analytics;activeConsent=ready;activeAdvertising=albums?false:next.advertising;if(!albums)try{onConsent({analytics:ready,advertising:activeAdvertising});}catch{}status('Tercihlerin kaydedildi. İstediğin zaman değiştirebilirsin.');
    if(pageReady)pageView();return true;
-  }catch{if(current===generation){ready=false;activeConsent=false;status('Tercih sunucuda doğrulanamadı. Ölçüm kapalı; aşağıdan yeniden kaydedebilirsin.');if(!restore)q('#consent-dialog').showModal?.();}return false;}
+  }catch{if(current===generation){ready=false;activeConsent=false;status('Tercih sunucuda doğrulanamadı. Ölçüm kapalı; aşağıdan yeniden kaydedebilirsin.');if(!restore&&!fromDialog)q('#consent-dialog').showModal?.();}return false;}
  }
- function showPreferences(trigger){returnFocus=trigger||document.activeElement;reflect();status(preview?'Test yayınında ölçüm veya reklam kaydı yapılmaz.':'Zorunlu işlemler dışında seçim tamamen sana ait.');q('#consent-dialog').showModal?.();q('#consent-analytics').focus?.();}
- if(!q('#consent-banner'))document.body.insertAdjacentHTML('beforeend',`<aside id="consent-banner" class="consent-banner" aria-label="Gizlilik tercihleri"><div><p class="consent-kicker">Seçim sana ait</p><h2>Archify’ı birlikte geliştirelim.</h2><p>İzninle, hangi sayfaların ve bağlantıların kullanıldığını kendi sistemimizde ölçebiliriz. Başvuruların bu tercihten bağımsızdır.</p></div><div class="consent-actions"><button type="button" id="consent-accept">Ölçümü kabul et</button><button type="button" id="consent-reject">İsteğe bağlıları reddet</button><button type="button" id="consent-settings">Tercihleri seç</button></div></aside><dialog id="consent-dialog" class="consent-dialog" aria-labelledby="consent-title"><button type="button" id="consent-close" class="consent-close" aria-label="Gizlilik tercihlerini kapat">Kapat ×</button><p class="consent-kicker">Gizlilik tercihleri</p><h2 id="consent-title">Ne paylaşılacağına sen karar ver.</h2><p>Zorunlu oturum ve başvuru işlemleri her zaman çalışır. İsteğe bağlı seçimleri sonradan değiştirebilirsin.</p><label class="consent-choice"><input type="checkbox" id="consent-analytics"><span><strong>Kullanım ölçümü</strong><small>Sayfa, bağlantı ve başvuru akışlarının anonim kullanımını Archify’ın sisteminde ve bağlıysa izin verilen ölçüm hizmetinde ölçer. Adın, telefonun, okulun ve form yanıtların ölçüme girmez.</small></span></label><label class="consent-choice"><input type="checkbox" id="consent-advertising"><span><strong>Reklam tercihi</strong><small>Bağlı bir sağlayıcı varsa, yalnız bu izinle reklam dönüşümü ölçülür. Form yanıtların paylaşılmaz.</small></span></label><p id="consent-status" role="status"></p><div class="consent-actions"><button type="button" id="consent-save">Tercihleri kaydet</button><button type="button" id="consent-dialog-reject">İsteğe bağlıları reddet</button></div><a href="gizlilik.html">Gizlilik açıklamasını oku</a></dialog>`);
- if(!document.querySelector('[data-consent-preferences]'))document.body.insertAdjacentHTML('beforeend','<button type="button" class="consent-reopen" data-consent-preferences>Gizlilik tercihleri</button>');
- q('#consent-accept').addEventListener('click',()=>void choose({analytics:true,advertising:false}));q('#consent-reject').addEventListener('click',()=>void choose({analytics:false,advertising:false}));q('#consent-settings').addEventListener('click',event=>showPreferences(event.target));
- q('#consent-save').addEventListener('click',()=>void choose({analytics:q('#consent-analytics').checked===true,advertising:q('#consent-advertising').checked===true}).then(ok=>{if(ok)q('#consent-dialog').close();}));
- q('#consent-dialog-reject').addEventListener('click',()=>void choose({analytics:false,advertising:false}).then(ok=>{if(ok)q('#consent-dialog').close();}));q('#consent-close').addEventListener('click',()=>q('#consent-dialog').close());q('#consent-dialog').addEventListener('close',()=>returnFocus?.focus?.());
- document.querySelectorAll('[data-consent-preferences]').forEach(button=>button.addEventListener('click',()=>showPreferences(button)));
- if(preview){for(const id of ['consent-analytics','consent-advertising','consent-save','consent-dialog-reject'])q('#'+id).disabled=true;}
- reflect();
+ const {reflect,showPreferences,disposeNotice}=cookieNotice({document,window,location,preview,choose,status,preference:()=>preference});
  const started=new Set();let searched=false;
  if(!albums){
  document.addEventListener('click',event=>{const target=knownTarget(event.target,location);if(!target)return;const link=ancestor(event.target,e=>e.tagName==='A');let slug;try{slug=new URL(link?.getAttribute('href'),location.href).searchParams.get('slug');}catch{}emit('click',target,slug);});
@@ -167,5 +158,120 @@ export function setupAnalytics({document,window,location,preview,request,session
  if(albums)document.addEventListener('visibilitychange',albumHidden);
  window.addEventListener('pagehide',pagehide);
  if((preference?.analytics||preference?.advertising)&&!preview)void choose(preference,{restore:true});
- return {pageView,flush,choose,showPreferences,replaceAlbumContext,recordAlbumAction,record:(...args)=>albums?false:emit(...args),allowEvents(events){if(albums)return;for(const e of events||[])if(e&&e.status!=='draft'&&typeof e.slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.slug)&&e.slug.length<=160)publicSlugs.add(e.slug);},get state(){return {analytics:consented&&ready,advertising:activeAdvertising,preview};},dispose(){disposed=true;ready=false;activeConsent=false;activeAdvertising=false;if(albums){generation++;albumContext=null;document.removeEventListener?.('visibilitychange',albumHidden);window.removeEventListener?.('pagehide',pagehide);}else try{onConsent({analytics:false,advertising:false});}catch{}queue=[];if(timer!==null)clearTimer(timer);}};
+ return {pageView,flush,choose,showPreferences,replaceAlbumContext,recordAlbumAction,record:(...args)=>albums?false:emit(...args),allowEvents(events){if(albums)return;for(const e of events||[])if(e&&e.status!=='draft'&&typeof e.slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.slug)&&e.slug.length<=160)publicSlugs.add(e.slug);},get state(){return {analytics:consented&&ready,advertising:activeAdvertising,preview};},dispose(){disposed=true;disposeNotice();generation++;ready=false;activeConsent=false;activeAdvertising=false;if(albums){albumContext=null;document.removeEventListener?.('visibilitychange',albumHidden);window.removeEventListener?.('pagehide',pagehide);}else try{onConsent({analytics:false,advertising:false});}catch{}queue=[];if(timer!==null)clearTimer(timer);}};
+}
+
+// [codex] ureten: codex · Bildirim süresi ve sekme bilgisi ölçümden bağımsızdır.
+function cookieNotice({document,window,location,preview,choose,status,preference}) {
+ const q = selector => document.querySelector(selector);
+ if (!q('#consent-banner')) document.body.insertAdjacentHTML('beforeend', `
+  <aside class="consent-banner" id="consent-banner" aria-label="Çerez bildirimi" hidden>
+   <p role="status">Bu site çerezleri kullanır.</p>
+   <button type="button" id="consent-settings" aria-haspopup="dialog" aria-controls="consent-dialog">Yönet</button>
+  </aside>
+  <dialog class="consent-dialog" id="consent-dialog" aria-labelledby="consent-title" aria-describedby="consent-intro">
+   <button type="button" id="consent-close" class="consent-close" aria-label="Çerez tercihlerini kapat">Kapat ×</button>
+   <h2 id="consent-title">Çerez tercihleri</h2>
+   <p id="consent-intro">Oturum ve başvuru güvenliği için gerekli çerezler her zaman açık. Diğerlerini sen seçebilirsin.</p>
+   <label class="consent-choice"><input type="checkbox" id="consent-analytics"><span><strong>Kullanım ölçümü</strong><small>Hangi sayfaların ve bağlantıların kullanıldığını ölçmemize izin verir. Form yanıtların ölçüme girmez.</small></span></label>
+   <label class="consent-choice"><input type="checkbox" id="consent-advertising"><span><strong>Reklam</strong><small>Bir reklam hizmeti bağlıysa reklamların sonuçlarını ölçmemize izin verir.</small></span></label>
+   <p id="consent-status" role="status"></p>
+   <div class="consent-actions"><button type="button" id="consent-dialog-reject">Yalnızca zorunlu çerezler</button><button type="button" id="consent-save">Tercihleri kaydet</button></div>
+   <a href="gizlilik.html#kayit-sonucu">Gizlilik açıklamasını oku</a>
+  </dialog>`);
+ if (!q('[data-consent-preferences]')) document.body.insertAdjacentHTML('beforeend',
+  '<button type="button" class="consent-reopen" data-consent-preferences>Çerez tercihleri</button>');
+ const banner = q('#consent-banner'), manage = q('#consent-settings'), dialog = q('#consent-dialog');
+ const measure = q('#consent-analytics'), ads = q('#consent-advertising'), close = q('#consent-close');
+ const save = q('#consent-save'), reject = q('#consent-dialog-reject');
+ const triggers = [...document.querySelectorAll('[data-consent-preferences]')];
+ const fallback = triggers.find(item => !item.hidden);
+ const seenKey = 'archify-cookie-notice-seen';
+ const listeners = [];
+ let timeout = null, back = null, stopped = false, opening = 0;
+ function listen(target,type,handler) {
+  target.addEventListener(type,handler);
+  listeners.push(() => target.removeEventListener?.(type,handler));
+ }
+ function hideNotice() {
+  if (timeout !== null) window.clearTimeout(timeout);
+  timeout = null;
+  banner.hidden = true;
+ }
+ function reflect() {
+  const value = preference();
+  if (value) hideNotice();
+  measure.checked = value?.analytics === true;
+  ads.checked = value?.advertising === true;
+ }
+ function showPreferences(trigger) {
+  if (stopped || dialog.open) return;
+  opening++;
+  back = trigger && trigger !== manage ? trigger : fallback;
+  hideNotice();
+  reflect();
+  status(preview ? 'Bu test yayınında ölçüm ve reklam kapalı. Tercihler kaydedilmez.' : '');
+  dialog.showModal();
+  (preview ? close : measure).focus();
+ }
+ function submit(choice) {
+  const current = opening;
+  if (!preview && !stopped) void choose(choice,{fromDialog:true}).then(ok => {
+   if (ok && !stopped && current === opening && dialog.open) dialog.close();
+  });
+ }
+ function linkedPreferences() {
+  if (document.body.dataset.page === 'privacy' && location.hash === '#cerez-tercihleri') {
+   showPreferences(q('#cerez-tercihleri') || fallback);
+  }
+ }
+ function disposeNotice() {
+  stopped = true;
+  hideNotice();
+  for (const remove of listeners) remove();
+  if (dialog.open) dialog.close();
+ }
+ for (const button of triggers) {
+  button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-controls','consent-dialog');
+  listen(button,'click',() => showPreferences(button));
+ }
+ listen(manage,'click',() => showPreferences(manage));
+ listen(save,'click',() => submit({analytics:measure.checked,advertising:ads.checked}));
+ listen(reject,'click',() => submit({analytics:false,advertising:false}));
+ listen(close,'click',() => dialog.close());
+ listen(dialog,'cancel',event => {
+  event.preventDefault();
+  dialog.close();
+ });
+ listen(dialog.querySelector('a'),'click',() => {
+  back = null;
+  dialog.close();
+ });
+ listen(dialog,'close',() => {
+  if (dialog.open) return;
+  reflect();
+  back?.focus?.({preventScroll:true});
+  back = null;
+ });
+ listen(window,'hashchange',linkedPreferences);
+ for (const control of [measure,ads,save,reject]) control.disabled = !!preview;
+ reflect();
+ linkedPreferences();
+ if (!dialog.open && !preference()) {
+  let seen = false;
+  if (!preview) {
+   try {
+    seen = window.sessionStorage.getItem(seenKey) === '1';
+    if (!seen) window.sessionStorage.setItem(seenKey,'1');
+   } catch { /* Gizli tarama veya kapalı depolama tercih yönetimini engellemez. */ }
+  }
+  banner.hidden = seen;
+  if (!seen && window.setTimeout) timeout = window.setTimeout(() => {
+   const focused = document.activeElement === manage;
+   hideNotice();
+   if (focused) fallback?.focus?.({preventScroll:true});
+  },5000);
+ }
+ return {reflect,showPreferences,disposeNotice};
 }

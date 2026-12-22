@@ -46,10 +46,27 @@ export function createNetworkSurface({host,api,isCurrent=()=>true,className,titl
  const detailMessage=e=>networkError(e)||(typeof explain==='function'?explain(e):'');
  function retryView(mutation=false){retry.replaceChildren();retry.append(el('p','',mutation?'Son işlemin sonucu doğrulanamadı. Aynı isteği güvenle yeniden deneyebilirsin.':'Güncel görünümü yeniden yükleyebilirsin.'));const b=el('button','np-button',mutation?'Aynı işlemi yeniden dene':'Yeniden yükle');b.type='button';b.setAttribute(mutation?'data-network-retry':'data-network-reload','');b.addEventListener('click',()=>{if(current()&&!busy){if(mutation&&pending)void send();else void reader?.();}});retry.append(b);
   if(mutation){const read=el('button','np-button np-secondary','Güncel durumu oku');read.type='button';read.dataset.networkReload='';read.addEventListener('click',()=>{if(current()&&!busy){pending=null;void reader?.();}});retry.append(read);}}
- async function read(route,query,apply){if(!active())return false;const token=++sequence;busy=true;refreshAfterWrite=false;onClear();body.replaceChildren();tools.replaceChildren();retry.replaceChildren();root.dataset.networkState='loading';say('Güncel kayıtlar yükleniyor…');lock();try{const value=await api(route,undefined,query);if(!current()||token!==sequence)return false;apply(value);if(!['empty','preview'].includes(root.dataset.networkState))root.dataset.networkState='ready';say('Güncel görünüm yüklendi.',false,true);return true;}catch(e){if(!current()||token!==sequence)return false;if(denied(e)){terminal(e);return false;}onClear();body.replaceChildren(el('p','np-empty',detailMessage(e)));root.dataset.networkState='error';say(detailMessage(e),true);retryView();report(detailMessage(e),true);return false;}finally{if(current()&&token===sequence){busy=false;lock();}}}
- async function send(){if(!current()||busy||!pending)return;const token=++sequence,op=pending;busy=true;lock();say('İşlem kaydediliyor…');try{const result=await api(op.route,op.body);if(!current()||token!==sequence)return;const parsed=op.parse(result);pending=null;busy=false;retry.replaceChildren();
+ // [codex] Only the refresh started by this write inherits its success announcement.
+ let writeAnnouncement=null;
+ async function read(route,query,apply){if(!active())return false;const token=++sequence,announce=writeAnnouncement;busy=true;refreshAfterWrite=false;onClear();body.replaceChildren();tools.replaceChildren();retry.replaceChildren();root.dataset.networkState='loading';say('Güncel kayıtlar yükleniyor…');lock();try{const value=await api(route,undefined,query);if(!current()||token!==sequence)return false;apply(value);if(!['empty','preview'].includes(root.dataset.networkState))root.dataset.networkState='ready';if(announce)announce();else say('Güncel görünüm yüklendi.',false,true);return true;}catch(e){if(!current()||token!==sequence)return false;if(denied(e)){terminal(e);return false;}onClear();body.replaceChildren(el('p','np-empty',detailMessage(e)));root.dataset.networkState='error';say(detailMessage(e),true);retryView();report(detailMessage(e),true);return false;}finally{if(current()&&token===sequence){busy=false;lock();}}}
+ async function send(){if(!current()||busy||!pending)return;const token=++sequence,op=pending;
+  const startFocus=doc.activeElement;
+  const ownsFocus=()=>doc.activeElement===doc.body||doc.activeElement===startFocus;
+  const fromHere=startFocus===doc.body||root.contains(startFocus);
+  busy=true;lock();say('İşlem kaydediliyor…');try{const result=await api(op.route,op.body);if(!current()||token!==sequence)return;const parsed=op.parse(result);pending=null;busy=false;retry.replaceChildren();
   if(refreshAfterWrite){refreshAfterWrite=false;onClear();body.replaceChildren();tools.replaceChildren();root.dataset.networkState='loading';say('Güncel kayıtlar yeniden kontrol ediliyor…');if(doc.visibilityState==='visible')void reader?.();}
-  else{root.dataset.networkState='ready';say(result?.replayed?'Önceki isteğin güncel sonucu yüklendi.':'İşlem kaydedildi.');op.apply(parsed);if(token===sequence)status.focus({preventScroll:true});}
+  else{
+   root.dataset.networkState='ready';
+   const shouldFocus=fromHere&&ownsFocus();
+   const message=result?.replayed?'Önceki isteğin güncel sonucu yüklendi.':'İşlem kaydedildi.';
+   const announce=()=>{
+    say(message);
+    if(shouldFocus&&ownsFocus()&&doc.visibilityState==='visible')status.focus({preventScroll:true});
+   };
+   writeAnnouncement=announce;
+   try{op.apply(parsed);}finally{writeAnnouncement=null;}
+   if(token===sequence&&current())announce();
+  }
  }catch(e){if(!current()||token!==sequence)return;if(denied(e)){terminal(e);return;}busy=false;onClear();body.replaceChildren();tools.replaceChildren();root.dataset.networkState='error';say(detailMessage(e),true);if(e?.status>=400&&e.status<500){pending=null;refreshAfterWrite=false;}if(doc.visibilityState==='visible')retryView(Boolean(pending));report(detailMessage(e),true);}finally{if(current()&&token===sequence){busy=false;lock();}}}
  function mutate(route,body,parse,apply){if(!active())return;const bytes=new Uint8Array(16);win.crypto.getRandomValues(bytes);const requestId=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');pending={route,body:JSON.parse(JSON.stringify({...body,requestId})),parse,apply};void send();}
  function setReader(load){reader=load;return load;}

@@ -48,6 +48,7 @@ export function startWorkspace(host,screen){
   reset();
   const title=document.createElement('h1');title.textContent=screen.title;
   const text=document.createElement('p');text.setAttribute('role','status');text.textContent=message;
+  if(!href)text.classList.add('ar-workspace-pending');
   host.append(title,text);
   if(href){const link=document.createElement('a');link.className='button';link.href=href;link.textContent=label;host.append(link);}
  }
@@ -73,7 +74,9 @@ export function startWorkspace(host,screen){
   notice(code==='member_unavailable'||preview?'Hesap işlemleri üyelik hizmeti açıldığında kullanılabilir.':'Bu alanı açmak için Archify hesabına giriş yap.',login,'Archify hesabına git');
  }
  async function open(){
-  reset();const epoch=turn,current=()=>turn===epoch;
+  // [codex] ureten: codex · Yalnız sabit sayfa adı ve durum. Önceki kişinin içeriği aktarılmaz.
+  notice('Sayfa hazırlanıyor…');
+  const epoch=turn,current=()=>turn===epoch;
   if(screen.recovery && preview){notice('Hesap kurtarma bu önizlemede kapalı.', 'hesabim.html', 'Archify hesabına dön');return;}
   if(screen.private&&preview){locked('member_unavailable');return;}
   const requested=screen.param?new URLSearchParams(location.search).getAll(screen.param):[];
@@ -179,7 +182,9 @@ export function startWorkspace(host,screen){
   }
  }
  document.addEventListener('visibilitychange',async()=>{
-  if(screen.memberView||screen.recovery){
+  // [codex] İlk doğrulama sürüyorsa görünürlük dönüşünde eski yanıtı yok say.
+  // Kurulmuş ilan ve kart ekranlarının kendi görünürlük işleyicileri korunur.
+  if(screen.memberView||screen.recovery||(screen.private&&!preview&&!activeSession)){
    if(document.hidden){reset();host.hidden=true;}else{void open();}return;
   }
   if(document.hidden){if(screen.private)host.hidden=true;return;}
@@ -201,5 +206,84 @@ if(host&&screens[document.body.dataset.page]){
  const banner=document.querySelector('#deployment-notice');
  if(banner)banner.hidden=!isPreviewDeployment(document,location);
  for(const button of document.querySelectorAll('[data-consent-preferences]'))button.hidden=true;
- void startWorkspace(host,screens[document.body.dataset.page]);
+ // [codex] ureten: codex · Dizin parkta. Yayımlanmış tekil bir kart varsa sahibinin seçimi korunur.
+ if (document.body.dataset.page==='network-directory' && !new URLSearchParams(location.search).get('profil')) {
+  host.innerHTML='<h1>Topluluklar</h1><p>Şehrindeki ve alanındaki insanlarla tanışmak için Archify gruplarını incele.</p><a class="button" href="topluluk.html">Toplulukları keşfet ↗</a>';
+ } else void startWorkspace(host,screens[document.body.dataset.page]);
+}
+
+// [codex] ureten: codex · İlan kaynakları
+// Bu bölüm yalnız ilan dizininde çalışır. Dahili ilana başvuru ve erişim kararı mevcut modülde kalır.
+function archifyIlanKaynaklari(alan) {
+  const doc=alan.ownerDocument, win=doc.defaultView;
+  const sablon=doc.getElementById('ik-sablon');
+  if(!sablon || new URLSearchParams(win.location.search).has('ilan'))return;
+  const govde=sablon.content.cloneNode(true);
+  const giris=govde.querySelector('.ik-giris'),dis=govde.querySelector('#ik-kaynaklar');
+  const kisa=giris.querySelector('.ik-diger');
+  const ara=dis.querySelector('#ik-ara'),bilgi=dis.querySelector('#ik-bilgi'),sil=dis.querySelector('#ik-sifirla');
+  const satirlar=[...dis.querySelectorAll('[data-ik-son]')];
+  const gruplar=[...dis.querySelectorAll('[data-ik-grup]')];
+  const yalin=s=>s.toLocaleLowerCase('tr-TR').replaceAll('ı','i').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const dizin=new Map(satirlar.map(k=>[k, yalin([...k.querySelectorAll('.ik-veren,h4,.ik-yer')].map(t=>t.textContent).join(' '))]));
+  let alarm=null;
+  function yenile(){
+    win.clearTimeout(alarm);
+    const simdi=Date.now(),soz=yalin(ara.value),parcalar=soz.split(' ');
+    let yakin=Infinity,bulundu=0;
+    for(const satir of satirlar) {
+      const son=Number(satir.dataset.ikSon);
+      if(!(Number.isSafeInteger(son)&&son>simdi)) {
+        satir.remove();dizin.delete(satir);continue;
+      }
+      if(!dizin.has(satir))continue;
+      yakin=Math.min(yakin,son);
+      satir.hidden=!parcalar.every(sozcuk=>dizin.get(satir).includes(sozcuk));
+      if(!satir.hidden)bulundu++;
+    }
+    for(const grup of gruplar)grup.hidden=!grup.querySelector('[data-ik-son]:not([hidden])');
+    dis.hidden=kisa.hidden=!dizin.size;
+    bilgiyiAyarla(bulundu);
+    if(yakin<Infinity)alarm=win.setTimeout(yenile,Math.min(86400000,Math.max(1,yakin-simdi)));
+  }
+  function bilgiyiAyarla(adet){
+    sil.hidden=!ara.value;
+    bilgi.textContent=!ara.value?'':adet?adet+' kaynak bulundu.':'Eşleşen kaynak bulunamadı. Aramayı kısaltmayı dene.';
+  }
+  function etiketler(){
+    // API hatası veya bir ilana ait bilgi hiçbir durumda boş liste diye gizlenmez.
+    const h=alan.querySelector('.cw-header h1')||alan.querySelector(':scope > h1');
+    if(h && h.textContent==='İş ve staj ilanları'){
+      const ikinci=doc.createElement('h2');ikinci.className='ik-iceride';ikinci.textContent='Archify’deki ilanlar';h.replaceWith(ikinci);
+    }
+    const filtre=alan.querySelector('.cw-filters');
+    if(!filtre)return;
+    const not=filtre.nextElementSibling;
+    if(not?.matches('.cw-help')&&not.textContent.startsWith('Yalnız şu anda yayında olan ilanlar.')){
+      not.textContent='Şehir ve çalışma türü filtreleri bu bölümdeki ilanlar için geçerlidir.';
+    }
+    const bos=alan.querySelector('p.cw-empty');
+    if(bos?.textContent==='Bu filtrelerde yayımlanmış ilan bulunmuyor.'){
+      const secim=[...filtre.querySelectorAll('select')].some(s=>s.value);
+      bos.textContent=secim?'Bu seçimle eşleşen ilan yok. Şehri veya çalışma türünü değiştirerek tekrar bakabilirsin.':'Şu an açık ilan yok. Uygun bir pozisyon için genel başvuru yapabilirsin.';
+    }
+  }
+  alan.before(giris);alan.after(dis);sablon.remove();
+  etiketler();
+  new win.MutationObserver(etiketler).observe(alan,{childList:true,subtree:true});
+  ara.addEventListener('input',yenile);
+  sil.addEventListener('click',()=>{ara.value='';yenile();ara.focus();});
+  function sureyiDogrula(e){
+    const satir=e.target.closest?.('[data-ik-son]');
+    if(satir && !(Number(satir.dataset.ikSon)>Date.now())){e.preventDefault();yenile();}
+  }
+  for(const tur of ['click','auxclick','contextmenu'])dis.addEventListener(tur,sureyiDogrula,true);
+  win.addEventListener('pagehide',()=>win.clearTimeout(alarm));
+  win.addEventListener('pageshow',yenile);
+  doc.addEventListener('visibilitychange',yenile);
+  yenile();
+}
+if(typeof document!=='undefined'&&document.body?.dataset?.page==='vacancy-directory'){
+  const alan=document.getElementById('workspace-root');
+  if(alan)archifyIlanKaynaklari(alan);
 }

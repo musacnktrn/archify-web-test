@@ -16,6 +16,12 @@ function dateLabel(event,edit,start,end,year) {
   return year!==null?String(year):event.archived===true?'Tarih belirtilmemiş':'Tarih duyurulacak';
 }
 /** Current event rows own identity, publication, location and gallery. Archived editorial only enriches them. */
+function summitArtwork(slug,edit) {
+  const src='assets/images/archive-r11/'+slug+'-duyuru-1600.webp';
+  const ad=Array.isArray(edit.posterMetadata) && edit.posterMetadata.find(v=>v?.src===src);
+  if(!ad || !text(ad.alt,1000) || ![ad.width,ad.height].every(n=>Number.isInteger(n)&&n>0&&n<=20000))return {};
+  return {poster:{src,alt:text(ad.alt,1000),width:ad.width,height:ad.height}};
+}
 export function festivalSummitData(value,category,now=Date.now()) {
   if(!Object.hasOwn(categories,category)||!value||value.unavailable||typeof value.preview!=='boolean'||!Array.isArray(value.events)||value.events.length>500||!value.editorial||!value.editorial.events||typeof value.editorial.events!=='object'||Array.isArray(value.editorial.events))throw Error('festival_summit_unavailable');
   const events=[],seen=new Set();
@@ -24,7 +30,8 @@ export function festivalSummitData(value,category,now=Date.now()) {
     if(!slugOK(e.slug)||!text(e.title,500)||typeof e.archived!=='boolean'||seen.has(e.slug))throw Error('festival_summit_invalid_record');
     seen.add(e.slug);events.push(e);
   }
-  const albums=new Map(photoAlbumsData({...value,events}).albums.map(a=>[a.slug,a]));
+  const albumEvents=category==='zirve'?events.map(e=>e.gallery==null?{...e,gallery:[]}:e):events;
+  const albums=new Map(photoAlbumsData({...value,events:albumEvents}).albums.map(a=>[a.slug,a]));
   const series=publicSeries(value.editorial.series).filter(s=>slugOK(s.slug)&&text(s.title,500)&&s.category===categories[category].source);
   const records=events.map(e=>{
     const edit=e.archived&&Object.hasOwn(value.editorial.events,e.slug)?value.editorial.events[e.slug]||{}:{};
@@ -36,7 +43,7 @@ export function festivalSummitData(value,category,now=Date.now()) {
     const subprograms=(Array.isArray(edit.subprograms)?edit.subprograms:[]).slice(0,30).filter(v=>['Atölye','Workshop'].includes(v?.category)&&text(v.title,300)).map(v=>text(v.title,300));
     const source=text(edit.source?.title,500)?{title:text(edit.source.title,500),url:https(edit.source.url)}:null;
     const open=!value.preview&&!e.archived&&e.status==='published'&&e.registrationOpen===true&&start!==null&&start>now&&(e.endAt===null||end!==null&&end>start);
-    return {slug:e.slug,title:text(e.title,500),year,city:text(e.city,150),venue:text(e.venue,300),summary:text(e.summary),dateLabel:dateLabel(e,edit,start,end,year),start,end,historical,upcoming:!historical&&start!==null&&start>now,open,program,publishedProgram,workshops,subprograms,source,photo:albums.get(e.slug)?.photos[0]||null,photoCount:albums.get(e.slug)?.photos.length||0,series:series.filter(s=>s.slugs.includes(e.slug)).map(s=>({slug:s.slug,title:s.title}))};
+    return {...(category==="zirve" && e.archived && !albums.has(e.slug) ? summitArtwork(e.slug,edit) : {}),slug:e.slug,title:text(e.title,500),year,city:text(e.city,150),venue:text(e.venue,300),summary:text(e.summary),dateLabel:dateLabel(e,edit,start,end,year),start,end,historical,upcoming:!historical&&start!==null&&start>now,open,program,publishedProgram,workshops,subprograms,source,photo:albums.get(e.slug)?.photos[0]||null,photoCount:albums.get(e.slug)?.photos.length||0,series:series.filter(s=>s.slugs.includes(e.slug)).map(s=>({slug:s.slug,title:s.title}))};
   });
   records.sort((a,b)=>Number(b.upcoming)-Number(a.upcoming)||(a.upcoming&&b.upcoming?(a.start-b.start):(b.year||0)-(a.year||0)||(b.start||0)-(a.start||0))||a.title.localeCompare(b.title,'tr'));
   return {records,preview:value.preview,bounded:value.events.length===500};
@@ -68,6 +75,102 @@ export async function mountFestivalSummit({host,category,loadArchive}) {
     img.addEventListener('error',()=>{if(!current()||!f.isConnected)return;f.replaceChildren(el('p','fs-image-error','Fotoğraf şu anda yüklenemiyor.'));},{once:true});
     a.append(img);const c=el('figcaption','fs-caption');c.append(el('span','fs-caption-event',row.title),el('span','',p.caption));f.append(a,c);return f;
   }
+  // [codex] ureten: codex · R10. Publication, dates and registration still belong to festivalSummitData.
+  function summitLayout({article,row,index,rail,h,title,facts,body,actions,notes}) {
+    const cover=el('div','fs-cover'),copy=el('div','fs-copy');
+    const picture=article.querySelector('.fs-photo'),album=actions.querySelector('[data-fs-album]');
+    const period=rail.querySelector('.fs-period'),year=rail.querySelector('.fs-year');
+    const detail=actions.querySelector('[data-fs-detail]'),apply=actions.querySelector('[data-fs-apply]');
+    function icon(path) {
+      const svg=doc.createElementNS('http://www.w3.org/2000/svg','svg');
+      for (const [key,val] of Object.entries({viewBox:'0 0 24 24',width:18,height:18,fill:'none',stroke:'currentColor',
+          'stroke-linecap':'round','stroke-linejoin':'round','stroke-width':'1.65','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,val);
+      const line=doc.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',path);svg.append(line);return svg;
+    }
+    function sheet() {
+      const mark=el('span','fs-drawing');mark.setAttribute('aria-hidden','true');
+      mark.innerHTML=categoryIcon('zirve');
+      cover.dataset.kind='mark';cover.prepend(mark);
+    }
+    // Album and poster use different links, labels, counts and destinations.
+    if(picture) {
+      cover.dataset.kind='photo';
+      const img=picture.querySelector('img');
+      if(img.srcset)img.sizes='(max-width: 840px) 94vw, (max-width: 1610px) 46vw, 730px';
+      if(index<2)img.loading='eager';
+      picture.querySelector('.fs-caption').classList.add('visually-hidden');
+      cover.append(picture);
+      if(album){
+        album.textContent=row.photoCount+' fotoğraf';
+        album.setAttribute('aria-label',row.title+' fotoğraf albümü, '+row.photoCount+' fotoğraf');
+        album.prepend(icon('M3 5h15v13H3z M7 21h14V9 M3 15l5-5 4 4 2-2 4 4 M13 8h.1'));
+        cover.append(album);
+      }
+      // R9 removes the focused link in its own non-capturing error handler.
+      img.addEventListener('error',()=>{
+        if(!current()||!picture.isConnected||doc.activeElement!==picture.querySelector('[data-fs-photo]'))return;
+        (album?.isConnected?album:detail).focus({preventScroll:true});
+      },{capture:true,once:true});
+      // The shared figure has already replaced the broken image with an explanatory text.
+      img.addEventListener('error',()=>{
+        if(!current()||!cover.isConnected)return;
+        const notice=picture.querySelector('.fs-image-error');
+        if(notice){notice.setAttribute('role','status');body.prepend(notice);}
+        picture.remove();sheet();
+      },{once:true});
+    } else if(row.poster) {
+      cover.dataset.kind='poster';
+      const poster=link('',row.poster.src,'poster','fs-poster');
+      poster.setAttribute('aria-label',row.title+' etkinlik afişini yeni sekmede aç');
+      poster.target='_blank';poster.rel='noopener noreferrer';
+      const img=el('img');img.width=row.poster.width;img.height=row.poster.height;
+      img.alt=row.poster.alt;img.decoding='async';img.loading=index<2?'eager':'lazy';
+      const label=el('span','fs-poster-label','Etkinlik afişi');
+      label.append(icon('M5 19 19 5 M6 5h13v13'));
+      poster.append(img,label);cover.append(poster);
+      img.addEventListener('error',()=>{
+        if(!current()||!cover.isConnected)return;
+        const focus=doc.activeElement===poster;
+        poster.remove();sheet();
+        if(focus)detail.focus({preventScroll:true});
+      },{once:true});
+      img.src=row.poster.src;
+    } else sheet();
+    if(apply)period.textContent='Başvuruya açık';
+    rail.prepend(period);cover.append(rail);
+    if(row.year===null)year.classList.add('visually-hidden');
+    facts.querySelector('.fs-date').prepend(icon('M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M8 14h.1 M12 14h.1 M8 17h.1'));
+    facts.querySelector('.fs-city')?.prepend(icon('M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z'));
+    h.prepend(facts);
+    const suffix=row.year===null?'':' '+row.year;
+    if(suffix && row.title.endsWith(suffix)) {
+      title.firstElementChild.replaceChildren(doc.createTextNode(row.title.slice(0,-suffix.length)+' '),el('em','',String(row.year)));
+    }
+    detail.textContent='Zirveyi keşfet';
+    detail.setAttribute('aria-label','Zirveyi keşfet · '+row.title);
+    detail.append(icon('M5 19 19 5 M6 5h13v13'));
+    if(apply){
+      actions.prepend(apply);apply.setAttribute('aria-label','Başvur · '+row.title);
+      apply.append(icon('M5 19 19 5 M6 5h13v13'));
+      detail.classList.add('fs-secondary');
+    }
+    // Keep the detailed timetable out of the reading path until the visitor requests it.
+    const program=body.querySelector('.fs-program'),outline=body.querySelector('.fs-program-outline');
+    const jump=actions.querySelector('[data-fs-program]');
+    if(program||outline||notes.children.length) {
+      const details=program||el('details','fs-program');
+      const summary=program?.querySelector('summary')||el('summary');
+      if(!program){summary.dataset.fsProgramToggle='';details.append(summary);}
+      summary.textContent=program||outline?'Program ve ayrıntılar':'Etkinlik bilgileri';
+      summary.append(icon('M5 9l7 7 7-7'));
+      if(outline)summary.after(outline);
+      if(jump&&row.publishedProgram.length)details.append(jump);
+      if(notes.children.length)details.append(notes);
+      body.append(details);
+    }
+    copy.append(h,body);article.replaceChildren(cover,copy);
+  }
+
   function record(row,index){
     const article=el('article','fs-edition');article.dataset.fsEvent=row.slug;article.dataset.photo=String(!!row.photo);article.dataset.period=row.historical?'history':row.upcoming?'upcoming':'current';
     const rail=el('div','fs-edition-index');rail.append(el('span',row.year===null?'fs-year fs-year-unknown':'fs-year',row.year===null?'Tarih belirsiz':String(row.year)),el('span','fs-period',row.historical?'Arşiv':row.upcoming?'Yaklaşan buluşma':'Yayımlanan etkinlik'));
@@ -89,7 +192,9 @@ export async function mountFestivalSummit({host,category,loadArchive}) {
     body.append(actions);
     const notes=el('div','fs-edition-notes');for(const s of row.series)notes.append(link(s.title+' serisi','seri.html?seri='+encodeURIComponent(s.slug),'series'));
     if(row.source){const p=el('p','fs-source');p.append(doc.createTextNode('Kaynak: '));if(row.source.url){const a=link(row.source.title,row.source.url,'source');a.target='_blank';a.rel='noopener noreferrer';p.append(a);}else p.append(doc.createTextNode(row.source.title));notes.append(p);}if(notes.children.length)body.append(notes);
-    article.append(body);return article;
+    article.append(body);
+    if(category==='zirve') summitLayout({article,row,index,rail,h,title,facts,body,actions,notes});
+    return article;
   }
   function render(value){
     clear();data=value;root.dataset.state=value.records.length?'ready':'empty';root.setAttribute('aria-busy','false');root.append(header());
@@ -100,6 +205,11 @@ export async function mountFestivalSummit({host,category,loadArchive}) {
     const year=control('year','Yıl',years),city=control('city','Şehir',cities);writeURL();
     tools.append(form,button('Yenile','refresh',()=>void load('refresh'),'fs-refresh'));root.append(tools);
     const results=el('div','fs-results'),count=el('p');count.setAttribute('role','status');count.setAttribute('aria-live','polite');count.dataset.fsCount='';const reset=button('Filtreleri temizle','reset',()=>{filters={year:'',city:''};year.value='';city.value='';shown=8;writeURL();updateList();year.focus({preventScroll:true});},'fs-reset');results.append(count,reset);root.append(results);
+    if(category==='zirve') {
+      const banner=el('div','fs-mast');
+      banner.append(root.querySelector('.fs-header'),tools,results);
+      root.append(banner);
+    }
     const list=el('div','fs-editions'),bottom=el('div','fs-bottom');root.append(list,bottom);
     updateList=()=>{
       if(!current()||!data)return;

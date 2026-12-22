@@ -1,3 +1,4 @@
+// [codex] R12 · arşivde konuşmacı ve mekân araması
 // [codex] 01a20fe8-199e-7631-8910-07e7d27b753d · public visitor implementation
 // [codex] UX revision · 01a20fe8-62df-78c3-a20e-1c904d040938 · archify-web-ozgun-ux-01a20fd9
 
@@ -7,7 +8,7 @@ export function normalizeSearch(value = '') {
 }
 export function filterEvents(events, { q = '', category = '', year = '', city = '' } = {}) {
   const terms = normalizeSearch(q).split(/\s+/).filter(Boolean);
-  return events.filter(event => (!category || event.category === category) && (!year || String(event.year) === year) && (!city || event.city === city) && terms.every(term => normalizeSearch([event.title, event.city, event.category, event.summary, event.year].join(' ')).includes(term)));
+  return events.filter(event => (!category || event.category === category) && (!year || String(event.year) === year) && (!city || event.city === city) && terms.every(term => normalizeSearch([event.title, event.city, event.category, event.summary, event.year, event.venue, event.keywordPeople].join(' ')).includes(term)));
 }
 export function escapeHTML(value = '') {
   return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));

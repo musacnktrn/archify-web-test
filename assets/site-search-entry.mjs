@@ -21,8 +21,13 @@ async function readSources(){
  const results=await Promise.allSettled(jobs),[events,editorial,profiles,media]=results.map(r=>r.status==='fulfilled'?r.value:null);
  return {preview,events,editorial,profiles,media};
 }
+if(host){
 document.documentElement.classList.add('js');
 setupNavigation();
 for(const button of document.querySelectorAll('[data-consent-preferences]'))button.hidden=true;
 const notice=document.querySelector('#deployment-notice');if(notice)notice.hidden=!preview;
 if(host)mountSiteSearch({host,readSources,buildIndex:buildSiteSearchIndex,search:searchSite});
+
+}
+// [codex] ureten: codex · Aynı yerel arama. Açık formun adresine sorgu eklenmez.
+export function yerindeAra(node){return mountSiteSearch({host:node,readSources,buildIndex:buildSiteSearchIndex,search:searchSite});}

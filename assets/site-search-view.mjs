@@ -112,6 +112,19 @@ export function mountSiteSearch({host, readSources, buildIndex, search}) {
     if (withBrowse) empty.append(button('Tüm içerikleri göster', 'browse', () => { query = ''; input.value = ''; kind = 'all'; browsing = true; page = 1; render(true); }, 'ss-text-button'));
     resultHost.append(empty);
   }
+  // [codex] ureten: codex · R11. Sonuç odağını sabit başlıkların altına getir.
+  function reveal(target) {
+    target.focus({preventScroll: true});
+    const modal = target.closest('dialog[open]');
+    if (modal) {
+      const bar = modal.querySelector('.ay-bul-bar');
+      const offset = (bar?.offsetHeight || 68) + 12;
+      modal.scrollTop = target === input ? 0 :
+        Math.max(0, modal.scrollTop + target.getBoundingClientRect().top - modal.getBoundingClientRect().top - offset);
+    } else {
+      target.scrollIntoView?.({block: target === input ? 'center' : 'start', inline: 'nearest', behavior: 'instant'});
+    }
+  }
   function render(focus = false) {
     if (!visible() || index === null || loading) { controls(); return; }
     const queryValid = [...query].length <= 120 && !/[\u0000-\u001f\u007f]/.test(query);
@@ -169,16 +182,22 @@ export function mountSiteSearch({host, readSources, buildIndex, search}) {
     }
     root.dataset.searchState = selectedUnavailable ? 'unavailable' : result.total ? 'ready' : 'empty';
     status.textContent = result.total + (initial ? ' işlem bağlantısı' : ' sonuç') + (result.pages > 1 ? ' · Sayfa ' + page + ' / ' + result.pages : '') + (unavailable.length ? ' · Eksik içerik' : '');
-    controls(); if (focus) heading.focus({preventScroll: true});
+    controls(); if (focus) reveal(heading);
   }
   function updateQuery() { query = input.value; page = 1; render(); }
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; if (visible()) updateQuery(); });
   input.addEventListener('input', () => { if (visible() && !composing) updateQuery(); });
-  form.addEventListener('submit', event => { event.preventDefault(); event.stopPropagation(); if (visible()) { query = input.value; page = 1; render(true); } });
-  function clearQuery() { if (!visible()) return; query = ''; input.value = ''; input.setCustomValidity(''); kind = 'all'; page = 1; browsing = false; composing = false; render(); input.focus({preventScroll: true}); }
+  form.addEventListener('submit', event => { event.preventDefault(); event.stopPropagation(); if (visible() && !composing && !event.isComposing) { query = input.value; page = 1; render(true); } });
+  function clearQuery() { if (!visible()) return; query = ''; input.value = ''; input.setCustomValidity(''); kind = 'all'; page = 1; browsing = false; composing = false; render(); reveal(input); }
   clear.addEventListener('click', clearQuery);
-  input.addEventListener('keydown', event => { if (event.key === 'Escape' && !event.isComposing) { event.preventDefault(); clearQuery(); } });
+  root.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229 || composing || !visible()) return;
+    if (!input.value && !query && kind === 'all' && !browsing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) clearQuery();
+  });
   refresh.addEventListener('click', () => { if (visible() && !refresh.disabled) void load(true); });
   async function load(focus = false) {
     if (!visible()) return;

@@ -29,7 +29,14 @@ export async function setupEventProgram({document,preview,request,eventSlug,even
  }
  activePrograms.set(host,retire);win.addEventListener('pagehide',retire,{once:true});
  const current=()=>activePrograms.get(host)===retire&&host.isConnected;
+ function jump(ready){
+  const link=document.querySelector('#r-program-link');
+  if(!link||!current())return;
+  link.setAttribute('href',ready?'#event-program':'#r-program');
+  link.textContent=ready?'Programı incele ↓':'Etkinlik hakkında ↓';
+ }
  function status(state,message){
+  jump(false);
   host.dataset.programState=state;
   host.hidden=false;
   const heading=document.createElement('h2');heading.textContent='Oturum programı';heading.tabIndex=-1;
@@ -63,7 +70,7 @@ export async function setupEventProgram({document,preview,request,eventSlug,even
    focusResult(previous);return null;
   }
   if(!program){unavailable();focusResult(previous);return null;}
-  renderEventProgram(host,data.program);host.dataset.programState='ready';
+  renderEventProgram(host,data.program);host.dataset.programState='ready';jump(true);
   if(typeof program.publishedAt==='string'&&Number.isFinite(Date.parse(program.publishedAt))){
    const updated=document.createElement('p'),when=document.createElement('time');
    when.dateTime=program.publishedAt;when.textContent=day(program.publishedAt)+' · '+time(program.publishedAt);
@@ -82,7 +89,16 @@ export async function setupEventProgram({document,preview,request,eventSlug,even
   const blank=document.createElement('option');blank.value='';blank.textContent='Oturum seç';select.append(blank);
   for(const s of sessions){const option=document.createElement('option');option.value=s.id;option.textContent=[s.title,day(s.startAt),time(s.startAt),s.location].filter(Boolean).join(' · ');select.append(option);}
   label.append(select);wrap.append(label,control);host.append(wrap);
+  // [codex] Seçilen oturumu uzun seçenek metni kesilse bile göster.
+  const picked=document.createElement('p');
+  picked.className='ar-choice';picked.setAttribute('role','status');picked.hidden=true;
+  label.after(picked);
   select.addEventListener('change',()=>{
+   const session=sessions.find(s=>s.id===select.value);
+   picked.hidden=!session;picked.textContent=session?[session.title,day(session.startAt),time(session.startAt)].join(' · '):'';
+   host.querySelectorAll('[data-session-id]').forEach(row=>{
+    row.toggleAttribute('data-ar-chosen',!!session&&row.dataset.sessionId===session.id);
+   });
    disposeCalendar?.();control.replaceChildren();
    const choice=sessions.find(s=>s.id===select.value);if(!choice||!current())return;
    disposeCalendar=mountEventCalendar({host:control,initial:{...obs,event:sessionCalendarEvent(obs.event,choice)},slug:eventSlug,
@@ -93,6 +109,7 @@ export async function setupEventProgram({document,preview,request,eventSlug,even
      if(!session||!eligible(detail.event,detail.serverNow))return null;
      if(fresh.revision!==program.revision){
       const note=document.createElement('p');note.setAttribute('role','status');note.textContent='Program değişti. Güncel salon ve saati görmek için programı yenile.';
+      picked.hidden=true;picked.textContent='';host.querySelectorAll('[data-ar-chosen]').forEach(row=>row.removeAttribute('data-ar-chosen'));
       const refresh=document.createElement('button');refresh.type='button';refresh.textContent='Güncel programı göster';refresh.onclick=()=>{refresh.disabled=true;void load(true);};
       select.disabled=true;control.after(note,refresh);return null;
      }
