@@ -9,7 +9,7 @@ body.ux-site .button:not(.button-secondary):hover{filter:brightness(1.08)}
 body.ux-site .site-header{position:sticky;z-index:100;inset:calc(12px + env(safe-area-inset-top)) auto auto;display:flex;isolation:isolate;width:min(calc(100% - 36px),1540px);max-width:none;margin:12px auto 0;height:68px;gap:clamp(12px,2vw,40px);background:rgba(17,18,21,.97);color:#fffefa;border:1px solid var(--rim);box-shadow:0 10px 35px #07070725,0 1px 0 #ffffff0d inset;border-radius:23px;padding:0 12px 0 clamp(16px,2vw,33px)}
 body.ux-site .site-header .brand{position:relative;flex:none;padding:0;margin:0}
 body.ux-site .site-header .brand img{height:auto;width:clamp(96px,8.4vw,139px);filter:brightness(0) invert(1)}
-body.ux-site .site-header .brand:after{content:'';height:6px;width:6px;background:var(--ay-vurgu);border-radius:50%;align-self:center;margin:11px 0 0 4px}
+
 body.ux-site .site-header #site-nav{margin:0;flex:1;gap:clamp(7px,1.08vw,20px);font-size:clamp(12px,1vw,15px);font-weight:550;letter-spacing:-.015em;justify-content:flex-start}
 body.ux-site .site-header #site-nav .nav-cluster{gap:0}
 body.ux-site .site-header #site-nav :is(a,button){color:#f5f5f6;font-size:inherit;letter-spacing:inherit;text-decoration:none;outline-offset:1px}
@@ -482,10 +482,7 @@ body.ux-site .site-header {
 body.ux-site .site-header .brand {
   display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;
 }
-body.ux-site .site-header .brand:after {
-  width:10px;height:10px;margin:0 0 11px 6px;background:var(--ay-asit);
-  border-radius:0;clip-path:polygon(38% 0,62% 0,62% 26%,85% 10%,100% 30%,75% 50%,100% 70%,85% 90%,62% 74%,62% 100%,38% 100%,38% 74%,15% 90%,0 70%,25% 50%,0 30%,15% 10%,38% 26%);
-}
+
 body.ux-site .site-header .ay-hizli {display:none}
 body.ux-site .site-header #site-nav {min-width:0;align-items:center}
 body.ux-site .site-header #site-nav .nav-cluster>a,
@@ -578,7 +575,7 @@ body.ux-site .site-header .native-menu nav a:hover {background:#35483f;color:#e6
 @media(max-width:358px) {
   body.ux-site .site-header {gap:6px;padding-left:13px;padding-right:7px}
   body.ux-site .site-header .menu-toggle {padding-inline:11px}
-  body.ux-site .site-header .brand:after {width:8px;height:8px;margin-left:4px}
+  
 }
 @media(prefers-reduced-motion:reduce){
   body.ux-site .site-header * {transition:none!important}
@@ -2438,3 +2435,6 @@ body.ux-site .iletisim #iletisim-baslik{font:570 clamp(44px,5.15vw,78px)/1 var(-
 .iletisim .it-grid article>div a:first-child{background:#d9eddf;color:#14281d;border-color:#d9eddf}
 @media(max-width:800px){.iletisim .it-hero,.iletisim .it-grid{grid-template-columns:1fr}.iletisim .it-hero{gap:20px}.iletisim .it-hero figure{min-height:0;aspect-ratio:1.65}.iletisim .it-grid{gap:14px}.iletisim .it-grid a{font-size:14px;padding:10px 15px}.iletisim .it-copy{padding-block:6px}.iletisim .it-hero figcaption{font-size:14px}}
 @media(max-width:390px){.iletisim .it-grid a{width:100%}.iletisim .it-grid article>div{width:100%}body.ux-site .iletisim #iletisim-baslik{font-size:39px}}
+
+/* [codex] Archify marka işareti yalnızca özgün yazı logosudur. */
+body.ux-site .site-header .brand::after{content:none!important;display:none!important}

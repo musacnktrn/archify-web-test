@@ -6,7 +6,30 @@ export const orderIdentifier=value=>typeof value==='string'&&/^[a-f0-9]{32}$/.te
 export function ticketConfig(value){if(!value||!['free','paid'].includes(value.mode)||value.currency!=='TRY'||!Number.isInteger(value.priceMinor)||(value.mode==='paid'?value.priceMinor<1:value.priceMinor!==0)||typeof value.paymentAvailable!=='boolean')throw new Error('invalid_ticket_config');return {mode:value.mode,priceMinor:value.priceMinor,currency:'TRY',paymentAvailable:value.paymentAvailable};}
 export function ticketReceipt(value){return value&&ticketToken(value.token)&&typeof value.serial==='string'&&/^[A-Z0-9-]{5,80}$/.test(value.serial)&&typeof value.eventSlug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.eventSlug)?{serial:value.serial,token:value.token,eventSlug:value.eventSlug}:null;}
 export const money=(minor,currency='TRY')=>new Intl.NumberFormat('tr-TR',{style:'currency',currency}).format(minor/100);
-export function qrSVG(token){if(!ticketToken(token))throw new Error('invalid_ticket_token');const matrix=createQR(token,{errorCorrectionLevel:'M'}).modules,margin=4,size=matrix.size+margin*2;let path='';for(let y=0;y<matrix.size;y++)for(let x=0;x<matrix.size;x++)if(matrix.get(y,x))path+=`M${x+margin} ${y+margin}h1v1h-1z`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Bilet giriş kodu" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${path}" fill="#111"/></svg>`;}
+// [codex] ureten: codex · Dört birim beyaz alan. Tüm veri modülleri kesintisiz, simge yok.
+export function qrSVG(token){
+ if(!ticketToken(token))throw Error('invalid_ticket_token');
+ const matrix=createQR([{data:token,mode:'byte'}],{version:5,errorCorrectionLevel:'M'}).modules;
+ const n=matrix.size,side=n+8,ink='#102a23';
+ const on=(x,y)=>x>=0&&y>=0&&x<n&&y<n&&matrix.get(y,x);
+ const eyes=[[0,0],[n-7,0],[0,n-7]];
+ const finder=eyes.map(([x,y])=>'<g transform="translate('+(x+4)+' '+(y+4)+')"><rect width="7" height="7" rx="1.2" fill="'+ink+'"/><rect x="1" y="1" width="5" height="5" rx=".67" fill="#fff"/><rect x="2" y="2" width="3" height="3" rx=".66" fill="#2f4932"/></g>').join('');
+ let data='',fixed='';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   if(!on(x,y)||eyes.some(([i,j])=>x>=i&&x<i+7&&y>=j&&y<j+7))continue;
+   const a=x+4,b=y+4;
+   if(matrix.isReserved(y,x)){fixed+='M'+a+' '+b+'h1v1h-1z';continue}
+   const u=on(x,y-1),v=on(x,y+1),l=on(x-1,y),r=on(x+1,y);
+   const tl=!l&&!u,tr=!u&&!r,br=!r&&!v,bl=!v&&!l;
+   data+='M'+(a+(tl?.34:0))+' '+b+'H'+(a+(tr?.66:1))+(tr?'q.34 0 .34 .34':'')+
+     'V'+(b+(br?.66:1))+(br?'q0 .34 -.34 .34':'')+'H'+(a+(bl?.34:0))+(bl?'q-.34 0 -.34 -.34':'')+
+     'V'+(b+(tl?.34:0))+(tl?'q0 -.34 .34 -.34':'')+'z';
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+side+' '+side+'" role="img" aria-label="Archify giriş bileti QR kodu" style="print-color-adjust:exact;-webkit-print-color-adjust:exact">'+
+  '<rect width="100%" height="100%" fill="#fff"/><path d="'+data+'" fill="'+ink+'"/><path d="'+fixed+'" fill="'+ink+'" shape-rendering="crispEdges"/>'+finder+
+  '</svg>';
+}
+
 // [codex] R16 explicit one-time navigation; no bearer in analytics, data-* or storage.
 export function memberClaimFragment(token,orderId=null){
  if(!ticketToken(token)||orderId!==null&&!orderIdentifier(orderId))return null;

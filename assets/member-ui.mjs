@@ -92,7 +92,7 @@ const empty=(title,text,link='etkinlikler.html',label='Etkinlikleri keşfet')=>`
 // [codex] ureten: codex · Archify ID
 function intro(register){
  const stairs=Array.from({length:18},(_,i)=>'<path d="M'+(119+i*6)+' '+(291-i*5)+'l103 19v4l-103-19z" fill="#61806c" stroke="#b9c9a8" stroke-width=".75"/>').join('');
- return `<div class="member-intro ax-intro"><div class="ax-tag"><i>✳</i> ARCHIFY ID</div>
+ return `<div class="member-intro ax-intro"><div class="ax-tag">ARCHIFY ID</div>
  <h1>${register?'Archify’a<br><em>hoş geldin.</em>':'Senin için<br><em>ayrılan yer.</em>'}</h1>
  <p class="member-lead">${register?'Hesabını oluştur, ilgi alanlarını seç. Biletlerin ve sertifikaların aynı yerde olsun.':'Biletlerine ve sertifikalarına ulaş, ilgini çeken yeni buluşmaları keşfet.'}</p>
  <svg class="ax-house" viewBox="0 0 600 340" fill="none" aria-hidden="true" focusable="false">
